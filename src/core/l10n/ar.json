@@ -1,0 +1,27 @@
+{
+  "common": {
+    "appName": "CENTRIC",
+    "loading": "جاري التحميل...",
+    "error": "حدث خطأ ما",
+    "retry": "حاول مرة أخرى",
+    "search": "بحث",
+    "language": "English"
+  },
+  "nav": {
+  "home": "الرئيسية",
+  "shop": "المتجر",
+  "contact": "تواصل معنا",
+  "dashboard": "لوحة التحكم",
+  "cart": "السلة",
+  "search": "بحث",
+  "menu": "القائمة",
+  "logout": "تسجيل الخروج",
+  "admin": "أدمن",
+  "tagline": "بسيط لكن أفضل"
+},
+"footer": {
+  "tagline": "بسيط لكن أفضل — الأساس المعماري للأقدام",
+  "company": "CENTRIC INC.",
+  "rights": "جميع الحقوق محفوظة."
+}
+}

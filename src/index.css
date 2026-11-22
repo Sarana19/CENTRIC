@@ -1,4 +1,2 @@
 @import "tailwindcss";
-
-@theme {
-}
+@import "./core/styles/theme.css";

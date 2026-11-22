@@ -1,0 +1,27 @@
+{
+  "common": {
+    "appName": "CENTRIC",
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Try again",
+    "search": "Search",
+    "language": "العربية"
+  },
+"nav": {
+  "home": "Home",
+  "shop": "Shop",
+  "contact": "Contact Us",
+  "dashboard": "Dashboard",
+  "cart": "Cart",
+  "search": "Search",
+  "menu": "Menu",
+  "logout": "Logout",
+  "admin": "Admin",
+  "tagline": "Basic but better"
+},
+"footer": {
+  "tagline": "Basic but better — Architectural footwear foundation",
+  "company": "CENTRIC INC.",
+  "rights": "All rights reserved."
+}
+}
