@@ -23,5 +23,23 @@
   "tagline": "Basic but better — Architectural footwear foundation",
   "company": "CENTRIC INC.",
   "rights": "All rights reserved."
+},
+"errors": {
+  "network": "No internet connection. Check your connection and try again.",
+  "notFound": "We couldn't find what you were looking for.",
+  "unauthorized": "Please sign in to continue.",
+  "forbidden": "You don't have permission to do that.",
+  "validation": "Some information is invalid. Please check and try again.",
+  "conflict": "This item already exists.",
+  "server": "We couldn't reach the server. Please try again in a moment.",
+  "unknown": "Something went wrong. Please try again.",
+  "outOfStock": "Some items are no longer available in the quantity you chose.",
+  "invalidCredentials": "Incorrect email or password.",
+  "genericTitle": "Something went wrong",
+  "genericText": "An unexpected error occurred. Reloading the page usually fixes it.",
+  "notFoundTitle": "Page not found",
+  "notFoundText": "The page you're looking for doesn't exist or was moved.",
+  "goHome": "Back to home",
+  "reload": "Reload page"
 }
 }

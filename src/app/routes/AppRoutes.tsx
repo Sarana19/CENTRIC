@@ -3,12 +3,15 @@ import AppLayout from "../../layout/AppLayout"
 import AdminLayout from "../../layout/AdminLayout"
 import Container from "../../core/components/Container"
 import { ROUTES } from "./routes"
+import NotFoundPage from "../../core/pages/NotFoundPage"
 
 // we  use this placeholder component for now, until we implement the actual pages
 function Placeholder({ title }: Readonly<{ title: string }>) {
+  
   return (
     <Container className="py-16">
       <h1>{title}</h1>
+      
     </Container>
   )
 }
@@ -26,6 +29,7 @@ export default function AppRoutes() {
       <Route element={<AdminLayout />}>
         <Route path={ROUTES.admin} element={<Placeholder title="Dashboard" />} />
       </Route>
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   )
 }
