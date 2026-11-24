@@ -1,0 +1,32 @@
+.reveal {
+  --tx: 0;
+  --ty: 0;
+  opacity: 0;
+  transform: translate(var(--tx), var(--ty));
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal[data-dir="top"] { --ty: -2rem; }
+.reveal[data-dir="bottom"] { --ty: 2rem; }
+.reveal[data-dir="start"] { --tx: -2rem; }
+.reveal[data-dir="end"] { --tx: 2rem; }
+
+/* في RTL الاتجاهين بيتبدلوا */
+:where([dir="rtl"]) .reveal[data-dir="start"] { --tx: 2rem; }
+:where([dir="rtl"]) .reveal[data-dir="end"] { --tx: -2rem; }
+
+.reveal.is-visible {
+  --tx: 0;
+  --ty: 0;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

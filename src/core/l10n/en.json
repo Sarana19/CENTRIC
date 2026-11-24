@@ -41,5 +41,38 @@
   "notFoundText": "The page you're looking for doesn't exist or was moved.",
   "goHome": "Back to home",
   "reload": "Reload page"
-}
+},
+"categories": { "classic": "Classic", "half": "Half", "ankle": "Ankle", "secret": "Secret" },
+"home": {
+  "hero": {
+    "eyebrow": "Architectural footwear foundation",
+    "titleLead": "Basic but",
+    "titleAccent": "better.",
+    "subtitle": "Everyday socks with clean lines and a comfortable fit. Simple to order, easy to wear.",
+    "cta": "Shop now",
+    "secondary": "Browse categories"
+  },
+  "categories": {
+    "title": "Shop by category",
+    "subtitle": "Four cuts, one standard. Pick the one that fits your day."
+  },
+  "featured": {
+    "title": "Featured",
+    "subtitle": "Our favorites right now.",
+    "viewAll": "View all"
+  },
+  "values": {
+    "title": "Why CENTRIC",
+    "quality": { "title": "Quality materials", "text": "Soft, durable fabrics made for everyday wear." },
+    "comfort": { "title": "All-day comfort", "text": "Thoughtful cuts that fit well and stay in place." },
+    "cod": { "title": "Cash on delivery", "text": "Pay when your order arrives." },
+    "simple": { "title": "Simple ordering", "text": "No account needed. Add to cart and check out as a guest." }
+  },
+  "cta": {
+    "title": "Questions about your order?",
+    "text": "We're happy to help with sizes, orders and delivery.",
+    "button": "Contact us"
+  }
+},
+"products": { "quickAdd": "Quick add" }
 }
