@@ -41,5 +41,50 @@
   "notFoundText": "The page you're looking for doesn't exist or was moved.",
   "goHome": "Back to home",
   "reload": "Reload page"
+},
+"contact": {
+  "title": "Get in touch",
+  "subtitle": "Have a question about sizing, your order, or delivery? We're here to help.",
+  "whatsapp": {
+    "label": "Instant response",
+    "title": "WhatsApp direct support",
+    "hours": "Daily 10:00 AM – 10:00 PM (Cairo time)"
+  },
+  "email": {
+    "label": "General inquiries",
+    "title": "Email concierge",
+    "hint": "We reply within 4 hours"
+  },
+  "orders": {
+    "label": "Online only",
+    "title": "Delivery across Egypt",
+    "text": "Send your name and the phone number you ordered with on WhatsApp, and we'll check your order.",
+    "hint": "Delivery within 2–4 business days",
+    "button": "Check my order",
+    "message": "Hi CENTRIC, I'd like to check my order.\nName: \nPhone: "
+  },
+  "social": "Follow us"
+},"contact": {
+  "title": "Get in touch",
+  "subtitle": "Have a question about sizing, your order, or delivery? We're here to help.",
+  "whatsapp": {
+    "label": "Instant response",
+    "title": "WhatsApp direct support",
+    "hours": "Daily 10:00 AM – 10:00 PM (Cairo time)"
+  },
+  "email": {
+    "label": "General inquiries",
+    "title": "Email concierge",
+    "hint": "We reply within 4 hours"
+  },
+  "orders": {
+    "label": "Online only",
+    "title": "Delivery across Egypt",
+    "text": "Send your name and the phone number you ordered with on WhatsApp, and we'll check your order.",
+    "hint": "Delivery within 2–4 business days",
+    "button": "Check my order",
+    "message": "Hi CENTRIC, I'd like to check my order.\nName: \nPhone: "
+  },
+  "social": "Follow us"
 }
 }

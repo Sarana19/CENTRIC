@@ -10,7 +10,8 @@
   --color-surface: #f9f9fb;      
   --color-primary-hover: #9a002c;
   --color-card: #ffffff;
-  --color-line: #e4e4e7;        
+  --color-line: #e4e4e7;  
+  --color-panel: #f2f2f4;      
   /* ===== Fonts ===== */
   --font-heading: "Space Grotesk Variable", "Cairo Variable", sans-serif;
   --font-body: "Hanken Grotesk Variable", "Cairo Variable", sans-serif;
