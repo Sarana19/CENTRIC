@@ -101,11 +101,7 @@
     "title": "Shop by category",
     "subtitle": "Four cuts, one standard. Pick the one that fits your day."
   },
-  "featured": {
-    "title": "Featured",
-    "subtitle": "Our favorites right now.",
-    "viewAll": "View all"
-  },
+  "newArrivals": { "title": "New arrivals", "subtitle": "Fresh in the collection.", "viewAll": "Shop all" },
   "values": {
     "title": "Why CENTRIC",
     "quality": { "title": "Quality materials", "text": "Soft, durable fabrics made for everyday wear." },

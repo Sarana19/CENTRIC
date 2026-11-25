@@ -1,39 +1,40 @@
 import { Link } from "react-router-dom"
 import Container from "../../../core/components/Container"
+import ErrorState from "../../../core/components/ErrorState"
 import Reveal from "../../../core/components/Reveal"
 import SectionHeading from "../../../core/components/SectionHeading"
 import { useLanguage } from "../../../core/hooks/useLanguage"
 import { ROUTES } from "../../../app/routes/routes"
-import ProductCard from "../../products/components/ProductCard"
-import { FEATURED_PRODUCTS } from "../data/featuredProducts"
+import ProductGrid from "../../products/components/ProductGrid"
+import ProductGridSkeleton from "../../products/components/ProductGridSkeleton"
+import { useLatestProducts } from "../../products/hooks/useLatestProducts"
 
-export default function FeaturedSection() {
+export default function NewArrivalsSection() {
   const { t } = useLanguage()
+  const { data, isLoading, isError, error, refetch } = useLatestProducts(4)
 
   return (
     <section className="bg-card py-16 lg:py-24">
       <Container>
         <Reveal direction="top">
           <SectionHeading
-            title={t("home.featured.title")}
-            subtitle={t("home.featured.subtitle")}
+            title={t("home.newArrivals.title")}
+            subtitle={t("home.newArrivals.subtitle")}
             action={
               <Link
                 to={ROUTES.shop}
                 className="font-label text-label uppercase tracking-[0.15em] text-ink underline-offset-4 hover:text-primary hover:underline"
               >
-                {t("home.featured.viewAll")}
+                {t("home.newArrivals.viewAll")}
               </Link>
             }
           />
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-4 lg:grid-cols-4">
-          {FEATURED_PRODUCTS.map((product, i) => (
-            <Reveal key={product.id} direction="bottom" delay={i * 100}>
-              <ProductCard product={product} />
-            </Reveal>
-          ))}
+        <div className="mt-10">
+          {isLoading && <ProductGridSkeleton />}
+          {isError && <ErrorState error={error} onRetry={() => refetch()} />}
+          {data && <ProductGrid products={data} />}
         </div>
       </Container>
     </section>

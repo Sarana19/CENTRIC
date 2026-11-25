@@ -15,10 +15,13 @@ export default function ProductCard({ product, onQuickAdd }: ProductCardProps) {
   const { t, language } = useLanguage()
   const name = language === "ar" ? product.nameAr : product.nameEn
   const href = ROUTES.product(product.id)
+  const discount = product.oldPrice
+    ? Math.round((1 - product.price / product.oldPrice) * 100)
+    : 0
 
   return (
     <div className="group">
-      <div className="relative aspect-square overflow-hidden bg-surface">
+      <div className="relative aspect-[3/4] overflow-hidden bg-panel">
         <Link to={href} aria-label={name} className="block h-full w-full">
           <SafeImage
             src={product.image}
@@ -27,6 +30,16 @@ export default function ProductCard({ product, onQuickAdd }: ProductCardProps) {
           />
         </Link>
 
+        {discount > 0 && (
+          <span
+            dir="ltr"
+            className="pointer-events-none absolute end-3 top-3 bg-primary px-2 py-1 font-label text-caption font-bold text-white"
+          >
+            -{discount}%
+          </span>
+        )}
+
+        {/* TODO: نوصله بالسلة بعد ما نبني الـ Cart */}
         <button
           type="button"
           onClick={() => onQuickAdd?.(product)}
@@ -37,10 +50,15 @@ export default function ProductCard({ product, onQuickAdd }: ProductCardProps) {
         </button>
       </div>
 
-      <Link to={href} className="mt-3 flex items-start justify-between gap-2">
-        <h3 className="text-body font-bold">{name}</h3>
-        <span className="font-label text-label text-primary">
-          {formatPrice(product.price, language)}
+      <Link to={href} className="mt-3 flex items-start justify-between gap-3">
+        <h3 className="text-body-sm font-medium">{name}</h3>
+        <span className="flex shrink-0 items-baseline gap-2 font-label text-label">
+          {product.oldPrice && (
+            <s className="text-caption text-muted">{formatPrice(product.oldPrice, language)}</s>
+          )}
+          <span className={product.oldPrice ? "text-primary" : "text-ink"}>
+            {formatPrice(product.price, language)}
+          </span>
         </span>
       </Link>
     </div>
