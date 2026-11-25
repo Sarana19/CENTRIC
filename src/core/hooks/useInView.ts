@@ -12,7 +12,7 @@ export function useInView<T extends Element>(threshold = 0.15) {
       ([entry]) => {
         if (entry.isIntersecting) {
           setInView(true)
-          observer.disconnect()
+          observer.disconnect() 
         }
       },
       { threshold }

@@ -6,4 +6,5 @@ export const ROUTES = {
   checkout: "/checkout",
   track: "/track",
   admin: "/admin",
+  product: (id: string) => `/shop/${id}`,
 } as const
