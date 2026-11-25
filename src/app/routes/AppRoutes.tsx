@@ -6,7 +6,7 @@ import { ROUTES } from "./routes"
 import NotFoundPage from "../../core/pages/NotFoundPage"
 import ContactPage from "../../features/contact/pages/ContactPage"
 import HomePage from "../../features/home/pages/HomePage"
-
+import ShopPage from "../../features/shop/pages/ShopPage"
 // we  use this placeholder component for now, until we implement the actual pages
 function Placeholder({ title }: Readonly<{ title: string }>) {
   
@@ -23,7 +23,7 @@ export default function AppRoutes() {
     <Routes>
       <Route element={<AppLayout />}>
         <Route path={ROUTES.home} element={<HomePage />} />
-        <Route path={ROUTES.shop} element={<Placeholder title="Shop" />} />
+        <Route path={ROUTES.shop} element={<ShopPage />} />
         <Route path={ROUTES.contact} element={<ContactPage />} />
         <Route path={ROUTES.cart} element={<Placeholder title="Cart" />} />
       </Route>

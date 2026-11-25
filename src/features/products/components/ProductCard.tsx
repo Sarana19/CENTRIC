@@ -1,23 +1,23 @@
-import { Link } from "react-router-dom"
-import { Plus } from "lucide-react"
-import SafeImage from "../../../core/components/SafeImage"
-import { useLanguage } from "../../../core/hooks/useLanguage"
-import { formatPrice } from "../../../core/utils/formatPrice"
-import { ROUTES } from "../../../app/routes/routes"
-import type { Product } from "../types"
+import { Link } from "react-router-dom";
+import { Plus } from "lucide-react";
+import SafeImage from "../../../core/components/SafeImage";
+import { useLanguage } from "../../../core/hooks/useLanguage";
+import { formatPrice } from "../../../core/utils/formatPrice";
+import { ROUTES } from "../../../app/routes/routes";
+import type { Product } from "../types";
 
 interface ProductCardProps {
-  readonly product: Product
-  readonly onQuickAdd?: (product: Product) => void
+  readonly product: Product;
+  readonly onQuickAdd?: (product: Product) => void;
 }
 
 export default function ProductCard({ product, onQuickAdd }: ProductCardProps) {
-  const { t, language } = useLanguage()
-  const name = language === "ar" ? product.nameAr : product.nameEn
-  const href = ROUTES.product(product.id)
+  const { t, language } = useLanguage();
+  const name = language === "ar" ? product.nameAr : product.nameEn;
+  const href = ROUTES.product(product.id);
   const discount = product.oldPrice
     ? Math.round((1 - product.price / product.oldPrice) * 100)
-    : 0
+    : 0;
 
   return (
     <div className="group">
@@ -39,22 +39,28 @@ export default function ProductCard({ product, onQuickAdd }: ProductCardProps) {
           </span>
         )}
 
-        {/* TODO: نوصله بالسلة بعد ما نبني الـ Cart */}
+      
         <button
-          type="button"
-          onClick={() => onQuickAdd?.(product)}
-          className="absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-center gap-2 bg-primary py-3 font-label text-label uppercase tracking-[0.15em] text-white transition-transform duration-300 group-hover:translate-y-0 group-focus-within:translate-y-0 [@media(hover:none)]:translate-y-0"
-        >
-          {t("products.quickAdd")}
-          <Plus size={16} />
-        </button>
+  type="button"
+  aria-label={t("products.quickAdd")}
+  onClick={() => onQuickAdd?.(product)}
+  className="absolute bottom-2 end-2 grid size-8 place-items-center rounded-md bg-primary text-white shadow-sm transition-colors hover:bg-primary-hover sm:bottom-0 sm:start-0 sm:end-0 sm:flex sm:size-auto sm:translate-y-full sm:items-center sm:justify-center sm:gap-2 sm:rounded-none sm:py-3 sm:text-label sm:uppercase sm:tracking-[0.15em] sm:shadow-none sm:transition-transform sm:duration-300 sm:group-hover:translate-y-0 sm:group-focus-within:translate-y-0 sm:[@media(hover:none)]:translate-y-0"
+>
+  <span className="hidden sm:inline">{t("products.quickAdd")}</span>
+  <Plus size={16} />
+</button>
       </div>
 
-      <Link to={href} className="mt-3 flex items-start justify-between gap-3">
-        <h3 className="text-body-sm font-medium">{name}</h3>
-        <span className="flex shrink-0 items-baseline gap-2 font-label text-label">
+      <Link
+        to={href}
+        className="mt-3 flex flex-col gap-1 xl:flex-row xl:items-start xl:justify-between xl:gap-3"
+      >
+        <h3 className="min-w-0 text-body-sm font-medium">{name}</h3>
+        <span className="flex flex-wrap items-baseline gap-x-2 font-label text-label xl:shrink-0 xl:justify-end">
           {product.oldPrice && (
-            <s className="text-caption text-muted">{formatPrice(product.oldPrice, language)}</s>
+            <s className="text-caption text-muted">
+              {formatPrice(product.oldPrice, language)}
+            </s>
           )}
           <span className={product.oldPrice ? "text-primary" : "text-ink"}>
             {formatPrice(product.price, language)}
@@ -62,5 +68,5 @@ export default function ProductCard({ product, onQuickAdd }: ProductCardProps) {
         </span>
       </Link>
     </div>
-  )
+  );
 }

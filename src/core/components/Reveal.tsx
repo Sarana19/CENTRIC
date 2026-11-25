@@ -23,8 +23,7 @@ export default function Reveal({
       ref={ref}
       data-dir={direction}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`reveal ${inView ? "is-visible" : ""} ${className}`}
-    >
+      className={`reveal min-w-0 ${inView ? "is-visible" : ""} ${className}`}    >
       {children}
     </div>
   )

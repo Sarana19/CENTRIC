@@ -5,7 +5,10 @@
     "error": "حدث خطأ ما",
     "retry": "حاول مرة أخرى",
     "search": "بحث",
-    "language": "English"
+    "language": "English",
+    "previous": "السابق",
+"next": "التالي",
+"pagination": "التنقل بين الصفحات"
   },
   "nav": {
   "home": "الرئيسية",
@@ -92,5 +95,20 @@
     "button": "تواصل معنا"
   }
 },
-"products": { "quickAdd": "إضافة سريعة" }
+"products": { "quickAdd": "إضافة سريعة" },
+"shop": {
+  "eyebrow": "السلسلة",
+  "title": "كل الجوارب",
+  "all": "كل الأساسيات",
+  "search": "بحث",
+  "searchPlaceholder": "ابحث في الأساسيات...",
+  "noResults": "لا توجد منتجات تطابق بحثك.",
+  "clearFilters": "مسح الفلاتر",
+  "sort": {
+    "label": "الترتيب:",
+    "newest": "الأحدث",
+    "priceAsc": "السعر: من الأقل للأعلى",
+    "priceDesc": "السعر: من الأعلى للأقل"
+  }
+}
 }
