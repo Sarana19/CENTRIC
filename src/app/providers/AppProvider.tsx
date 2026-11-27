@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import LanguageProvider from "../../core/contexts/language/LanguageProvider";
 import ErrorBoundary from "./ErrorBoundary";
 import { toAppError } from "../../core/errors/toAppError";
+import CartProvider from "../../features/cart/context/CartProvider";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -19,7 +20,7 @@ export default function AppProvider({ children }: { children: ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
-        <ErrorBoundary>{children}</ErrorBoundary>
+      <ErrorBoundary>   <CartProvider>{children}</CartProvider></ErrorBoundary>
       </LanguageProvider>{" "}
     </QueryClientProvider>
   );

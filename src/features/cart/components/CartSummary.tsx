@@ -1,0 +1,61 @@
+import { Link } from "react-router-dom"
+import { ArrowLeft, ArrowRight, Banknote } from "lucide-react"
+import { useLanguage } from "../../../core/hooks/useLanguage"
+import { BTN_PRIMARY } from "../../../core/constants/styles"
+import { formatPrice } from "../../../core/utils/formatPrice"
+import { ROUTES } from "../../../app/routes/routes"
+
+interface CartSummaryProps {
+  readonly subtotal: number
+}
+
+export default function CartSummary({ subtotal }: CartSummaryProps) {
+  const { t, language } = useLanguage()
+
+  return (
+    <div className="lg:sticky lg:top-24">
+      <aside className="border border-line bg-card p-6">
+        <h2 className="text-h4 uppercase">{t("cart.summary.title")}</h2>
+
+        <dl className="mt-5 space-y-3 text-body-sm">
+          <div className="flex justify-between gap-4">
+            <dt className="text-muted">{t("cart.summary.subtotal")}</dt>
+            <dd>{formatPrice(subtotal, language)}</dd>
+          </div>
+          <div className="flex justify-between gap-4">
+            <dt className="text-muted">{t("cart.summary.shipping")}</dt>
+            <dd className="text-end text-muted">{t("cart.summary.shippingNote")}</dd>
+          </div>
+        </dl>
+
+        <div className="mt-5 flex items-baseline justify-between gap-4 border-t border-line pt-5">
+          <span className="font-label text-label uppercase tracking-wider">
+            {t("cart.summary.estimatedTotal")}
+          </span>
+          <span className="font-heading text-h3 font-bold">{formatPrice(subtotal, language)}</span>
+        </div>
+
+        
+        <div className="mt-6 hidden lg:block">
+          <Link to={ROUTES.checkout} className={`${BTN_PRIMARY} w-full gap-2`}>
+            {t("cart.summary.checkout")}
+            <ArrowRight size={16} className="rtl:rotate-180" />
+          </Link>
+        </div>
+
+        <p className="mt-5 flex items-center gap-2 text-body-sm text-muted">
+          <Banknote size={16} />
+          {t("cart.summary.cod")}
+        </p>
+      </aside>
+
+      <Link
+        to={ROUTES.shop}
+        className="mt-4 inline-flex items-center gap-2 font-label text-label uppercase tracking-[0.12em] text-ink underline-offset-4 hover:text-primary hover:underline"
+      >
+        <ArrowLeft size={14} className="rtl:rotate-180" />
+        {t("cart.summary.continue")}
+      </Link>
+    </div>
+  )
+}

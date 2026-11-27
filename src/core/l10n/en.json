@@ -7,128 +7,183 @@
     "search": "Search",
     "language": "العربية",
     "previous": "Previous",
-"next": "Next",
-"pagination": "Pagination",
-"breadcrumb": "Breadcrumb"
+    "next": "Next",
+    "pagination": "Pagination",
+    "breadcrumb": "Breadcrumb",
+    "quantity": "Quantity",
+    "increase": "Increase quantity",
+    "decrease": "Decrease quantity"
   },
-"nav": {
-  "home": "Home",
-  "shop": "Shop",
-  "contact": "Contact Us",
-  "dashboard": "Dashboard",
-  "cart": "Cart",
-  "search": "Search",
-  "menu": "Menu",
-  "logout": "Logout",
-  "admin": "Admin",
-  "tagline": "Basic but better"
-},
-"footer": {
-  "tagline": "Basic but better — Architectural footwear foundation",
-  "company": "CENTRIC INC.",
-  "rights": "All rights reserved."
-},
-"errors": {
-  "network": "No internet connection. Check your connection and try again.",
-  "notFound": "We couldn't find what you were looking for.",
-  "unauthorized": "Please sign in to continue.",
-  "forbidden": "You don't have permission to do that.",
-  "validation": "Some information is invalid. Please check and try again.",
-  "conflict": "This item already exists.",
-  "server": "We couldn't reach the server. Please try again in a moment.",
-  "unknown": "Something went wrong. Please try again.",
-  "outOfStock": "Some items are no longer available in the quantity you chose.",
-  "invalidCredentials": "Incorrect email or password.",
-  "genericTitle": "Something went wrong",
-  "genericText": "An unexpected error occurred. Reloading the page usually fixes it.",
-  "notFoundTitle": "Page not found",
-  "notFoundText": "The page you're looking for doesn't exist or was moved.",
-  "goHome": "Back to home",
-  "reload": "Reload page"
-},
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "contact": "Contact Us",
+    "dashboard": "Dashboard",
+    "cart": "Cart",
+    "search": "Search",
+    "menu": "Menu",
+    "logout": "Logout",
+    "admin": "Admin",
+    "tagline": "Basic but better"
+  },
+  "footer": {
+    "tagline": "Basic but better — Architectural footwear foundation",
+    "company": "CENTRIC INC.",
+    "rights": "All rights reserved."
+  },
+  "errors": {
+    "network": "No internet connection. Check your connection and try again.",
+    "notFound": "We couldn't find what you were looking for.",
+    "unauthorized": "Please sign in to continue.",
+    "forbidden": "You don't have permission to do that.",
+    "validation": "Some information is invalid. Please check and try again.",
+    "conflict": "This item already exists.",
+    "server": "We couldn't reach the server. Please try again in a moment.",
+    "unknown": "Something went wrong. Please try again.",
+    "outOfStock": "Some items are no longer available in the quantity you chose.",
+    "invalidCredentials": "Incorrect email or password.",
+    "genericTitle": "Something went wrong",
+    "genericText": "An unexpected error occurred. Reloading the page usually fixes it.",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "The page you're looking for doesn't exist or was moved.",
+    "goHome": "Back to home",
+    "reload": "Reload page"
+  },
 
-"contact": {
-  "title": "Get in touch",
-  "subtitle": "Have a question about sizing, your order, or delivery? We're here to help.",
-  "whatsapp": {
-    "label": "Instant response",
-    "title": "WhatsApp direct support",
-    "hours": "Daily 10:00 AM – 10:00 PM (Cairo time)"
-  },
-  "email": {
-    "label": "General inquiries",
-    "title": "Email concierge",
-    "hint": "We reply within 4 hours"
-  },
-  "orders": {
-    "label": "Online only",
-    "title": "Delivery across Egypt",
-    "text": "Send your name and the phone number you ordered with on WhatsApp, and we'll check your order.",
-    "hint": "Delivery within 2–4 business days",
-    "button": "Check my order",
-    "message": "Hi CENTRIC, I'd like to check my order.\nName: \nPhone: "
-  },
-  "social": "Follow us"
-},
-"categories": { "classic": "Classic", "half": "Half", "ankle": "Ankle", "secret": "Secret" },
-"home": {
-  "hero": {
-    "eyebrow": "Architectural footwear foundation",
-    "titleLead": "Basic but",
-    "titleAccent": "better.",
-    "subtitle": "Everyday socks with clean lines and a comfortable fit. Simple to order, easy to wear.",
-    "cta": "Shop now",
-    "secondary": "Browse categories"
+  "contact": {
+    "title": "Get in touch",
+    "subtitle": "Have a question about sizing, your order, or delivery? We're here to help.",
+    "whatsapp": {
+      "label": "Instant response",
+      "title": "WhatsApp direct support",
+      "hours": "Daily 10:00 AM – 10:00 PM (Cairo time)"
+    },
+    "email": {
+      "label": "General inquiries",
+      "title": "Email concierge",
+      "hint": "We reply within 4 hours"
+    },
+    "orders": {
+      "label": "Online only",
+      "title": "Delivery across Egypt",
+      "text": "Send your name and the phone number you ordered with on WhatsApp, and we'll check your order.",
+      "hint": "Delivery within 2–4 business days",
+      "button": "Check my order",
+      "message": "Hi CENTRIC, I'd like to check my order.\nName: \nPhone: "
+    },
+    "social": "Follow us"
   },
   "categories": {
-    "title": "Shop by category",
-    "subtitle": "Four cuts, one standard. Pick the one that fits your day."
+    "classic": "Classic",
+    "half": "Half",
+    "ankle": "Ankle",
+    "secret": "Secret"
   },
-  "newArrivals": { "title": "New arrivals", "subtitle": "Fresh in the collection.", "viewAll": "Shop all" },
-  "values": {
-    "title": "Why CENTRIC",
-    "quality": { "title": "Quality materials", "text": "Soft, durable fabrics made for everyday wear." },
-    "comfort": { "title": "All-day comfort", "text": "Thoughtful cuts that fit well and stay in place." },
-    "cod": { "title": "Cash on delivery", "text": "Pay when your order arrives." },
-    "simple": { "title": "Simple ordering", "text": "No account needed. Add to cart and check out as a guest." }
+  "home": {
+    "hero": {
+      "eyebrow": "Architectural footwear foundation",
+      "titleLead": "Basic but",
+      "titleAccent": "better.",
+      "subtitle": "Everyday socks with clean lines and a comfortable fit. Simple to order, easy to wear.",
+      "cta": "Shop now",
+      "secondary": "Browse categories"
+    },
+    "categories": {
+      "title": "Shop by category",
+      "subtitle": "Four cuts, one standard. Pick the one that fits your day."
+    },
+    "newArrivals": {
+      "title": "New arrivals",
+      "subtitle": "Fresh in the collection.",
+      "viewAll": "Shop all"
+    },
+    "values": {
+      "title": "Why CENTRIC",
+      "quality": {
+        "title": "Quality materials",
+        "text": "Soft, durable fabrics made for everyday wear."
+      },
+      "comfort": {
+        "title": "All-day comfort",
+        "text": "Thoughtful cuts that fit well and stay in place."
+      },
+      "cod": {
+        "title": "Cash on delivery",
+        "text": "Pay when your order arrives."
+      },
+      "simple": {
+        "title": "Simple ordering",
+        "text": "No account needed. Add to cart and check out as a guest."
+      }
+    },
+    "cta": {
+      "title": "Questions about your order?",
+      "text": "We're happy to help with sizes, orders and delivery.",
+      "button": "Contact us"
+    }
   },
-  "cta": {
-    "title": "Questions about your order?",
-    "text": "We're happy to help with sizes, orders and delivery.",
-    "button": "Contact us"
-  }
-},
-"products": { "quickAdd": "Quick add", "soldOut": "Sold out" },
-"product": {
-  "color": "Color",
-  "size": "Size",
-  "selectSize": "Select a size",
-  "addToCart": "Add to cart",
-  "added": "Added to cart",
-  "maxInCart": "Maximum quantity in cart",
-  "lowStock": "Only {{count}} left",
-  "inCart": "{{count}} in your cart",
-  "viewCart": "View cart",
-  "galleryPrev": "Previous image",
-  "galleryNext": "Next image",
-  "goToImage": "Go to image",
-  "related": { "title": "You may also like", "subtitle": "More from the collection." }
-},
-"shop": {
-  "eyebrow": "Series",
-  "title": "All socks",
-  "all": "All essentials",
-  "search": "Search",
-  "searchPlaceholder": "Search essentials...",
-  "noResults": "No products match your search.",
-  "clearFilters": "Clear filters",
-  "sort": {
-    "label": "Sort:",
-    
-    "newest": "Newest",
-    "priceAsc": "Price: low to high",
-    "priceDesc": "Price: high to low"
-  }
-}
+  
+  "products": { "quickAdd": "Quick add", "soldOut": "Sold out" },
+  "product": {
+    "color": "Color",
+    "size": "Size",
+    "selectSize": "Select a size",
+    "addToCart": "Add to cart",
+    "added": "Added to cart",
+    "maxInCart": "Maximum quantity in cart",
+    "lowStock": "Only {{count}} left",
+    "inCart": "{{count}} in your cart",
+    "viewCart": "View cart",
+    "galleryPrev": "Previous image",
+    "galleryNext": "Next image",
+    "goToImage": "Go to image",
+    "related": {
+      "title": "You may also like",
+      "subtitle": "More from the collection."
+    }
+  },
+  "shop": {
+    "eyebrow": "Series",
+    "title": "All socks",
+    "all": "All essentials",
+    "search": "Search",
+    "searchPlaceholder": "Search essentials...",
+    "noResults": "No products match your search.",
+    "clearFilters": "Clear filters",
+    "sort": {
+      "label": "Sort:",
 
+      "newest": "Newest",
+      "priceAsc": "Price: low to high",
+      "priceDesc": "Price: high to low"
+    }
+  },
+  "cart": {
+    "title": "Your cart",
+    "itemOne": "1 item",
+    "itemMany": "items",
+    "color": "Color",
+    "size": "Size",
+    "remove": "Remove",
+    "header": {
+      "product": "Product details",
+      "quantity": "Quantity",
+      "total": "Total"
+    },
+    "summary": {
+      "title": "Order summary",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "shippingNote": "Calculated at checkout",
+      "estimatedTotal": "Estimated total",
+      "checkout": "Proceed to checkout",
+      "cod": "Cash on delivery",
+      "continue": "Continue shopping"
+    },
+    "empty": {
+      "title": "Your cart is empty",
+      "text": "Browse the collection and add something you like.",
+      "cta": "Start shopping"
+    }
+  }
 }

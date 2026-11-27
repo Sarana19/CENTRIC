@@ -16,6 +16,7 @@ import ShopSearch from "../components/ShopSearch"
 import SortSelect from "../components/SortSelect"
 import { PAGE_SIZE } from "../constants/pagination"
 import { useShopFilters } from "../hooks/useShopFilters"
+import { useQuickAdd } from "../../cart/hooks/useQuickAdd"
 
 export default function ShopPage() {
   const { t } = useLanguage()
@@ -34,7 +35,7 @@ export default function ShopPage() {
 
   const totalPages = data ? Math.ceil(data.total / PAGE_SIZE) : 0
   const totalProducts = Object.values(counts ?? {}).reduce((sum, n) => sum + n, 0)
-
+  const quickAdd = useQuickAdd()
 
   useEffect(() => {
     if (totalPages > 0 && page > totalPages) setPage(totalPages)
@@ -61,7 +62,7 @@ export default function ShopPage() {
     return (
       <>
         <div className={`transition-opacity ${isPlaceholderData ? "opacity-60" : ""}`}>
-          <ProductGrid products={data.items} />
+          <ProductGrid products={data.items} onQuickAdd={quickAdd} />
         </div>
         <Pagination page={page} totalPages={totalPages} onChange={handlePageChange} />
       </>
