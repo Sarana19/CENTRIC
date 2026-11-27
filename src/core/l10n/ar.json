@@ -8,7 +8,8 @@
     "language": "English",
     "previous": "السابق",
 "next": "التالي",
-"pagination": "التنقل بين الصفحات"
+"pagination": "التنقل بين الصفحات",
+"breadcrumb": "مسار التنقل"
   },
   "nav": {
   "home": "الرئيسية",
@@ -95,7 +96,22 @@
     "button": "تواصل معنا"
   }
 },
-"products": { "quickAdd": "إضافة سريعة" },
+"products": { "quickAdd": "إضافة سريعة", "soldOut": "نفدت الكمية" },
+"product": {
+  "color": "اللون",
+  "size": "المقاس",
+  "selectSize": "اختر المقاس",
+  "addToCart": "أضف إلى السلة",
+  "added": "تمت الإضافة",
+  "maxInCart": "وصلت للحد الأقصى في السلة",
+  "lowStock": "متبقي {{count}} فقط",
+  "inCart": "{{count}} في سلتك",
+  "viewCart": "عرض السلة",
+  "galleryPrev": "الصورة السابقة",
+  "galleryNext": "الصورة التالية",
+  "goToImage": "اذهب إلى الصورة",
+  "related": { "title": "قد يعجبك أيضًا", "subtitle": "المزيد من المجموعة." }
+},
 "shop": {
   "eyebrow": "السلسلة",
   "title": "كل الجوارب",

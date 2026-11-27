@@ -8,7 +8,8 @@
     "language": "العربية",
     "previous": "Previous",
 "next": "Next",
-"pagination": "Pagination"
+"pagination": "Pagination",
+"breadcrumb": "Breadcrumb"
   },
 "nav": {
   "home": "Home",
@@ -97,7 +98,22 @@
     "button": "Contact us"
   }
 },
-"products": { "quickAdd": "Quick add" },
+"products": { "quickAdd": "Quick add", "soldOut": "Sold out" },
+"product": {
+  "color": "Color",
+  "size": "Size",
+  "selectSize": "Select a size",
+  "addToCart": "Add to cart",
+  "added": "Added to cart",
+  "maxInCart": "Maximum quantity in cart",
+  "lowStock": "Only {{count}} left",
+  "inCart": "{{count}} in your cart",
+  "viewCart": "View cart",
+  "galleryPrev": "Previous image",
+  "galleryNext": "Next image",
+  "goToImage": "Go to image",
+  "related": { "title": "You may also like", "subtitle": "More from the collection." }
+},
 "shop": {
   "eyebrow": "Series",
   "title": "All socks",
@@ -114,4 +130,5 @@
     "priceDesc": "Price: high to low"
   }
 }
+
 }
