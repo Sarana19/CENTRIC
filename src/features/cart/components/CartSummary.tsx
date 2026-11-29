@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom"
 import { ArrowLeft, ArrowRight, Banknote } from "lucide-react"
 import { useLanguage } from "../../../core/hooks/useLanguage"
+import { useShippingText } from "../../../core/hooks/useShippingText"
 import { BTN_PRIMARY } from "../../../core/constants/styles"
+import { SHIPPING_FEE } from "../../../core/constants/shipping"
 import { formatPrice } from "../../../core/utils/formatPrice"
 import { ROUTES } from "../../../app/routes/routes"
 
@@ -11,6 +13,8 @@ interface CartSummaryProps {
 
 export default function CartSummary({ subtotal }: CartSummaryProps) {
   const { t, language } = useLanguage()
+  const shipping = useShippingText()
+  const total = subtotal + SHIPPING_FEE
 
   return (
     <div className="lg:sticky lg:top-24">
@@ -24,18 +28,21 @@ export default function CartSummary({ subtotal }: CartSummaryProps) {
           </div>
           <div className="flex justify-between gap-4">
             <dt className="text-muted">{t("cart.summary.shipping")}</dt>
-            <dd className="text-end text-muted">{t("cart.summary.shippingNote")}</dd>
+            <dd className="text-end">
+              {shipping.price}
+              <span className="block text-caption text-muted">{shipping.areas}</span>
+            </dd>
           </div>
         </dl>
 
         <div className="mt-5 flex items-baseline justify-between gap-4 border-t border-line pt-5">
           <span className="font-label text-label uppercase tracking-wider">
-            {t("cart.summary.estimatedTotal")}
+            {t("cart.summary.total")}
           </span>
-          <span className="font-heading text-h3 font-bold">{formatPrice(subtotal, language)}</span>
+          <span className="font-heading text-h3 font-bold">{formatPrice(total, language)}</span>
         </div>
 
-        
+      
         <div className="mt-6 hidden lg:block">
           <Link to={ROUTES.checkout} className={`${BTN_PRIMARY} w-full gap-2`}>
             {t("cart.summary.checkout")}

@@ -1,4 +1,3 @@
-import { isColorKey } from "../../products/constants/colors"
 import { CART_STORAGE_KEY, MAX_QTY } from "../constants/cart"
 import type { CartItem } from "../types"
 
@@ -6,16 +5,14 @@ function isCartItem(value: unknown): value is CartItem {
   if (typeof value !== "object" || value === null) return false
   const v = value as Record<string, unknown>
   return (
-    typeof v.variantId === "string" &&
+    typeof v.packId === "string" &&
     typeof v.productId === "string" &&
     typeof v.nameEn === "string" &&
     typeof v.nameAr === "string" &&
     typeof v.image === "string" &&
     typeof v.category === "string" &&
+    typeof v.pieces === "number" &&
     typeof v.price === "number" &&
-    typeof v.size === "string" &&
-    typeof v.color === "string" &&
-isColorKey(v.color) &&
     typeof v.quantity === "number" &&
     v.quantity >= 1 &&
     typeof v.maxQty === "number" &&

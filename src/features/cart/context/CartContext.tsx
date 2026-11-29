@@ -1,10 +1,10 @@
 import { createContext } from "react"
 import type { CartItem } from "../types"
-import type { Product, ProductVariant } from "../../products/types"
+import type { PackOption, Product,  } from "../../products/types"
 
 export interface AddToCartInput {
   product: Product
-  variant: ProductVariant
+  pack: PackOption
   quantity?: number
 }
 

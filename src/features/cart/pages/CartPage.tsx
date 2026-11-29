@@ -36,7 +36,7 @@ export default function CartPage() {
             <ul className="divide-y divide-line">
               {items.map((item) => (
                 <CartItemRow
-                  key={item.variantId}
+                  key={item.packId}
                   item={item}
                   onQuantityChange={updateQuantity}
                   onRemove={removeItem}

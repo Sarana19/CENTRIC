@@ -6,20 +6,18 @@ import { useLanguage } from "../../../core/hooks/useLanguage"
 import { formatPrice } from "../../../core/utils/formatPrice"
 import { ROUTES } from "../../../app/routes/routes"
 import { CATEGORIES } from "../../products/constants/categories"
+import { formatPieces } from "../../products/utils/productHelpers"
 import type { CartItem } from "../types"
-import { getColorName } from "../../products/data/products"
 
 interface CartItemRowProps {
   readonly item: CartItem
-  readonly onQuantityChange: (key: string, quantity: number) => void
-  readonly onRemove: (key: string) => void
+  readonly onQuantityChange: (packId: string, quantity: number) => void
+  readonly onRemove: (packId: string) => void
 }
 
 export default function CartItemRow({ item, onQuantityChange, onRemove }: CartItemRowProps) {
   const { t, language } = useLanguage()
-  const isAr = language === "ar"
-  const name = isAr ? item.nameAr : item.nameEn
-  const colorName = getColorName(item.color, language)
+  const name = language === "ar" ? item.nameAr : item.nameEn
   const category = CATEGORIES.find((c) => c.slug === item.category)
   const href = ROUTES.product(item.productId)
 
@@ -39,11 +37,14 @@ export default function CartItemRow({ item, onQuantityChange, onRemove }: CartIt
               {t(category.labelKey)}
             </p>
           )}
-          <Link to={href} className="mt-1 block text-body font-bold transition-colors hover:text-primary">
+          <Link
+            to={href}
+            className="mt-1 block text-body font-bold transition-colors hover:text-primary"
+          >
             {name}
           </Link>
           <p className="mt-1 text-body-sm text-muted">
-            {t("cart.color")}: {colorName} · {t("cart.size")}: {item.size}
+            {t("cart.pack")}: {formatPieces(item.pieces, language)}
           </p>
         </div>
       </div>
@@ -52,7 +53,7 @@ export default function CartItemRow({ item, onQuantityChange, onRemove }: CartIt
         <QuantityStepper
           value={item.quantity}
           max={item.maxQty}
-          onChange={(quantity) => onQuantityChange(item.variantId, quantity)}
+          onChange={(quantity) => onQuantityChange(item.packId, quantity)}
         />
       </div>
 
@@ -67,7 +68,7 @@ export default function CartItemRow({ item, onQuantityChange, onRemove }: CartIt
         )}
         <button
           type="button"
-          onClick={() => onRemove(item.variantId)}
+          onClick={() => onRemove(item.packId)}
           aria-label={`${t("cart.remove")}: ${name}`}
           className="inline-flex h-10 items-center gap-1.5 px-1 font-label text-caption uppercase tracking-wider text-muted transition-colors hover:text-primary"
         >

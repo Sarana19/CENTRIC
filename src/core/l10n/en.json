@@ -165,6 +165,8 @@
     "color": "Color",
     "size": "Size",
     "remove": "Remove",
+    
+      "pack": "Pack",
     "header": {
       "product": "Product details",
       "quantity": "Quantity",
@@ -175,15 +177,20 @@
       "subtotal": "Subtotal",
       "shipping": "Shipping",
       "shippingNote": "Calculated at checkout",
-      "estimatedTotal": "Estimated total",
       "checkout": "Proceed to checkout",
       "cod": "Cash on delivery",
-      "continue": "Continue shopping"
+      "continue": "Continue shopping",
+      "total": "Total"
     },
     "empty": {
       "title": "Your cart is empty",
       "text": "Browse the collection and add something you like.",
       "cta": "Start shopping"
     }
-  }
+  },
+  "shipping": {
+  "flat": "{{price}} flat shipping",
+  "areas": "Cairo & Giza only",
+  "cheapest": "Cheapest shipping in Egypt"
+}
 }

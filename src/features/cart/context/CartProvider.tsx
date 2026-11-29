@@ -20,52 +20,50 @@ export default function CartProvider({ children }: Readonly<{ children: ReactNod
     return () => window.removeEventListener("storage", onStorage)
   }, [])
 
-  const addItem = useCallback(({ product, variant, quantity = 1 }: AddToCartInput) => {
-    const maxQty = Math.min(MAX_QTY, variant.stock)
-    if (maxQty < 1) return
+  const addItem = useCallback(({ product, pack, quantity = 1 }: AddToCartInput) => {
+  const maxQty = Math.min(MAX_QTY, pack.stock)
+  if (maxQty < 1) return
 
-    setItems((prev) => {
-      const existing = prev.find((item) => item.variantId === variant.id)
-      if (existing) {
-        return prev.map((item) =>
-          item.variantId === variant.id
-            ? { ...item, maxQty, quantity: Math.min(maxQty, item.quantity + quantity) }
-            : item
-        )
-      }
-      return [
-        ...prev,
-        {
-          variantId: variant.id,
-          productId: product.id,
-          nameEn: product.nameEn,
-          nameAr: product.nameAr,
-          image: product.image,
-          category: product.category,
-          price: product.price,
-          size: variant.size,
-          color: variant.color,
-          quantity: Math.min(maxQty, quantity),
-          maxQty,
-        },
-      ]
-    })
-  }, [])
-
-  const updateQuantity = useCallback((variantId: string, quantity: number) => {
-    setItems((prev) =>
-      prev.map((item) =>
-        item.variantId === variantId
-          ? { ...item, quantity: Math.min(item.maxQty, Math.max(1, quantity)) }
+  setItems((prev) => {
+    const existing = prev.find((item) => item.packId === pack.id)
+    if (existing) {
+      return prev.map((item) =>
+        item.packId === pack.id
+          ? { ...item, maxQty, quantity: Math.min(maxQty, item.quantity + quantity) }
           : item
       )
+    }
+    return [
+      ...prev,
+      {
+        packId: pack.id,
+        productId: product.id,
+        nameEn: product.nameEn,
+        nameAr: product.nameAr,
+        image: product.image,
+        category: product.category,
+        pieces: pack.pieces,
+        price: pack.price,
+        quantity: Math.min(maxQty, quantity),
+        maxQty,
+      },
+    ]
+  })
+}, [])
+
+const updateQuantity = useCallback((packId: string, quantity: number) => {
+  setItems((prev) =>
+    prev.map((item) =>
+      item.packId === packId
+        ? { ...item, quantity: Math.min(item.maxQty, Math.max(1, quantity)) }
+        : item
     )
-  }, [])
+  )
+}, [])
 
-  const removeItem = useCallback((variantId: string) => {
-    setItems((prev) => prev.filter((item) => item.variantId !== variantId))
-  }, [])
-
+const removeItem = useCallback((packId: string) => {
+  setItems((prev) => prev.filter((item) => item.packId !== packId))
+}, [])
   const clear = useCallback(() => setItems([]), [])
 
   const count = useMemo(() => items.reduce((sum, item) => sum + item.quantity, 0), [items])
