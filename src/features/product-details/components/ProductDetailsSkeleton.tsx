@@ -9,7 +9,7 @@ export default function ProductDetailsSkeleton() {
         <div className="mt-4 grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
           
           <div className="flex flex-col items-center">
-            <div className="aspect-[4/5] w-full max-w-md animate-pulse bg-line lg:aspect-square lg:h-[clamp(20rem,calc(100dvh_-_14.5rem),40rem)] lg:w-auto lg:max-w-full" />
+            <div className="aspect-[4/5] w-full max-w-md animate-pulse bg-line lg:aspect-square lg:h-[clamp(20rem,calc(100dvh_-_var(--header-h)_-_10.5rem),40rem)] lg:w-auto lg:max-w-full" />
             <div className="mt-3 hidden gap-2 md:flex">
               <div className="aspect-[4/5] w-14 animate-pulse bg-line lg:aspect-square" />
               <div className="aspect-[4/5] w-14 animate-pulse bg-line lg:aspect-square" />

@@ -34,7 +34,7 @@ export default function ProductGallery({ images, alt }: ProductGalleryProps) {
 return (
   <div className="flex flex-col items-center">
     <div
-      className="relative aspect-[4/5] w-full max-w-md overflow-hidden bg-panel lg:aspect-square lg:h-[clamp(20rem,calc(100dvh_-_14.5rem),40rem)] lg:w-auto lg:max-w-full"
+      className="relative aspect-[4/5] w-full max-w-md overflow-hidden bg-panel lg:aspect-square lg:h-[clamp(20rem,calc(100dvh_-_var(--header-h)_-_10.5rem),40rem)] lg:w-auto lg:max-w-full"
       onTouchStart={(event) => {
         touchStartX.current = event.touches[0].clientX
       }}

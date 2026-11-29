@@ -13,7 +13,7 @@
 .reveal[data-dir="start"] { --tx: -2rem; }
 .reveal[data-dir="end"] { --tx: 2rem; }
 
-/* في RTL الاتجاهين بيتبدلوا */
+
 :where([dir="rtl"]) .reveal[data-dir="start"] { --tx: 2rem; }
 :where([dir="rtl"]) .reveal[data-dir="end"] { --tx: -2rem; }
 
@@ -28,5 +28,29 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+:where([dir="rtl"]) .marquee-track {
+  animation-direction: reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
   }
 }

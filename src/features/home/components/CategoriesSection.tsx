@@ -9,7 +9,7 @@ export default function CategoriesSection() {
   const { t } = useLanguage()
 
   return (
-    <section id="categories" className="scroll-mt-20 py-16 lg:py-24">
+    <section id="categories" className="scroll-mt-[calc(var(--header-h)_+_1rem)].py-16 lg:py-24">
       <Container>
         <Reveal direction="top">
           <SectionHeading

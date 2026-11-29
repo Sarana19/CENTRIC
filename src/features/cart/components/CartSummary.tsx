@@ -17,7 +17,7 @@ export default function CartSummary({ subtotal }: CartSummaryProps) {
   const total = subtotal + SHIPPING_FEE
 
   return (
-    <div className="lg:sticky lg:top-24">
+    <div className="lg:sticky lg:top-[calc(var(--header-h)_+_1.5rem)].">
       <aside className="border border-line bg-card p-6">
         <h2 className="text-h4 uppercase">{t("cart.summary.title")}</h2>
 

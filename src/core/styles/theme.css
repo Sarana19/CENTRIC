@@ -84,4 +84,7 @@
   [dir="rtl"] *:not(.keep-tracking) {
   letter-spacing: 0 !important;
   }
+  :root {
+  --header-h: 6rem; 
+}
 }
