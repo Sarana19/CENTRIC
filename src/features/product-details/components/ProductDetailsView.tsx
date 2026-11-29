@@ -9,12 +9,13 @@ import { getGallery } from "../../products/utils/productHelpers"
 import AddToCartPanel from "./AddToCartPanel"
 import ProductGallery from "./ProductGallery"
 import ProductInfo from "./ProductInfo"
+import { usePackSelection } from "../hooks/usePackSelection"
 
 export default function ProductDetailsView({ product }: Readonly<{ product: Product }>) {
   const { t, language } = useLanguage()
   const name = language === "ar" ? product.nameAr : product.nameEn
   const category = CATEGORIES.find((c) => c.slug === product.category)
-
+  const selection = usePackSelection(product)
   const crumbs: Crumb[] = [
     { label: t("nav.shop"), to: ROUTES.shop },
     ...(category
@@ -34,11 +35,11 @@ export default function ProductDetailsView({ product }: Readonly<{ product: Prod
       </Reveal>
 
       <Reveal direction="end" delay={100}>
-        <div className="flex flex-col gap-5">
-          <ProductInfo product={product} />
-          <AddToCartPanel product={product} />
-        </div>
-      </Reveal>
+  <div className="flex flex-col gap-5">
+    <ProductInfo product={product} pack={selection.pack} />
+    <AddToCartPanel product={product} selection={selection} />
+  </div>
+</Reveal>
     </div>
   </Container>
 </section>

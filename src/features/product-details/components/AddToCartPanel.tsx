@@ -1,23 +1,28 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
-import { Banknote, Check, ShoppingBag } from "lucide-react"
+import { Banknote, Check, ShoppingBag, Truck } from "lucide-react"
 import QuantityStepper from "../../../core/components/QuantityStepper"
 import { useLanguage } from "../../../core/hooks/useLanguage"
+import { useShippingText } from "../../../core/hooks/useShippingText"
 import { BTN_PRIMARY } from "../../../core/constants/styles"
 import { ROUTES } from "../../../app/routes/routes"
 import { MAX_QTY } from "../../cart/constants/cart"
 import { useCart } from "../../cart/hooks/useCart"
 import type { Product } from "../../products/types"
-import { LOW_STOCK_THRESHOLD, isSoldOut } from "../../products/utils/productHelpers"
-import { useVariantSelection } from "../hooks/useVariantSelection"
-import ColorPicker from "./ColorPicker"
-import SizePicker from "./SizePicker"
+import { LOW_STOCK_THRESHOLD } from "../../products/utils/productHelpers"
+import type { PackSelection } from "../hooks/usePackSelection"
+import PackPicker from "./PackPicker"
 
-export default function AddToCartPanel({ product }: Readonly<{ product: Product }>) {
+interface AddToCartPanelProps {
+  readonly product: Product
+  readonly selection: PackSelection
+}
+
+export default function AddToCartPanel({ product, selection }: AddToCartPanelProps) {
   const { t } = useLanguage()
+  const shipping = useShippingText()
   const { items, addItem } = useCart()
-  const { colors, sizes, color, selectedSize, variant, selectColor, selectSize } =
-  useVariantSelection(product)
+  const { pack, bestValueId, selectPack } = selection
   const [quantity, setQuantity] = useState(1)
   const [added, setAdded] = useState(false)
 
@@ -27,20 +32,15 @@ export default function AddToCartPanel({ product }: Readonly<{ product: Product 
     return () => clearTimeout(id)
   }, [added])
 
-  const inCart = items.find((item) => item.variantId === variant?.id)?.quantity ?? 0
-  const maxQty = variant ? Math.min(MAX_QTY, variant.stock) : 1
+  const inCart = items.find((item) => item.packId === pack.id)?.quantity ?? 0
+  const maxQty = Math.min(MAX_QTY, pack.stock)
   const remaining = Math.max(0, maxQty - inCart)
   const qty = Math.min(quantity, Math.max(1, remaining))
 
-  const soldOut = isSoldOut(product) || sizes.every((option) => option.stock === 0)
-
   let label = t("product.addToCart")
   let disabled = false
-  if (soldOut) {
+  if (pack.stock === 0) {
     label = t("products.soldOut")
-    disabled = true
-  } else if (!variant) {
-    label = t("product.selectSize")
     disabled = true
   } else if (remaining < 1) {
     label = t("product.maxInCart")
@@ -50,31 +50,31 @@ export default function AddToCartPanel({ product }: Readonly<{ product: Product 
   }
 
   function handleAdd() {
-    if (!variant || remaining < 1) return
-    addItem({ product, variant, quantity: qty })
+    if (remaining < 1) return
+    addItem({ product, pack, quantity: qty })
     setQuantity(1)
     setAdded(true)
   }
 
-  const showLowStock = variant && variant.stock > 0 && variant.stock <= LOW_STOCK_THRESHOLD
+  const showLowStock = pack.stock > 0 && pack.stock <= LOW_STOCK_THRESHOLD
 
   return (
     <div className="flex flex-col gap-4">
-    <ColorPicker colors={colors} selected={color} onSelect={selectColor} />
-      <SizePicker sizes={sizes} selected={selectedSize} onSelect={selectSize} />
+      <PackPicker
+        packs={product.packs}
+        selectedId={pack.id}
+        bestValueId={bestValueId}
+        onSelect={selectPack}
+      />
 
       {showLowStock && (
         <p className="text-body-sm font-medium text-primary">
-          {t("product.lowStock").replace("{{count}}", String(variant.stock))}
+          {t("product.lowStock").replace("{{count}}", String(pack.stock))}
         </p>
       )}
 
       <div className="flex flex-col gap-3 sm:flex-row">
-        <QuantityStepper
-          value={qty}
-          max={Math.max(1, remaining)}
-          onChange={setQuantity}
-        />
+        <QuantityStepper value={qty} max={Math.max(1, remaining)} onChange={setQuantity} />
         <button
           type="button"
           disabled={disabled}
@@ -98,10 +98,20 @@ export default function AddToCartPanel({ product }: Readonly<{ product: Product 
         </p>
       )}
 
-      <p className="flex items-center gap-2 border-t border-line pt-3 text-body-sm text-muted">
-        <Banknote size={16} />
-        {t("cart.summary.cod")}
-      </p>
+      <ul className="flex flex-col gap-2 border-t border-line pt-3 text-body-sm text-muted">
+        <li className="flex items-start gap-2">
+          <Truck size={16} className="mt-0.5 shrink-0" />
+          <span>
+            <span className="font-medium text-ink">{shipping.cheapest}</span>
+            <br />
+            {shipping.flat} · {shipping.areas}
+          </span>
+        </li>
+        <li className="flex items-center gap-2">
+          <Banknote size={16} className="shrink-0" />
+          {t("cart.summary.cod")}
+        </li>
+      </ul>
     </div>
   )
 }

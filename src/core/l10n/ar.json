@@ -81,9 +81,10 @@
   
   "products": { "quickAdd": "إضافة سريعة", "soldOut": "نفدت الكمية" },
   "product": {
-    "color": "اللون",
-    "size": "المقاس",
-    "selectSize": "اختر المقاس",
+    "pack": "اختر الباقة",
+"perPiece": "{{price}} للقطعة",
+"bestValue": "الأفضل قيمة",
+"freeSize": "مقاس واحد يناسب من {{from}} إلى {{to}}",
     "addToCart": "أضف إلى السلة",
     "added": "تمت الإضافة",
     "maxInCart": "وصلت للحد الأقصى في السلة",
