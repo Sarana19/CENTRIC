@@ -1,12 +1,12 @@
 import type { LucideIcon } from "lucide-react"
 
-interface ValueItemProps {
+interface BrandPointItemProps {
   readonly icon: LucideIcon
   readonly title: string
   readonly text: string
 }
 
-export default function ValueItem({ icon: Icon, title, text }: ValueItemProps) {
+export default function BrandPointItem({ icon: Icon, title, text }: BrandPointItemProps) {
   return (
     <div className="flex flex-col gap-3">
       <span className="grid size-12 place-items-center border border-ink text-ink">

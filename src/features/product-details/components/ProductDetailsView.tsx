@@ -10,6 +10,7 @@ import AddToCartPanel from "./AddToCartPanel"
 import ProductGallery from "./ProductGallery"
 import ProductInfo from "./ProductInfo"
 import { usePackSelection } from "../hooks/usePackSelection"
+import ProductSpecs from "./ProductSpecs"
 
 export default function ProductDetailsView({ product }: Readonly<{ product: Product }>) {
   const { t, language } = useLanguage()
@@ -25,6 +26,7 @@ export default function ProductDetailsView({ product }: Readonly<{ product: Prod
   ]
 
   return (
+    <>
     <section className="overflow-x-clip py-4 lg:py-10">
   <Container>
     <Breadcrumbs items={crumbs} />
@@ -43,5 +45,7 @@ export default function ProductDetailsView({ product }: Readonly<{ product: Prod
     </div>
   </Container>
 </section>
+<ProductSpecs />
+</>
   )
 }

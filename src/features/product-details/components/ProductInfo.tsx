@@ -4,7 +4,7 @@ import { useLanguage } from "../../../core/hooks/useLanguage"
 import { formatPrice } from "../../../core/utils/formatPrice"
 import { ROUTES } from "../../../app/routes/routes"
 import { CATEGORIES } from "../../products/constants/categories"
-import { SIZE_RANGE } from "../../products/constants/sizing"
+import { SIZE_RANGE } from "../../../core/constants/sizing"
 import type { PackOption, Product } from "../../products/types"
 import { formatPieces, getDiscountPercent } from "../../products/utils/productHelpers"
 

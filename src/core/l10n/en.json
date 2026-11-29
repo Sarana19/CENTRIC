@@ -84,7 +84,7 @@
       "eyebrow": "Architectural footwear foundation",
       "titleLead": "Basic but",
       "titleAccent": "better.",
-      "subtitle": "Everyday socks with clean lines and a comfortable fit. Simple to order, easy to wear.",
+      "subtitle": "Comfort you notice from the very first wear.",
       "cta": "Shop now",
       "secondary": "Browse categories"
     },
@@ -97,25 +97,11 @@
       "subtitle": "Fresh in the collection.",
       "viewAll": "Shop all"
     },
-    "values": {
-      "title": "Why CENTRIC",
-      "quality": {
-        "title": "Quality materials",
-        "text": "Soft, durable fabrics made for everyday wear."
-      },
-      "comfort": {
-        "title": "All-day comfort",
-        "text": "Thoughtful cuts that fit well and stay in place."
-      },
-      "cod": {
-        "title": "Cash on delivery",
-        "text": "Pay when your order arrives."
-      },
-      "simple": {
-        "title": "Simple ordering",
-        "text": "No account needed. Add to cart and check out as a guest."
-      }
-    },
+    "why": {
+  "title": "Why CENTRIC?",
+  "intro": "At CENTRIC we care about the details that make a difference in everyday use, so we chose flexible, comfortable fabrics that combine quality, practicality and stability.",
+  "closing": "Because we believe small details make the biggest difference."
+},
     "cta": {
       "title": "Questions about your order?",
       "text": "We're happy to help with sizes, orders and delivery.",
@@ -140,8 +126,11 @@
     "goToImage": "Go to image",
     "related": {
       "title": "You may also like",
-      "subtitle": "More from the collection."
-    }
+      "subtitle": "More from the collection."  
+    },
+    "details": {
+    "title": "The Details That Matter"
+  }
   },
   "shop": {
     "eyebrow": "Series",
@@ -193,5 +182,23 @@
   "flat": "{{price}} flat shipping",
   "areas": "Cairo & Giza only",
   "cheapest": "Cheapest shipping in Egypt"
+},
+"brand": {
+  "fabric": {
+    "title": "Premium fabric",
+    "text": "85% treated cotton that helps reduce moisture build-up and unwanted odors, and 15% lycra for better flexibility and a close fit."
+  },
+  "size": {
+    "title": "One size fits most",
+    "text": "A flexible fit for sizes {{from}} to {{to}}, thanks to lycra that stretches and adapts to different foot sizes while staying comfortable."
+  },
+  "elastic": {
+    "title": "Comfort-fit elastic",
+    "text": "An elastic designed to hold the sock in place without squeezing your leg, so you get stability without the tight feeling."
+  },
+  "styles": {
+    "title": "Four styles",
+    "text": "Ankle for everyday wear and sneakers, Half for a practical balance, Classic for more coverage and a classic look, and Secret for a low-profile fit."
+  }
 }
 }

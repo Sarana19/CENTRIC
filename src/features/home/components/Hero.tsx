@@ -5,10 +5,12 @@ import SafeImage from "../../../core/components/SafeImage"
 import { useLanguage } from "../../../core/hooks/useLanguage"
 import { BTN_OUTLINE, BTN_PRIMARY } from "../../../core/constants/styles"
 import { ROUTES } from "../../../app/routes/routes"
+import { useShippingText } from "../../../core/hooks/useShippingText"
+import { Truck } from "lucide-react"
 
 export default function Hero() {
   const { t } = useLanguage()
-
+  const shipping = useShippingText()
   return (
     <section className="overflow-hidden">
       <Container className="grid items-center gap-10 py-12 lg:grid-cols-2 lg:gap-16 lg:py-15">
@@ -39,6 +41,12 @@ export default function Hero() {
               {t("home.hero.secondary")}
             </a>
           </Reveal>
+          <Reveal direction="top" delay={400}>
+  <p className="flex items-center gap-2 font-label text-label text-ink">
+    <Truck size={18} className="text-primary" />
+    {shipping.cheapest} · {shipping.price}
+  </p>
+</Reveal>
         </div>
 
         <Reveal direction="end" delay={150}>
