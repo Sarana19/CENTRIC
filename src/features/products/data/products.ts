@@ -1,101 +1,88 @@
-import type { Product, ProductVariant } from "../types"
-import { COLORS, type ColorKey } from "../constants/colors"
-import type { Language } from "../../../core/l10n"
+import type { PackOption, Product } from "../types"
 
-export const getColorName = (color: ColorKey, language: Language) =>
-  language === "ar" ? COLORS[color].ar : COLORS[color].en
-
-
-// TEMP: 
-const SIZES = ["S/M (38–41)", "L/XL (42–46)"]
-
-
-
-
-
-function makeVariants(
+const pack = (
   productId: string,
-  colors: readonly ColorKey[],
-  stockOf: (color: ColorKey, size: string) => number = () => 20
-): ProductVariant[] {
-  return colors.flatMap((color, ci) =>
-    SIZES.map((size, si) => ({
-      id: `${productId}-${ci}-${si}`,
-      size,
-      color,
-      stock: stockOf(color, size),
-    }))
-  )
-}
-
+  pieces: number,
+  price: number,
+  extra: { oldPrice?: number; stock?: number } = {}
+): PackOption => ({
+  id: `${productId}-${pieces}`,
+  pieces,
+  price,
+  oldPrice: extra.oldPrice,
+  stock: extra.stock ?? 20,
+})
 
 const DESC = {
   en: "A soft, structured everyday sock with a clean, minimal look.",
   ar: "جورب يومي ناعم بخطوط نظيفة وشكل بسيط.",
 }
 
-
 export const MOCK_PRODUCTS: Product[] = [
   {
     id: "1", nameEn: "Loafer Ribbed Ankle", nameAr: "لوفر ريب أنكل",
-    descriptionEn: DESC.en, descriptionAr: DESC.ar,
-    price: 190, image: "/images/products/p1.jpg",
+    descriptionEn: "A soft everyday ankle sock. Colors in each pack of 6: 3 black, 3 white.",
+    descriptionAr: "جورب أنكل يومي ناعم. الألوان في باقة الـ 6: 3 أسود و3 أبيض.",
+    image: "/images/products/p1.jpg",
     extraImages: ["/images/products/p1-2.jpg", "/images/products/p1-3.jpg"],
     category: "ankle", createdAt: "2026-11-01",
-    variants: makeVariants("1", ["black", "white"]),  },
+    packs: [pack("1", 6, 190), pack("1", 12, 350), pack("1", 18, 500)],
+  },
   {
-    id: "2", nameEn: "Foundation Monochrome 3-Pack", nameAr: "فاونديشن مونوكروم (3 قطع)",
+  
+    id: "2", nameEn: "Foundation Monochrome", nameAr: "فاونديشن مونوكروم",
     descriptionEn: DESC.en, descriptionAr: DESC.ar,
-    price: 420, oldPrice: 495, image: "/images/products/p2.jpg",
-    extraImages: ["/images/products/p2-2.jpg"],
+    image: "/images/products/p2.jpg", extraImages: ["/images/products/p2-2.jpg"],
     category: "classic", createdAt: "2026-11-02",
-variants: makeVariants("2", ["black", "grey"]),
+    packs: [
+      pack("2", 6, 210, { oldPrice: 250 }),
+      pack("2", 12, 380, { oldPrice: 450 }),
+      pack("2", 24, 700, { oldPrice: 880 }),
+    ],
   },
   {
     id: "3", nameEn: "Architectural Spine Crew", nameAr: "أركيتكتشرال سباين كرو",
     descriptionEn: DESC.en, descriptionAr: DESC.ar,
-    price: 160, image: "/images/products/p3.jpg",
+    image: "/images/products/p3.jpg",
     category: "classic", createdAt: "2026-11-03",
-    variants: makeVariants("3", ["black", "white", "grey"]),
+    packs: [pack("3", 6, 160), pack("3", 12, 300)],
   },
   {
     id: "4", nameEn: "Heavy Gauge Raw Crew", nameAr: "هيفي جيج رو كرو",
     descriptionEn: DESC.en, descriptionAr: DESC.ar,
-    price: 180, image: "/images/products/p4.jpg",
+    image: "/images/products/p4.jpg",
     category: "classic", createdAt: "2026-11-04",
-    variants: makeVariants("4", ["grey", "beige"]),
-  },
-  {
-
-    id: "5", nameEn: "Zero-Show Ergonomic Ankle", nameAr: "زيرو شو إرجونوميك",
-    descriptionEn: DESC.en, descriptionAr: DESC.ar,
-    price: 150, image: "/images/products/p5.jpg",
-    category: "secret", createdAt: "2026-11-05",
-    variants: makeVariants("5", ["beige"], () => 0),
-  },
-  {
-
-    id: "6", nameEn: "Mid-Quarter Structural Rib", nameAr: "ميد كوارتر ستركتشرال ريب",
-    descriptionEn: DESC.en, descriptionAr: DESC.ar,
-    price: 170, image: "/images/products/p6.jpg",
-    category: "half", createdAt: "2026-11-06",
-    variants: makeVariants("6", ["black", "white"], (color) => (color === "black" ? 2 : 20)),
-  },
-  {
-    
-    id: "7", nameEn: "The Complete Wardrobe 5-Pack", nameAr: "الباقة الكاملة (5 قطع)",
-    descriptionEn: DESC.en, descriptionAr: DESC.ar,
-    price: 690, image: "/images/products/p7.jpg",
-    category: "classic", createdAt: "2026-11-07",
-    variants: [{ id: "7-0-0", size: "One size", color: "mixed", stock: 15 }],
-
+    packs: [pack("4", 6, 180), pack("4", 12, 340), pack("4", 18, 480), pack("4", 24, 620)],
   },
   {
   
+    id: "5", nameEn: "Zero-Show Ergonomic Ankle", nameAr: "زيرو شو إرجونوميك",
+    descriptionEn: DESC.en, descriptionAr: DESC.ar,
+    image: "/images/products/p5.jpg",
+    category: "secret", createdAt: "2026-11-05",
+    packs: [pack("5", 6, 150, { stock: 0 }), pack("5", 12, 280, { stock: 0 })],
+  },
+  {
+    
+    id: "6", nameEn: "Mid-Quarter Structural Rib", nameAr: "ميد كوارتر ستركتشرال ريب",
+    descriptionEn: DESC.en, descriptionAr: DESC.ar,
+    image: "/images/products/p6.jpg",
+    category: "half", createdAt: "2026-11-06",
+    packs: [pack("6", 6, 170, { stock: 2 }), pack("6", 12, 320)],
+  },
+  {
+    
+    id: "7", nameEn: "The Complete Wardrobe", nameAr: "ذا كومبليت واردروب",
+    descriptionEn: DESC.en, descriptionAr: DESC.ar,
+    image: "/images/products/p7.jpg",
+    category: "classic", createdAt: "2026-11-07",
+    packs: [pack("7", 12, 330, { stock: 15 })],
+  },
+  {
     id: "8", nameEn: "Thermal Merino Dress Crew", nameAr: "ثيرمال ميرينو دريس كرو",
     descriptionEn: DESC.en, descriptionAr: DESC.ar,
-    price: 240, image: "/images/products/p8.jpg",
+    image: "/images/products/p8.jpg",
     category: "half", createdAt: "2026-11-08",
-    variants: makeVariants("8", ["black", "grey"], (color) => (color === "grey" ? 0 : 20)),
+    packs: [pack("8", 6, 240), pack("8", 12, 450, { stock: 0 })],
   },
 ]

@@ -1,12 +1,12 @@
 import type { CategorySlug } from "./constants/categories"
 import type { SortOption } from "./constants/sortOptions"
 
-import type { ColorKey } from "./constants/colors"
 
-export interface ProductVariant {
+export interface PackOption {
   readonly id: string
-  readonly size: string
-  readonly color: ColorKey
+  readonly pieces: number
+  readonly price: number
+  readonly oldPrice?: number
   readonly stock: number
 }
 
@@ -16,13 +16,11 @@ export interface Product {
   readonly nameAr: string
   readonly descriptionEn: string
   readonly descriptionAr: string
-  readonly price: number
-  readonly oldPrice?: number
   readonly image: string
   readonly extraImages?: readonly string[]
   readonly category: CategorySlug
   readonly createdAt: string
-  readonly variants: readonly ProductVariant[]
+  readonly packs: readonly PackOption[]
 }
 
 export interface ProductsQuery {

@@ -1,4 +1,5 @@
 import type { Product, ProductsPage, ProductsQuery } from "../types"
+  import { getDefaultPack } from "./productHelpers"
 
 export function queryMockProducts(
   all: readonly Product[],
@@ -12,12 +13,14 @@ export function queryMockProducts(
     return product.nameEn.toLowerCase().includes(q) || product.nameAr.includes(q)
   })
 
-  const sorted = filtered.sort((a, b) => {
-    if (sort === "priceAsc") return a.price - b.price
-    if (sort === "priceDesc") return b.price - a.price
-    return b.createdAt.localeCompare(a.createdAt)
-  })
 
+const sorted = filtered.sort((a, b) => {
+  const priceA = getDefaultPack(a).price
+  const priceB = getDefaultPack(b).price
+  if (sort === "priceAsc") return priceA - priceB
+  if (sort === "priceDesc") return priceB - priceA
+  return b.createdAt.localeCompare(a.createdAt)
+})
   const start = (page - 1) * pageSize
   return { items: sorted.slice(start, start + pageSize), total: sorted.length }
 }

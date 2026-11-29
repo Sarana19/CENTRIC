@@ -1,8 +1,9 @@
 import type { Language } from "../l10n"
 
-export function formatPrice(value: number, language: Language) {
+export function formatPrice(value: number, language: Language, fractionDigits = 0) {
   const amount = new Intl.NumberFormat(language === "ar" ? "ar-EG" : "en-US", {
-    maximumFractionDigits: 0,
+    minimumFractionDigits: fractionDigits,
+    maximumFractionDigits: fractionDigits,
   }).format(value)
 
   return language === "ar" ? `${amount} ج.م` : `${amount} EGP`

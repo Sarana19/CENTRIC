@@ -5,7 +5,12 @@ import { useLanguage } from "../../../core/hooks/useLanguage"
 import { formatPrice } from "../../../core/utils/formatPrice"
 import { ROUTES } from "../../../app/routes/routes"
 import type { Product } from "../types"
-import { getDiscountPercent, isSoldOut } from "../utils/productHelpers"
+import {
+  formatPieces,
+  getDefaultPack,
+  getDiscountPercent,
+  isSoldOut,
+} from "../utils/productHelpers"
 
 interface ProductCardProps {
   readonly product: Product
@@ -16,7 +21,8 @@ export default function ProductCard({ product, onQuickAdd }: ProductCardProps) {
   const { t, language } = useLanguage()
   const name = language === "ar" ? product.nameAr : product.nameEn
   const href = ROUTES.product(product.id)
-  const discount = getDiscountPercent(product)
+  const pack = getDefaultPack(product)
+  const discount = getDiscountPercent(pack)
   const soldOut = isSoldOut(product)
 
   return (
@@ -64,13 +70,16 @@ export default function ProductCard({ product, onQuickAdd }: ProductCardProps) {
         to={href}
         className="mt-3 flex flex-col gap-1 xl:flex-row xl:items-start xl:justify-between xl:gap-3"
       >
-        <h3 className="min-w-0 text-body-sm font-medium">{name}</h3>
+        <div className="min-w-0">
+          <h3 className="text-body-sm font-medium">{name}</h3>
+          <p className="mt-0.5 text-caption text-muted">{formatPieces(pack.pieces, language)}</p>
+        </div>
         <span className="flex flex-wrap items-baseline gap-x-2 font-label text-label xl:shrink-0 xl:justify-end">
-          {product.oldPrice && (
-            <s className="text-caption text-muted">{formatPrice(product.oldPrice, language)}</s>
+          {pack.oldPrice && (
+            <s className="text-caption text-muted">{formatPrice(pack.oldPrice, language)}</s>
           )}
-          <span className={product.oldPrice ? "text-primary" : "text-ink"}>
-            {formatPrice(product.price, language)}
+          <span className={pack.oldPrice ? "text-primary" : "text-ink"}>
+            {formatPrice(pack.price, language)}
           </span>
         </span>
       </Link>
