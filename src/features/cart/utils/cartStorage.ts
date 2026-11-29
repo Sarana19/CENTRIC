@@ -1,3 +1,4 @@
+import { isColorKey } from "../../products/constants/colors"
 import { CART_STORAGE_KEY, MAX_QTY } from "../constants/cart"
 import type { CartItem } from "../types"
 
@@ -13,8 +14,8 @@ function isCartItem(value: unknown): value is CartItem {
     typeof v.category === "string" &&
     typeof v.price === "number" &&
     typeof v.size === "string" &&
-    typeof v.colorEn === "string" &&
-    typeof v.colorAr === "string" &&
+    typeof v.color === "string" &&
+isColorKey(v.color) &&
     typeof v.quantity === "number" &&
     v.quantity >= 1 &&
     typeof v.maxQty === "number" &&
@@ -32,7 +33,7 @@ export function loadCart(): CartItem[] {
       .filter(isCartItem)
       .map((item) => ({ ...item, quantity: Math.min(item.quantity, item.maxQty, MAX_QTY) }))
   } catch {
-    return [] // JSON بايظ أو الـ storage مقفول
+    return [] 
   }
 }
 
@@ -40,6 +41,6 @@ export function saveCart(items: readonly CartItem[]) {
   try {
     localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items))
   } catch {
-    // الـ storage ممتلي أو مقفول: السلة هتشتغل في الجلسة بس
+    // Ignore errors, e.g. if localStorage is full or unavailable
   }
 }

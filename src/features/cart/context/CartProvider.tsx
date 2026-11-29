@@ -11,7 +11,7 @@ export default function CartProvider({ children }: Readonly<{ children: ReactNod
     saveCart(items)
   }, [items])
 
-  // لو السلة اتغيرت من تاب تاني
+  
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
       if (event.key === CART_STORAGE_KEY) setItems(loadCart())
@@ -44,8 +44,7 @@ export default function CartProvider({ children }: Readonly<{ children: ReactNod
           category: product.category,
           price: product.price,
           size: variant.size,
-          colorEn: variant.colorEn,
-          colorAr: variant.colorAr,
+          color: variant.color,
           quantity: Math.min(maxQty, quantity),
           maxQty,
         },

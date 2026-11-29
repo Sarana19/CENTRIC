@@ -7,6 +7,7 @@ import { formatPrice } from "../../../core/utils/formatPrice"
 import { ROUTES } from "../../../app/routes/routes"
 import { CATEGORIES } from "../../products/constants/categories"
 import type { CartItem } from "../types"
+import { getColorName } from "../../products/data/products"
 
 interface CartItemRowProps {
   readonly item: CartItem
@@ -18,7 +19,7 @@ export default function CartItemRow({ item, onQuantityChange, onRemove }: CartIt
   const { t, language } = useLanguage()
   const isAr = language === "ar"
   const name = isAr ? item.nameAr : item.nameEn
-  const color = isAr ? item.colorAr : item.colorEn
+  const colorName = getColorName(item.color, language)
   const category = CATEGORIES.find((c) => c.slug === item.category)
   const href = ROUTES.product(item.productId)
 
@@ -42,7 +43,7 @@ export default function CartItemRow({ item, onQuantityChange, onRemove }: CartIt
             {name}
           </Link>
           <p className="mt-1 text-body-sm text-muted">
-            {t("cart.color")}: {color} · {t("cart.size")}: {item.size}
+            {t("cart.color")}: {colorName} · {t("cart.size")}: {item.size}
           </p>
         </div>
       </div>

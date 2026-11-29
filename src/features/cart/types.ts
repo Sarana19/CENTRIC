@@ -1,4 +1,5 @@
 import type { CategorySlug } from "../products/constants/categories"
+import type { ColorKey } from "../products/constants/colors"
 
 export interface CartItem {
   readonly variantId: string
@@ -9,8 +10,7 @@ export interface CartItem {
   readonly category: CategorySlug
   readonly price: number
   readonly size: string
-  readonly colorEn: string
-  readonly colorAr: string
+  readonly color: ColorKey
   readonly quantity: number
   readonly maxQty: number
 }
