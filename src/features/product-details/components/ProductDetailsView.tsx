@@ -11,6 +11,7 @@ import ProductGallery from "./ProductGallery"
 import ProductInfo from "./ProductInfo"
 import { usePackSelection } from "../hooks/usePackSelection"
 import ProductSpecs from "./ProductSpecs"
+import RelatedProducts from "./RelatedProducts"
 
 export default function ProductDetailsView({ product }: Readonly<{ product: Product }>) {
   const { t, language } = useLanguage()
@@ -46,6 +47,7 @@ export default function ProductDetailsView({ product }: Readonly<{ product: Prod
   </Container>
 </section>
 <ProductSpecs />
+<RelatedProducts product={product} />
 </>
   )
 }

@@ -7,9 +7,11 @@ import { BTN_PRIMARY } from "../../../core/constants/styles"
 import { buildWhatsAppLink } from "../../../core/utils/whatsapp"
 import ContactCard from "../components/ContactCard"
 import SocialLinks from "../components/SocialLinks"
+import { useShippingText } from "../../../core/hooks/useShippingText"
 
 export default function ContactPage() {
   const { t } = useLanguage()
+  const shipping = useShippingText()
 
   const whatsappLink = buildWhatsAppLink(CONTACT.whatsappNumber)
   const orderLink = buildWhatsAppLink(CONTACT.whatsappNumber, t("contact.orders.message"))
@@ -56,7 +58,7 @@ export default function ContactPage() {
                 label={t("contact.orders.label")}
                 title={t("contact.orders.title")}
                 description={t("contact.orders.text")}
-                hint={t("contact.orders.hint")}
+                hint={`${shipping.cheapest} · ${shipping.flat}`}
               >
                 <a
                   href={orderLink}

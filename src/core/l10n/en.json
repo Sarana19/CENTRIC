@@ -65,10 +65,9 @@
     },
     "orders": {
       "label": "Online only",
-      "title": "Delivery across Egypt",
+      "title": "Delivery in Cairo & Giza",
       "text": "Send your name and the phone number you ordered with on WhatsApp, and we'll check your order.",
-      "hint": "Delivery within 2–4 business days",
-      "button": "Check my order",
+            "button": "Check my order",
       "message": "Hi CENTRIC, I'd like to check my order.\nName: \nPhone: "
     },
     "social": "Follow us"
