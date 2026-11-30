@@ -67,7 +67,7 @@
       "label": "Online only",
       "title": "Delivery in Cairo & Giza",
       "text": "Send your name and the phone number you ordered with on WhatsApp, and we'll check your order.",
-            "button": "Check my order",
+      "button": "Check my order",
       "message": "Hi CENTRIC, I'd like to check my order.\nName: \nPhone: "
     },
     "social": "Follow us"
@@ -97,23 +97,23 @@
       "viewAll": "Shop all"
     },
     "why": {
-  "title": "Why CENTRIC?",
-  "intro": "At CENTRIC we care about the details that make a difference in everyday use, so we chose flexible, comfortable fabrics that combine quality, practicality and stability.",
-  "closing": "Because we believe small details make the biggest difference."
-},
+      "title": "Why CENTRIC?",
+      "intro": "At CENTRIC we care about the details that make a difference in everyday use, so we chose flexible, comfortable fabrics that combine quality, practicality and stability.",
+      "closing": "Because we believe small details make the biggest difference."
+    },
     "cta": {
       "title": "Questions about your order?",
       "text": "We're happy to help with sizes, orders and delivery.",
       "button": "Contact us"
     }
   },
-  
+
   "products": { "quickAdd": "Quick add", "soldOut": "Sold out" },
   "product": {
     "pack": "Choose a pack",
-"perPiece": "{{price}} / piece",
-"bestValue": "Best value",
-"freeSize": "One size fits {{from}}–{{to}}",
+    "perPiece": "{{price}} / piece",
+    "bestValue": "Best value",
+    "freeSize": "One size fits {{from}}–{{to}}",
     "addToCart": "Add to cart",
     "added": "Added to cart",
     "maxInCart": "Maximum quantity in cart",
@@ -125,11 +125,11 @@
     "goToImage": "Go to image",
     "related": {
       "title": "You may also like",
-      "subtitle": "More from the collection."  
+      "subtitle": "More from the collection."
     },
     "details": {
-    "title": "The Details That Matter"
-  }
+      "title": "The Details That Matter"
+    }
   },
   "shop": {
     "eyebrow": "Series",
@@ -154,8 +154,8 @@
     "color": "Color",
     "size": "Size",
     "remove": "Remove",
-    
-      "pack": "Pack",
+
+    "pack": "Pack",
     "header": {
       "product": "Product details",
       "quantity": "Quantity",
@@ -178,79 +178,109 @@
     }
   },
   "shipping": {
-  "flat": "{{price}} flat shipping",
-  "areas": "Cairo & Giza only",
-  "cheapest": "Cheapest shipping in Egypt"
-},
-"brand": {
-  "fabric": {
-    "title": "Premium fabric",
-    "text": "85% treated cotton that helps reduce moisture build-up and unwanted odors, and 15% lycra for better flexibility and a close fit."
+    "flat": "{{price}} flat shipping",
+    "areas": "Cairo & Giza only",
+    "cheapest": "Cheapest shipping in Egypt"
   },
-  "size": {
-    "title": "One size fits most",
-    "text": "A flexible fit for sizes {{from}} to {{to}}, thanks to lycra that stretches and adapts to different foot sizes while staying comfortable."
+  "brand": {
+    "fabric": {
+      "title": "Premium fabric",
+      "text": "85% treated cotton that helps reduce moisture build-up and unwanted odors, and 15% lycra for better flexibility and a close fit."
+    },
+    "size": {
+      "title": "One size fits most",
+      "text": "A flexible fit for sizes {{from}} to {{to}}, thanks to lycra that stretches and adapts to different foot sizes while staying comfortable."
+    },
+    "elastic": {
+      "title": "Comfort-fit elastic",
+      "text": "An elastic designed to hold the sock in place without squeezing your leg, so you get stability without the tight feeling."
+    },
+    "styles": {
+      "title": "Four styles",
+      "text": "Ankle for everyday wear and sneakers, Half for a practical balance, Classic for more coverage and a classic look, and Secret for a low-profile fit."
+    }
   },
-  "elastic": {
-    "title": "Comfort-fit elastic",
-    "text": "An elastic designed to hold the sock in place without squeezing your leg, so you get stability without the tight feeling."
+  "checkout": {
+    "title": "Order verification",
+    "details": {
+      "title": "Shipping & customer details",
+      "subtitle": "Please provide your delivery information so we can ship your order."
+    },
+    "fields": {
+      "fullName": "Full name",
+      "fullNamePlaceholder": "Karim El-Sayed",
+      "phone": "Phone number",
+      "phonePlaceholder": "100 123 4567",
+      "governorate": "Governorate",
+      "governoratePlaceholder": "Select governorate",
+      "city": "City / district",
+      "cityPlaceholder": "e.g. New Cairo, Dokki",
+      "address": "Detailed address",
+      "addressPlaceholder": "Street 9, Building 44, 3rd floor, Apt 301",
+      "notes": "Delivery notes",
+      "optional": "optional",
+      "notesPlaceholder": "Landmarks or preferred delivery timing..."
+    },
+    "governorates": { "cairo": "Cairo", "giza": "Giza" },
+    "payment": {
+      "title": "Payment method",
+      "cod": "Cash on delivery (COD)",
+      "codText": "Pay in cash when your order arrives."
+    },
+    "bag": {
+      "title": "Order bag",
+      "totalPayable": "Total payable",
+      "cashOnArrival": "Cash upon arrival",
+      "placeOrder": "Place order (cash on delivery)",
+      "placing": "Placing your order...",
+      "inspect": "Please check your items when they arrive, before paying the courier.",
+      "backToCart": "Back to cart"
+    },
+    "errors": {
+      "name": "Please enter your full name.",
+      "phone": "Enter a valid Egyptian mobile number, for example 100 123 4567.",
+      "governorate": "Please choose your governorate.",
+      "city": "Please enter your city or district.",
+      "address": "Please enter your detailed address.",
+      "notes": "Notes can be up to 300 characters."
+    },
+    "confirmed": {
+      "title": "Order placed",
+      "number": "Your order number",
+      "text": "Thank you! We've received your order and our team will contact you to confirm it.",
+      "continue": "Continue shopping",
+      "whatsapp": "Message us on WhatsApp",
+      "whatsappMessage": "Hi CENTRIC, my order number is {{orderNumber}}."
+    }
   },
-  "styles": {
-    "title": "Four styles",
-    "text": "Ankle for everyday wear and sneakers, Half for a practical balance, Classic for more coverage and a classic look, and Secret for a low-profile fit."
+  "admin": {
+    "login": {
+      "title": "Admin portal",
+      "subtitle": "Sign in with your authorized admin credentials.",
+      "email": "Email",
+      "emailPlaceholder": "admin@example.com",
+      "password": "Password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "submit": "Sign in to dashboard",
+      "submitting": "Signing in...",
+      "backToStore": "Back to store",
+      "errors": {
+        "email": "Enter a valid email address.",
+        "password": "Enter your password."
+      }
+    },
+    "workspace": "Workspace",
+    "operationsHq": "Operations HQ",
+    "menu": "Menu",
+    "badge": "Admin",
+    "closeMenu": "Close menu",
+    "viewStore": "View store",
+    "logout": "Logout",
+    "nav": {
+      "dashboard": "Dashboard",
+      "products": "Products",
+      "orders": "Orders"
+    }
   }
-},
-"checkout": {
-  "title": "Order verification",
-  "details": {
-    "title": "Shipping & customer details",
-    "subtitle": "Please provide your delivery information so we can ship your order."
-  },
-  "fields": {
-    "fullName": "Full name",
-    "fullNamePlaceholder": "Karim El-Sayed",
-    "phone": "Phone number",
-    "phonePlaceholder": "100 123 4567",
-    "governorate": "Governorate",
-    "governoratePlaceholder": "Select governorate",
-    "city": "City / district",
-    "cityPlaceholder": "e.g. New Cairo, Dokki",
-    "address": "Detailed address",
-    "addressPlaceholder": "Street 9, Building 44, 3rd floor, Apt 301",
-    "notes": "Delivery notes",
-    "optional": "optional",
-    "notesPlaceholder": "Landmarks or preferred delivery timing..."
-  },
-  "governorates": { "cairo": "Cairo", "giza": "Giza" },
-  "payment": {
-    "title": "Payment method",
-    "cod": "Cash on delivery (COD)",
-    "codText": "Pay in cash when your order arrives."
-  },
-  "bag": {
-    "title": "Order bag",
-    "totalPayable": "Total payable",
-    "cashOnArrival": "Cash upon arrival",
-    "placeOrder": "Place order (cash on delivery)",
-    "placing": "Placing your order...",
-    "inspect": "Please check your items when they arrive, before paying the courier.",
-    "backToCart": "Back to cart"
-  },
-  "errors": {
-    "name": "Please enter your full name.",
-    "phone": "Enter a valid Egyptian mobile number, for example 100 123 4567.",
-    "governorate": "Please choose your governorate.",
-    "city": "Please enter your city or district.",
-    "address": "Please enter your detailed address.",
-    "notes": "Notes can be up to 300 characters."
-  },
-  "confirmed": {
-    "title": "Order placed",
-    "number": "Your order number",
-    "text": "Thank you! We've received your order and our team will contact you to confirm it.",
-    "continue": "Continue shopping",
-    "whatsapp": "Message us on WhatsApp",
-    "whatsappMessage": "Hi CENTRIC, my order number is {{orderNumber}}."
-  }
-}
 }

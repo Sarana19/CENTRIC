@@ -5,9 +5,12 @@ export const ROUTES = {
   cart: "/cart",
   checkout: "/checkout",
   track: "/track",
-  admin: "/admin",
   productPattern: "/shop/:id",
   product: (id: string) => `/shop/${id}`,
   orderConfirmed: (orderNumber: string) => `/order-confirmed/${orderNumber}`,
   orderConfirmedPattern: "/order-confirmed/:orderNumber",
-} as const
+  admin: "/admin",
+  adminLogin: "/admin/login",
+  adminProducts: "/admin/products",
+  adminOrders: "/admin/orders",
+} as const;
