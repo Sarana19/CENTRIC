@@ -1,0 +1,86 @@
+import { useRef, type FormEvent } from "react"
+import { Navigate, useNavigate } from "react-router-dom"
+import Container from "../../../core/components/Container"
+import Reveal from "../../../core/components/Reveal"
+import { toAppError } from "../../../core/errors/toAppError"
+import { useLanguage } from "../../../core/hooks/useLanguage"
+import { ROUTES } from "../../../app/routes/routes"
+import { useCart } from "../../cart/hooks/useCart"
+import CustomerDetailsForm from "../components/CustomerDetailsForm"
+import OrderBag from "../components/OrderBag"
+import PaymentMethodCard from "../components/PaymentMethodCard"
+import { CHECKOUT_FORM_ID } from "../constants/checkout"
+import { useCheckoutForm } from "../hooks/useCheckoutForm"
+import { usePlaceOrder } from "../hooks/usePlaceOrder"
+
+export default function CheckoutPage() {
+  const { t } = useLanguage()
+  const navigate = useNavigate()
+  const { items, count, subtotal, clear } = useCart()
+  const { values, errors, setField, validate } = useCheckoutForm()
+  const { mutate, isPending, error } = usePlaceOrder()
+  const orderPlaced = useRef(false)
+
+
+  if (items.length === 0 && !orderPlaced.current) {
+    return <Navigate to={ROUTES.cart} replace />
+  }
+
+  function handleSubmit(event: FormEvent) {
+    event.preventDefault()
+    if (isPending) return
+
+    const customer = validate()
+    if (!customer) return
+
+    mutate(
+      {
+        customer,
+        items: items.map((item) => ({ packId: item.packId, quantity: item.quantity })),
+      },
+      {
+        onSuccess: (result) => {
+          orderPlaced.current = true
+          clear()
+          navigate(ROUTES.orderConfirmed(result.orderNumber), { replace: true })
+        },
+      }
+    )
+  }
+
+  return (
+    <section className="overflow-x-clip py-8 lg:py-12">
+      <Container>
+        <Reveal direction="top">
+          <h1 className="border-b border-line pb-5 text-h2">{t("checkout.title")}</h1>
+        </Reveal>
+
+        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-10">
+          <Reveal direction="bottom">
+            <form
+              id={CHECKOUT_FORM_ID}
+              onSubmit={handleSubmit}
+              noValidate
+              className="flex flex-col gap-6"
+            >
+              <CustomerDetailsForm values={values} errors={errors} onChange={setField} />
+              <PaymentMethodCard />
+            </form>
+          </Reveal>
+
+          <Reveal direction="end" delay={100}>
+            <div className="lg:sticky lg:top-[calc(var(--header-h)_+_1.5rem)]">
+              <OrderBag
+                items={items}
+                count={count}
+                subtotal={subtotal}
+                isPending={isPending}
+                errorMessage={error ? t(toAppError(error).messageKey) : null}
+              />
+            </div>
+          </Reveal>
+        </div>
+      </Container>
+    </section>
+  )
+}

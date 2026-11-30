@@ -199,5 +199,58 @@
     "title": "Four styles",
     "text": "Ankle for everyday wear and sneakers, Half for a practical balance, Classic for more coverage and a classic look, and Secret for a low-profile fit."
   }
+},
+"checkout": {
+  "title": "Order verification",
+  "details": {
+    "title": "Shipping & customer details",
+    "subtitle": "Please provide your delivery information so we can ship your order."
+  },
+  "fields": {
+    "fullName": "Full name",
+    "fullNamePlaceholder": "Karim El-Sayed",
+    "phone": "Phone number",
+    "phonePlaceholder": "100 123 4567",
+    "governorate": "Governorate",
+    "governoratePlaceholder": "Select governorate",
+    "city": "City / district",
+    "cityPlaceholder": "e.g. New Cairo, Dokki",
+    "address": "Detailed address",
+    "addressPlaceholder": "Street 9, Building 44, 3rd floor, Apt 301",
+    "notes": "Delivery notes",
+    "optional": "optional",
+    "notesPlaceholder": "Landmarks or preferred delivery timing..."
+  },
+  "governorates": { "cairo": "Cairo", "giza": "Giza" },
+  "payment": {
+    "title": "Payment method",
+    "cod": "Cash on delivery (COD)",
+    "codText": "Pay in cash when your order arrives."
+  },
+  "bag": {
+    "title": "Order bag",
+    "totalPayable": "Total payable",
+    "cashOnArrival": "Cash upon arrival",
+    "placeOrder": "Place order (cash on delivery)",
+    "placing": "Placing your order...",
+    "inspect": "Please check your items when they arrive, before paying the courier.",
+    "backToCart": "Back to cart"
+  },
+  "errors": {
+    "name": "Please enter your full name.",
+    "phone": "Enter a valid Egyptian mobile number, for example 100 123 4567.",
+    "governorate": "Please choose your governorate.",
+    "city": "Please enter your city or district.",
+    "address": "Please enter your detailed address.",
+    "notes": "Notes can be up to 300 characters."
+  },
+  "confirmed": {
+    "title": "Order placed",
+    "number": "Your order number",
+    "text": "Thank you! We've received your order and our team will contact you to confirm it.",
+    "continue": "Continue shopping",
+    "whatsapp": "Message us on WhatsApp",
+    "whatsappMessage": "Hi CENTRIC, my order number is {{orderNumber}}."
+  }
 }
 }

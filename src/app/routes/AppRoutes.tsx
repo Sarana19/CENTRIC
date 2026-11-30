@@ -10,6 +10,8 @@ import ShopPage from "../../features/shop/pages/ShopPage"
 import CartPage from "../../features/cart/pages/CartPage"
 import ScrollToTop from "../../core/components/ScrollToTop"
 import ProductDetailsPage from "../../features/product-details/pages/ProductDetailsPage"
+import OrderConfirmedPage from "../../features/checkout/pages/OrderConfirmedPage"
+import CheckoutPage from "../../features/checkout/pages/CheckoutPage"
 
 // we  use this placeholder component for now, until we implement the actual pages
 function Placeholder({ title }: Readonly<{ title: string }>) {
@@ -33,6 +35,8 @@ export default function AppRoutes() {
         <Route path={ROUTES.contact} element={<ContactPage />} />
         <Route path={ROUTES.cart} element={<CartPage />} />
         <Route path={ROUTES.productPattern} element={<ProductDetailsPage />} />
+        <Route path={ROUTES.checkout} element={<CheckoutPage />} />
+<Route path={ROUTES.orderConfirmedPattern} element={<OrderConfirmedPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
 
