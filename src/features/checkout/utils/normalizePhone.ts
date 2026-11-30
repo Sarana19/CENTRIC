@@ -1,8 +1,4 @@
-const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩"
-
-const toWesternDigits = (value: string) =>
-  value.replace(/[٠-٩]/g, (digit) => String(ARABIC_DIGITS.indexOf(digit)))
-
+import { toWesternDigits } from "../../../core/utils/digits"
 export function normalizeEgyptPhone(input: string): string | null {
   let digits = toWesternDigits(input).replace(/\D/g, "")
 

@@ -1,5 +1,5 @@
 import type { TranslationKey } from "../../core/l10n"
-import type { GovernorateKey } from "./constants/governorates"
+import type { GovernorateKey } from "../../core/constants/governorates"
 
 export interface CheckoutFormValues {
   fullName: string

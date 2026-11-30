@@ -1,4 +1,4 @@
-import { GOVERNORATES } from "../constants/governorates"
+import { GOVERNORATES } from "../../../core/constants/governorates"
 import { MAX_NOTES_LENGTH } from "../constants/checkout"
 import type { CheckoutErrors, CheckoutFormValues, ValidatedCustomer } from "../types"
 import { normalizeEgyptPhone } from "./normalizePhone"

@@ -5,6 +5,7 @@ interface PaginationProps {
   readonly page: number
   readonly totalPages: number
   readonly onChange: (page: number) => void
+    readonly className?: string
 }
 
 function getPageItems(page: number, total: number): (number | null)[] {
@@ -23,12 +24,12 @@ function getPageItems(page: number, total: number): (number | null)[] {
 
 const BTN = "grid size-10 place-items-center font-label text-label transition-colors"
 
-export default function Pagination({ page, totalPages, onChange }: PaginationProps) {
+export default function Pagination({ page, totalPages, onChange, className = "mt-12" }: PaginationProps) {
   const { t } = useLanguage()
   if (totalPages <= 1) return null
 
   return (
-    <nav aria-label={t("common.pagination")} className="mt-12 flex items-center justify-center gap-1">
+    <nav aria-label={t("common.pagination")} className={` ${className} flex items-center justify-center gap-1`}>
       <button
         type="button"
         disabled={page === 1}

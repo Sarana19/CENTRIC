@@ -2,9 +2,9 @@ import { ChevronDown } from "lucide-react"
 import FormField from "../../../core/components/FormField"
 import { INPUT_CLASS } from "../../../core/constants/styles"
 import { useLanguage } from "../../../core/hooks/useLanguage"
-import { GOVERNORATES, type GovernorateKey } from "../constants/governorates"
 import { MAX_NOTES_LENGTH } from "../constants/checkout"
 import type { CheckoutErrors, CheckoutFormValues, SetCheckoutField } from "../types"
+import { GOVERNORATES, type GovernorateKey } from "../../../core/constants/governorates"
 
 interface CustomerDetailsFormProps {
   readonly values: CheckoutFormValues
