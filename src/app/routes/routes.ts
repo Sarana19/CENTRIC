@@ -13,4 +13,11 @@ export const ROUTES = {
   adminLogin: "/admin/login",
   adminProducts: "/admin/products",
   adminOrders: "/admin/orders",
+
+  adminOrder: (orderNumber: string) => `/admin/orders/${orderNumber}`,
+  adminOrderPattern: "/admin/orders/:orderNumber",
+
+  adminProductNew: "/admin/products/new",
+  adminProductEdit: (id: string) => `/admin/products/${id}/edit`,
+  adminProductEditPattern: "/admin/products/:id/edit",
 } as const;

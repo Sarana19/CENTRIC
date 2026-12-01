@@ -14,6 +14,8 @@ import OrderConfirmedPage from "../../features/checkout/pages/OrderConfirmedPage
 import CheckoutPage from "../../features/checkout/pages/CheckoutPage";
 import ProtectedAdminRoute from "../../features/admin/auth/components/ProtectedAdminRoute";
 import AdminLoginPage from "../../features/admin/auth/pages/AdminLoginPage";
+import AdminProductFormPage from "../../features/admin/products/pages/AdminProductFormPage";
+import AdminProductsPage from "../../features/admin/products/pages/AdminProductsPage";
 
 // we  use this placeholder component for now, until we implement the actual pages
 function Placeholder({ title }: Readonly<{ title: string }>) {
@@ -54,7 +56,9 @@ export default function AppRoutes() {
               path={ROUTES.admin}
               element={<Placeholder title="Dashboard" />}
             />
-            
+            <Route path={ROUTES.adminProducts} element={<AdminProductsPage />} />
+<Route path={ROUTES.adminProductNew} element={<AdminProductFormPage />} />
+<Route path={ROUTES.adminProductEditPattern} element={<AdminProductFormPage />} />
           </Route>
         </Route>
         <Route path="*" element={<NotFoundPage />} />

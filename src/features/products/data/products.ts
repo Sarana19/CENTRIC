@@ -85,4 +85,12 @@ export const MOCK_PRODUCTS: Product[] = [
     category: "half", createdAt: "2026-11-08",
     packs: [pack("8", 6, 240), pack("8", 12, 450, { stock: 0 })],
   },
+    {
+  
+    id: "9", nameEn: "Merino Heavyweight Boot Sock", nameAr: "ميرينو هيفي ويت بوت",
+    descriptionEn: DESC.en, descriptionAr: DESC.ar,
+    image: "/images/products/p9.jpg",
+    category: "half", createdAt: "2026-11-09", isActive: false,
+    packs: [pack("9", 6, 220, { stock: 0 }), pack("9", 12, 410, { stock: 0 })],
+  },
 ]

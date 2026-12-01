@@ -4,7 +4,7 @@ import SafeImage from "../../../core/components/SafeImage"
 import { useLanguage } from "../../../core/hooks/useLanguage"
 import { ROUTES } from "../../../app/routes/routes"
 import type { Category } from "../../products/constants/categories"
-
+import { IMAGE_ASPECT_CLASS } from "../../../core/constants/images"
 interface CategoryCardProps {
   readonly category: Category
   readonly index: number
@@ -17,7 +17,7 @@ export default function CategoryCard({ category, index }: CategoryCardProps) {
   return (
     <Link
       to={`${ROUTES.shop}?category=${category.slug}`}
-    className="group relative block aspect-[3/4] overflow-hidden bg-line"
+    className={`group relative block ${IMAGE_ASPECT_CLASS} overflow-hidden bg-line`}
     >
       <SafeImage
         src={category.image}

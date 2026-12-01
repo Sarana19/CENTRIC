@@ -35,3 +35,12 @@ export function formatPieces(count: number, language: Language) {
   if (language === "ar") return count >= 3 && count <= 10 ? `${count} قطع` : `${count} قطعة`
   return `${count} ${count === 1 ? "piece" : "pieces"}`
 }
+export const isProductActive = (product: Product) => product.isActive !== false
+
+export type StockStatus = "ok" | "low" | "soldOut"
+
+
+export function getStockStatus(stocks: readonly number[]): StockStatus {
+  if (stocks.every((stock) => stock === 0)) return "soldOut"
+  return stocks.some((stock) => stock > 0 && stock <= LOW_STOCK_THRESHOLD) ? "low" : "ok"
+}
