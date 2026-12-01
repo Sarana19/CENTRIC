@@ -1,4 +1,4 @@
-import type { TranslationKey } from "../../../core/l10n"
+import type { TranslationKey } from "../l10n";
 
 
 export const GOVERNORATES = [
@@ -7,3 +7,6 @@ export const GOVERNORATES = [
 ] as const satisfies readonly { key: string; labelKey: TranslationKey }[]
 
 export type GovernorateKey = (typeof GOVERNORATES)[number]["key"]
+export const GOVERNORATE_LABEL_KEYS = Object.fromEntries(
+  GOVERNORATES.map((item) => [item.key, item.labelKey])
+) as Record<GovernorateKey, TranslationKey>
