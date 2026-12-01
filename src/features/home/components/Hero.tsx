@@ -7,7 +7,7 @@ import { BTN_OUTLINE, BTN_PRIMARY } from "../../../core/constants/styles"
 import { ROUTES } from "../../../app/routes/routes"
 import { useShippingText } from "../../../core/hooks/useShippingText"
 import { Truck } from "lucide-react"
-
+import { IMAGE_ASPECT_CLASS } from "../../../core/constants/images"
 export default function Hero() {
   const { t } = useLanguage()
   const shipping = useShippingText()
@@ -54,7 +54,7 @@ export default function Hero() {
             src="/images/hero/hero.jpg"
             alt={t("common.appName")}
             loading="eager"
-            className="aspect-[4/5] w-full object-cover"
+            className={`${IMAGE_ASPECT_CLASS} w-full object-cover`}
           />
         </Reveal>
       </Container>

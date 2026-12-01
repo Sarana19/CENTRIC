@@ -11,7 +11,7 @@ import {
   getDiscountPercent,
   isSoldOut,
 } from "../utils/productHelpers"
-
+import { IMAGE_ASPECT_CLASS } from "../../../core/constants/images"
 interface ProductCardProps {
   readonly product: Product
   readonly onQuickAdd?: (product: Product) => void
@@ -27,7 +27,7 @@ export default function ProductCard({ product, onQuickAdd }: ProductCardProps) {
 
   return (
     <div className="group">
-      <div className="relative aspect-[3/4] overflow-hidden bg-panel">
+      <div className={`relative ${IMAGE_ASPECT_CLASS} overflow-hidden bg-panel`}>
         <Link to={href} aria-label={name} className="block h-full w-full">
           <SafeImage
             src={product.image}

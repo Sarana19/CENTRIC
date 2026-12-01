@@ -21,6 +21,8 @@ export interface Product {
   readonly category: CategorySlug
   readonly createdAt: string
   readonly packs: readonly PackOption[]
+  readonly isActive?: boolean 
+readonly updatedAt?: string
 }
 
 export interface ProductsQuery {

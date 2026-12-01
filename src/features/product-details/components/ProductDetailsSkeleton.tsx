@@ -1,5 +1,5 @@
 import Container from "../../../core/components/Container"
-
+import { IMAGE_ASPECT_CLASS } from "../../../core/constants/images"
 export default function ProductDetailsSkeleton() {
   return (
     <section className="py-4 lg:py-6" aria-hidden="true">
@@ -9,11 +9,11 @@ export default function ProductDetailsSkeleton() {
         <div className="mt-4 grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
           
           <div className="flex flex-col items-center">
-            <div className="aspect-[4/5] w-full max-w-md animate-pulse bg-line lg:aspect-square lg:h-[clamp(20rem,calc(100dvh_-_var(--header-h)_-_10.5rem),40rem)] lg:w-auto lg:max-w-full" />
+            <div className={`${IMAGE_ASPECT_CLASS} w-full max-w-md animate-pulse bg-line lg:h-[clamp(20rem,calc(100dvh_-_var(--header-h)_-_10.5rem),40rem)] lg:w-auto lg:max-w-full`} />
             <div className="mt-3 hidden gap-2 md:flex">
-              <div className="aspect-[4/5] w-14 animate-pulse bg-line lg:aspect-square" />
-              <div className="aspect-[4/5] w-14 animate-pulse bg-line lg:aspect-square" />
-              <div className="aspect-[4/5] w-14 animate-pulse bg-line lg:aspect-square" />
+              <div className={`${IMAGE_ASPECT_CLASS} w-14 animate-pulse bg-line lg:aspect-square`} />
+              <div className={`${IMAGE_ASPECT_CLASS} w-14 animate-pulse bg-line lg:aspect-square`} />
+              <div className={`${IMAGE_ASPECT_CLASS} w-14 animate-pulse bg-line lg:aspect-square`} />
             </div>
           </div>
 

@@ -8,7 +8,7 @@ import { ROUTES } from "../../../app/routes/routes"
 import { CATEGORIES } from "../../products/constants/categories"
 import { formatPieces } from "../../products/utils/productHelpers"
 import type { CartItem } from "../types"
-
+import { IMAGE_ASPECT_CLASS } from "../../../core/constants/images"
 interface CartItemRowProps {
   readonly item: CartItem
   readonly onQuantityChange: (packId: string, quantity: number) => void
@@ -28,7 +28,7 @@ export default function CartItemRow({ item, onQuantityChange, onRemove }: CartIt
           <SafeImage
             src={item.image}
             alt={name}
-            className="aspect-[3/4] w-full bg-panel object-cover"
+            className={`${IMAGE_ASPECT_CLASS} w-full bg-panel object-cover`}
           />
         </Link>
         <div className="min-w-0">
