@@ -461,6 +461,34 @@
     "oldPrice": "The old price must be higher than the price.",
     "stock": "Enter the stock as a whole number (0 or more)."
   }
+    "dashboard": {
+  "eyebrow": "Store overview",
+  "title": "Store dashboard",
+  "viewOrders": "View all orders",
+  "addProduct": "Add new product",
+  "totalOrders": "Total orders",
+  "vsLastWeek": "vs last week",
+  "noLastWeek": "No orders last week",
+  "pendingOrders": "Pending orders",
+  "needsAction": "Waiting for confirmation",
+  "totalProducts": "Total products",
+  "activeStyles": "Active styles",
+  "inStockOf": "{{inStock}} of {{active}} in stock",
+  "lowStockCount": "{{count}} low on stock",
+  "totalRevenue": "Total revenue",
+  "revenueNote": "Excluding cancelled orders",
+  "recent": "Recent orders",
+  "table": {
+    "order": "Order",
+    "customer": "Customer",
+    "items": "Items",
+    "date": "Date / time",
+    "total": "Total"
+  },
+  "showing": "Showing {{shown}} of {{total}} orders",
+  "browse": "Browse all orders",
+  "today": "Today",
+  "yesterday": "Yesterday"
 }
   }
 }

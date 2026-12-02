@@ -1,7 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 import AppLayout from "../../layout/AppLayout";
 import AdminLayout from "../../layout/AdminLayout";
-import Container from "../../core/components/Container";
 import { ROUTES } from "./routes";
 import NotFoundPage from "../../core/pages/NotFoundPage";
 import ContactPage from "../../features/contact/pages/ContactPage";
@@ -18,15 +17,9 @@ import AdminOrdersPage from "../../features/admin/orders/pages/AdminOrdersPage";
 import AdminOrderDetailsPage from "../../features/admin/orders/pages/AdminOrderDetailsPage";
 import AdminProductFormPage from "../../features/admin/products/pages/AdminProductFormPage";
 import AdminProductsPage from "../../features/admin/products/pages/AdminProductsPage";
+import AdminDashboardPage from "../../features/admin/dashboard/pages/AdminDashboardPage";
 
-// we  use this placeholder component for now, until we implement the actual pages
-function Placeholder({ title }: Readonly<{ title: string }>) {
-  return (
-    <Container className="py-16">
-      <h1>{title}</h1>
-    </Container>
-  );
-}
+
 
 export default function AppRoutes() {
   return (
@@ -66,6 +59,8 @@ export default function AppRoutes() {
             <Route path={ROUTES.adminProducts} element={<AdminProductsPage />} />
 <Route path={ROUTES.adminProductNew} element={<AdminProductFormPage />} />
 <Route path={ROUTES.adminProductEditPattern} element={<AdminProductFormPage />} />
+            <Route path={ROUTES.admin} element={<AdminDashboardPage />} />
+            
           </Route>
         </Route>
         <Route path="*" element={<NotFoundPage />} />

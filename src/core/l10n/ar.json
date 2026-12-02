@@ -453,6 +453,34 @@
     "oldPrice": "السعر القديم لازم يكون أعلى من السعر.",
     "stock": "أدخل المخزون كرقم صحيح (0 أو أكثر)."
   }
+    },"dashboard": {
+  "eyebrow": "نظرة عامة على المتجر",
+  "title": "لوحة التحكم",
+  "viewOrders": "عرض كل الطلبات",
+  "addProduct": "إضافة منتج جديد",
+  "totalOrders": "إجمالي الطلبات",
+  "vsLastWeek": "مقارنة بالأسبوع الماضي",
+  "noLastWeek": "لا طلبات الأسبوع الماضي",
+  "pendingOrders": "طلبات قيد الانتظار",
+  "needsAction": "في انتظار التأكيد",
+  "totalProducts": "إجمالي المنتجات",
+  "activeStyles": "منتجات نشطة",
+  "inStockOf": "{{inStock}} من {{active}} متوفر",
+  "lowStockCount": "{{count}} مخزونها منخفض",
+  "totalRevenue": "إجمالي الإيرادات",
+  "revenueNote": "بدون الطلبات الملغية",
+  "recent": "آخر الطلبات",
+  "table": {
+    "order": "الطلب",
+    "customer": "العميل",
+    "items": "المنتجات",
+    "date": "التاريخ / الوقت",
+    "total": "الإجمالي"
+  },
+  "showing": "عرض {{shown}} من {{total}} طلب",
+  "browse": "تصفح كل الطلبات",
+  "today": "اليوم",
+  "yesterday": "أمس"
 }
   }
 }
