@@ -47,10 +47,7 @@ export default function AppRoutes() {
 
         <Route element={<ProtectedAdminRoute />}>
           <Route element={<AdminLayout />}>
-            <Route
-              path={ROUTES.admin}
-              element={<Placeholder title="Dashboard" />}
-            />
+            
             <Route path={ROUTES.adminOrders} element={<AdminOrdersPage />} />
             <Route
               path={ROUTES.adminOrderPattern}
