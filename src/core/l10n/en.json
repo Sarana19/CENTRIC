@@ -288,7 +288,8 @@
     "nav": {
       "dashboard": "Dashboard",
       "products": "Products",
-      "orders": "Orders"
+      "orders": "Orders",
+      "offers": "Offers"
     },
     "orders": {
       "eyebrow": "Fulfillment console",
@@ -499,6 +500,64 @@
       "browse": "Browse all orders",
       "today": "Today",
       "yesterday": "Yesterday"
-    }
+    },
+    "offers": {
+  "eyebrow": "Marketing",
+  "title": "Offers",
+  "subtitle": "Manage the messages in the top bar and the banners in the home page slideshow.",
+  "tabs": { "messages": "Top bar messages", "banners": "Home banners" },
+  "status": { "active": "Active", "scheduled": "Scheduled", "expired": "Expired" },
+  "empty": "Nothing here yet.",
+  "from": "From",
+  "until": "Until",
+  "always": "Always on until deleted",
+  "edit": "Edit",
+  "delete": "Delete",
+  "save": "Save",
+  "saving": "Saving...",
+  "cancel": "Cancel",
+  "schedule": {
+    "title": "Schedule",
+    "hint": "Leave empty to start now and keep it until you delete it.",
+    "startsAt": "Starts",
+    "endsAt": "Ends"
+  },
+  "messages": {
+    "add": "Add message",
+    "addTitle": "New message",
+    "editTitle": "Edit message",
+    "textEn": "Message (English)",
+    "textAr": "Message (Arabic)",
+    "hint": "Short and clear. Up to 160 characters.",
+    "preview": "Preview in the top bar",
+    "tooMany": "More than {{max}} messages are active. The top bar becomes slow to read.",
+    "deleteTitle": "Delete this message?",
+    "deleteText": "It will disappear from the top bar immediately."
+  },
+  "banners": {
+    "add": "Add banner",
+    "addTitle": "New banner",
+    "editTitle": "Edit banner",
+    "image": "Banner image",
+    "choose": "Choose image",
+    "change": "Change image",
+    "imageHint": "Put the offer text inside the image. It is cropped to {{ratio}}.",
+    "altEn": "Image description (English)",
+    "altAr": "Image description (Arabic)",
+    "altHint": "For screen readers and when the image can't load. Example: Winter offer, 20% off.",
+    "link": "When clicked, go to",
+    "tooMany": "More than {{max}} banners are active. The slideshow becomes too long.",
+    "deleteTitle": "Delete this banner?",
+    "deleteText": "It will disappear from the home page immediately."
+  },
+  "links": { "none": "No link", "shop": "All products" },
+  "errors": {
+    "text": "Enter the message (up to 160 characters).",
+    "alt": "Describe the image (up to 120 characters).",
+    "image": "Add the banner image.",
+    "link": "Choose a destination from the list.",
+    "dates": "The end must be after the start."
+  }
+}
   }
 }

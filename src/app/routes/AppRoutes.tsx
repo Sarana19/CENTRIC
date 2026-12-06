@@ -18,8 +18,7 @@ import AdminOrderDetailsPage from "../../features/admin/orders/pages/AdminOrderD
 import AdminProductFormPage from "../../features/admin/products/pages/AdminProductFormPage";
 import AdminProductsPage from "../../features/admin/products/pages/AdminProductsPage";
 import AdminDashboardPage from "../../features/admin/dashboard/pages/AdminDashboardPage";
-
-
+import AdminOffersPage from "../../features/admin/offers/pages/AdminOffersPage";
 
 export default function AppRoutes() {
   return (
@@ -47,17 +46,25 @@ export default function AppRoutes() {
 
         <Route element={<ProtectedAdminRoute />}>
           <Route element={<AdminLayout />}>
-            
             <Route path={ROUTES.adminOrders} element={<AdminOrdersPage />} />
             <Route
               path={ROUTES.adminOrderPattern}
               element={<AdminOrderDetailsPage />}
             />
-            <Route path={ROUTES.adminProducts} element={<AdminProductsPage />} />
-<Route path={ROUTES.adminProductNew} element={<AdminProductFormPage />} />
-<Route path={ROUTES.adminProductEditPattern} element={<AdminProductFormPage />} />
+            <Route
+              path={ROUTES.adminProducts}
+              element={<AdminProductsPage />}
+            />
+            <Route
+              path={ROUTES.adminProductNew}
+              element={<AdminProductFormPage />}
+            />
+            <Route
+              path={ROUTES.adminProductEditPattern}
+              element={<AdminProductFormPage />}
+            />
             <Route path={ROUTES.admin} element={<AdminDashboardPage />} />
-            
+            <Route path={ROUTES.adminOffers} element={<AdminOffersPage />} />
           </Route>
         </Route>
         <Route path="*" element={<NotFoundPage />} />

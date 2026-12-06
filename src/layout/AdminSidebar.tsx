@@ -5,6 +5,7 @@ import {
   LogOut,
   Package,
   Store,
+   Megaphone
 } from "lucide-react";
 import LanguageSwitcher from "../core/components/LanguageSwitcher";
 import Logo from "../core/components/Logo";
@@ -35,6 +36,12 @@ const NAV_ITEMS = [
     to: ROUTES.adminOrders,
     labelKey: "admin.nav.orders",
     icon: ClipboardList,
+    end: false,
+  },
+  {
+    to: ROUTES.adminOffers,
+    labelKey: "admin.nav.offers",
+    icon: Megaphone,
     end: false,
   },
 ] as const satisfies readonly {
@@ -88,7 +95,6 @@ export default function AdminSidebar({ open, onClose }: AdminSidebarProps) {
         </div>
 
         <nav className="mt-8 flex flex-col gap-1" aria-label={t("admin.menu")}>
-
           {NAV_ITEMS.map(({ to, labelKey, icon: Icon, end }) => (
             <NavLink
               key={to}
