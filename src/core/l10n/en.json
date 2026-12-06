@@ -105,7 +105,15 @@
       "title": "Questions about your order?",
       "text": "We're happy to help with sizes, orders and delivery.",
       "button": "Contact us"
-    }
+    },
+    "carousel": {
+  "label": "Featured offers",
+  "goTo": "Go to slide",
+  "pause": "Pause slideshow",
+  "play": "Play slideshow",
+  "previous": "Previous slide",
+  "next": "Next slide"
+}
   },
 
   "products": { "quickAdd": "Quick add", "soldOut": "Sold out" },

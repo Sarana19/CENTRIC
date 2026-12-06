@@ -1,14 +1,11 @@
 import { MOCK_ANNOUNCEMENTS } from "../data/announcements"
 import type { Announcement } from "../types"
 
-export const getActiveAnnouncements = (): Promise<Announcement[]> => {
-  const now = Date.now()
+import { getScheduleStatus } from "../../../core/utils/schedule"
 
-  const active = MOCK_ANNOUNCEMENTS.filter(
-    (item) =>
-      (!item.startsAt || Date.parse(item.startsAt) <= now) &&
-      (!item.endsAt || Date.parse(item.endsAt) >= now)
+export const getActiveAnnouncements = (): Promise<Announcement[]> =>
+  Promise.resolve(
+    MOCK_ANNOUNCEMENTS.filter(
+      (item) => getScheduleStatus(item.startsAt, item.endsAt) === "active"
+    )
   )
-
-  return Promise.resolve(active)
-}

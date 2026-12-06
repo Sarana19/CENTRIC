@@ -6,8 +6,7 @@ import { useLanguage } from "../../../../core/hooks/useLanguage"
 import type { ProcessedImage } from "../../../../core/utils/processImage"
 import { MAX_IMAGES } from "../constants/productForm"
 import type { ImageItem } from "../types"
-import ImageCropDialog from "./ImageCropDialog"
-
+import ImageCropDialog from "../../shared/components/ImageCropDialog"
 interface ImageUploaderProps {
   readonly images: readonly ImageItem[]
   readonly error?: string

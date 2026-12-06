@@ -1,20 +1,19 @@
 import { Link } from "react-router-dom"
 import Container from "../../../core/components/Container"
 import Reveal from "../../../core/components/Reveal"
-import SafeImage from "../../../core/components/SafeImage"
 import { useLanguage } from "../../../core/hooks/useLanguage"
 import { BTN_OUTLINE, BTN_PRIMARY } from "../../../core/constants/styles"
 import { ROUTES } from "../../../app/routes/routes"
 import { useShippingText } from "../../../core/hooks/useShippingText"
 import { Truck } from "lucide-react"
-import { IMAGE_ASPECT_CLASS } from "../../../core/constants/images"
+import HeroCarousel from "../../banners/components/HeroCarousel"
 export default function Hero() {
   const { t } = useLanguage()
   const shipping = useShippingText()
   return (
     <section className="overflow-hidden">
-      <Container className="grid items-center gap-10 py-12 lg:grid-cols-2 lg:gap-16 lg:py-15">
-        <div className="flex flex-col items-start gap-6 mb-40 ">
+      <Container className="grid items-center gap-10 py-12 lg:grid-cols-2 lg:gap-16 lg:py-10">
+        <div className="flex flex-col items-start gap-6  ">
           <Reveal direction="top">
             <p className="flex items-center gap-3 font-label text-caption uppercase tracking-[0.2em] text-muted">
               <span className="h-0.5 w-10 bg-primary" />
@@ -50,13 +49,8 @@ export default function Hero() {
         </div>
 
         <Reveal direction="end" delay={150}>
-          <SafeImage
-            src="/images/hero/hero.jpg"
-            alt={t("common.appName")}
-            loading="eager"
-            className={`${IMAGE_ASPECT_CLASS} w-full object-cover`}
-          />
-        </Reveal>
+  <HeroCarousel />
+</Reveal>
       </Container>
     </section>
   )
