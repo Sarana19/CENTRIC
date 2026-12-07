@@ -5,12 +5,15 @@ import ErrorBoundary from "../app/providers/ErrorBoundary";
 import Logo from "../core/components/Logo";
 import { useLanguage } from "../core/hooks/useLanguage";
 import AdminSidebar from "./AdminSidebar";
+import { Suspense } from "react";
+import PageLoader from "../core/components/PageLoader";
+import { useDocumentMeta } from "../core/hooks/useDocumentMeta";
 
 export default function AdminLayout() {
   const { t } = useLanguage();
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
-
+  useDocumentMeta({ title: t("admin.operationsHq"), noIndex: true })
   return (
     <div className="min-h-dvh bg-surface lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
       <AdminSidebar open={menuOpen} onClose={() => setMenuOpen(false)} />
@@ -35,7 +38,9 @@ export default function AdminLayout() {
 
         <main className="px-4 py-6 lg:px-10 lg:py-10">
           <ErrorBoundary key={pathname}>
-            <Outlet />
+            <Suspense fallback={<PageLoader />}>
+              <Outlet />
+            </Suspense>
           </ErrorBoundary>
         </main>
       </div>

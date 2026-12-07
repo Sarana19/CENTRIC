@@ -12,6 +12,7 @@ import PaymentMethodCard from "../components/PaymentMethodCard"
 import { CHECKOUT_FORM_ID } from "../constants/checkout"
 import { useCheckoutForm } from "../hooks/useCheckoutForm"
 import { usePlaceOrder } from "../hooks/usePlaceOrder"
+import { useDocumentMeta } from "../../../core/hooks/useDocumentMeta"
 
 export default function CheckoutPage() {
   const { t } = useLanguage()
@@ -21,7 +22,7 @@ export default function CheckoutPage() {
   const { mutate, isPending, error } = usePlaceOrder()
   const orderPlaced = useRef(false)
 
-
+  useDocumentMeta({ title: t("checkout.title"), noIndex: true })
   if (items.length === 0 && !orderPlaced.current) {
     return <Navigate to={ROUTES.cart} replace />
   }

@@ -12,7 +12,8 @@
     "pagination": "التنقل بين الصفحات",
     "quantity": "الكمية",
     "increase": "زيادة الكمية",
-    "decrease": "تقليل الكمية"
+    "decrease": "تقليل الكمية",
+    "close": "إغلاق"
   },
   "nav": {
     "home": "الرئيسية",
@@ -27,8 +28,8 @@
     "tagline": "Basic but better"
   },
   "footer": {
-    "tagline": "Basic but better — الأساس المعماري للأقدام",
-    "company": "CENTRIC INC.",
+    "tagline": "Basic but better",
+    "company": "CENTRIC.",
     "rights": "جميع الحقوق محفوظة."
   },
   "errors": {
@@ -552,5 +553,9 @@
     "dates": "النهاية لازم تكون بعد البداية."
   }
 }
+  },
+    "meta": {
+  "description": "سنتريك – بسيط لكن أفضل. جوارب يومية مريحة بباقات 6 و12 و18 و24 قطعة، وشحن بسعر ثابت داخل القاهرة والجيزة والدفع عند الاستلام."
+
+    }
   }
-}

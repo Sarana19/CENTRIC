@@ -12,7 +12,8 @@
     "breadcrumb": "Breadcrumb",
     "quantity": "Quantity",
     "increase": "Increase quantity",
-    "decrease": "Decrease quantity"
+    "decrease": "Decrease quantity",
+    "close": "Close"
   },
   "nav": {
     "home": "Home",
@@ -27,9 +28,9 @@
     "tagline": "Basic but better"
   },
   "footer": {
-    "tagline": "Basic but better — Architectural footwear foundation",
-    "company": "CENTRIC INC.",
-    "rights": "All rights reserved."
+    "tagline": "Basic but better ",
+    "company": "CENTRIC.",
+    "rights": "All rights reserved."  
   },
   "errors": {
     "network": "No internet connection. Check your connection and try again.",
@@ -559,5 +560,9 @@
     "dates": "The end must be after the start."
   }
 }
-  }
+  },
+  "meta": {
+  "description": "CENTRIC – Basic but better. Comfortable everyday socks in packs of 6, 12, 18 and 24, flat-rate shipping in Cairo & Giza and cash on delivery."
 }
+}
+

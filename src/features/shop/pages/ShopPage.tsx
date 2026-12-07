@@ -17,6 +17,7 @@ import SortSelect from "../components/SortSelect"
 import { PAGE_SIZE } from "../constants/pagination"
 import { useShopFilters } from "../hooks/useShopFilters"
 import { useQuickAdd } from "../../cart/hooks/useQuickAdd"
+import { useDocumentMeta } from "../../../core/hooks/useDocumentMeta"
 
 export default function ShopPage() {
   const { t } = useLanguage()
@@ -43,7 +44,7 @@ export default function ShopPage() {
 
   const activeCategory = CATEGORIES.find((c) => c.slug === category)
   const title = activeCategory ? t(activeCategory.labelKey) : t("shop.title")
-
+  useDocumentMeta({ title })
   function handlePageChange(next: number) {
     setPage(next)
     window.scrollTo({ top: 0, behavior: "smooth" })

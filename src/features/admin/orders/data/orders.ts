@@ -27,7 +27,7 @@ const ALL_PACKS = MOCK_PRODUCTS.flatMap((product) =>
 )
 
 const STATUS_PATTERN: OrderStatus[] = [
-  "pending", "confirmed", "processing", "shipped", "delivered",
+  "pending", "confirmed",  "shipped", "delivered",
   "delivered", "delivered", "cancelled", "delivered", "shipped",
 ]
 

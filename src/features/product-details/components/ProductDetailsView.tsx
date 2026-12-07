@@ -12,10 +12,12 @@ import ProductInfo from "./ProductInfo"
 import { usePackSelection } from "../hooks/usePackSelection"
 import ProductSpecs from "./ProductSpecs"
 import RelatedProducts from "./RelatedProducts"
+import { useDocumentMeta } from "../../../core/hooks/useDocumentMeta"
 
 export default function ProductDetailsView({ product }: Readonly<{ product: Product }>) {
   const { t, language } = useLanguage()
   const name = language === "ar" ? product.nameAr : product.nameEn
+  useDocumentMeta({ title: name, description: language === "ar" ? product.descriptionAr : product.descriptionEn })
   const category = CATEGORIES.find((c) => c.slug === product.category)
   const selection = usePackSelection(product)
   const crumbs: Crumb[] = [

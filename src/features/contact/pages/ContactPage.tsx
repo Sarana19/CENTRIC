@@ -8,6 +8,7 @@ import { buildWhatsAppLink } from "../../../core/utils/whatsapp"
 import ContactCard from "../components/ContactCard"
 import SocialLinks from "../components/SocialLinks"
 import { useShippingText } from "../../../core/hooks/useShippingText"
+import { useDocumentMeta } from "../../../core/hooks/useDocumentMeta"
 
 export default function ContactPage() {
   const { t } = useLanguage()
@@ -15,7 +16,7 @@ export default function ContactPage() {
 
   const whatsappLink = buildWhatsAppLink(CONTACT.whatsappNumber)
   const orderLink = buildWhatsAppLink(CONTACT.whatsappNumber, t("contact.orders.message"))
-
+  useDocumentMeta({ title: t("contact.title") })
   return (
     <section className="overflow-hidden py-8 lg:py-10">
       <Container>

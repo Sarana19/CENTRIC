@@ -1,5 +1,6 @@
 import Container from "../../../core/components/Container"
 import Reveal from "../../../core/components/Reveal"
+import { useDocumentMeta } from "../../../core/hooks/useDocumentMeta"
 import { useLanguage } from "../../../core/hooks/useLanguage"
 import CartItemRow from "../components/CartItemRow"
 import CartSummary from "../components/CartSummary"
@@ -10,7 +11,7 @@ import { useCart } from "../hooks/useCart"
 export default function CartPage() {
   const { t } = useLanguage()
   const { items, count, subtotal, updateQuantity, removeItem } = useCart()
-
+  useDocumentMeta({ title: t("cart.title"), noIndex: true })
   if (items.length === 0) return <EmptyCart />
 
   const countLabel = count === 1 ? t("cart.itemOne") : `${count} ${t("cart.itemMany")}`

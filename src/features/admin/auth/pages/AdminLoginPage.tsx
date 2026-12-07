@@ -11,6 +11,7 @@ import type { TranslationKey } from "../../../../core/l10n";
 import { ROUTES } from "../../../../app/routes/routes";
 import { useAdminAuth } from "../hooks/useAdminAuth";
 import { validateAdminLogin } from "../validation/adminLogin.validation";
+import { useDocumentMeta } from "../../../../core/hooks/useDocumentMeta";
 
 interface LoginErrors {
   email?: TranslationKey;
@@ -32,9 +33,9 @@ export default function AdminLoginPage() {
   const from =
     (location.state as { from?: { pathname?: string } } | null)?.from
       ?.pathname ?? ROUTES.admin;
-
+useDocumentMeta({ title: t("admin.login.title"), noIndex: true })
   if (user) return <Navigate to={from} replace />;
-
+  
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
     if (pending) return;

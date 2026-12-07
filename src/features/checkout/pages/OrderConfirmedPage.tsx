@@ -8,11 +8,12 @@ import NotFoundPage from "../../../core/pages/NotFoundPage"
 import { buildWhatsAppLink } from "../../../core/utils/whatsapp"
 import { ROUTES } from "../../../app/routes/routes"
 import { ORDER_NUMBER_PATTERN } from "../constants/checkout"
+import { useDocumentMeta } from "../../../core/hooks/useDocumentMeta"
 
 export default function OrderConfirmedPage() {
   const { t } = useLanguage()
   const { orderNumber } = useParams()
-
+  useDocumentMeta({ title: t("checkout.confirmed.title"), noIndex: true })
   if (!orderNumber || !ORDER_NUMBER_PATTERN.test(orderNumber)) return <NotFoundPage />
 
   const whatsappLink = buildWhatsAppLink(
