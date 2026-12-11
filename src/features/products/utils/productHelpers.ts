@@ -44,3 +44,4 @@ export function getStockStatus(stocks: readonly number[]): StockStatus {
   if (stocks.every((stock) => stock === 0)) return "soldOut"
   return stocks.some((stock) => stock > 0 && stock <= LOW_STOCK_THRESHOLD) ? "low" : "ok"
 }
+export const getCardImage = (product: Product) => product.thumbnail ?? product.image

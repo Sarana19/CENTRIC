@@ -1,37 +1,88 @@
 import { AppError } from "../../../core/errors/AppError"
-import { fakeNetwork } from "../../../core/utils/fakeNetwork"
+import { supabase } from "../../../core/supabase/client"
+import { unwrap } from "../../../core/supabase/unwrap"
+import { isUuid } from "../../../core/utils/uuid"
 import type { CategorySlug } from "../constants/categories"
-import { MOCK_PRODUCTS } from "../data/products"
 import type { Product, ProductsPage, ProductsQuery } from "../types"
-import { isProductActive } from "../utils/productHelpers"
-import { countMockByCategory, queryMockProducts } from "../utils/queryMockProducts"
+import { mapProduct, type ProductRow } from "./mappers"
 
-const activeProducts = () => MOCK_PRODUCTS.filter(isProductActive)
+const PRODUCT_SELECT = "*, product_packs(*)"
 
-export const getProducts = (query: ProductsQuery): Promise<ProductsPage> =>
-  fakeNetwork(queryMockProducts(activeProducts(), query))
 
-export const getLatestProducts = (limit: number): Promise<Product[]> =>
-  fakeNetwork(
-    [...activeProducts()].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, limit)
+export async function getProducts(query: ProductsQuery): Promise<ProductsPage> {
+  const data = unwrap(
+    await supabase.rpc("shop_products", {
+      p_category: query.category ?? undefined,
+      p_search: query.query,
+      p_sort: query.sort,
+      p_page: query.page,
+      p_page_size: query.pageSize,
+    })
   )
 
-export const getCategoryCounts = (): Promise<Record<string, number>> =>
-  fakeNetwork(countMockByCategory(activeProducts()))
-
-export const getProduct = async (id: string): Promise<Product> => {
-  const product = activeProducts().find((item) => item.id === id)
-  if (!product) throw new AppError("notFound")
-  return fakeNetwork(product)
+  const payload = data as unknown as { items: ProductRow[]; total: number }
+  return { items: payload.items.map(mapProduct), total: Number(payload.total) }
 }
 
-export const getRelatedProducts = (
+export async function getLatestProducts(limit: number): Promise<Product[]> {
+  const rows = unwrap(
+    await supabase
+      .from("products")
+      .select(PRODUCT_SELECT)
+      .eq("is_active", true)
+      .order("created_at", { ascending: false })
+      .limit(limit)
+  )
+
+  return (rows as unknown as ProductRow[]).map(mapProduct)
+}
+
+export async function getCategoryCounts(): Promise<Record<string, number>> {
+  const rows = unwrap(await supabase.rpc("product_category_counts"))
+
+  return (rows as unknown as { category: string; total: number }[]).reduce<Record<string, number>>(
+    (acc, row) => {
+      acc[row.category] = Number(row.total)
+      return acc
+    },
+    {}
+  )
+}
+
+export async function getProduct(id: string): Promise<Product> {
+
+  if (!isUuid(id)) throw new AppError("notFound")
+
+  const row = unwrap(
+    await supabase
+      .from("products")
+      .select(PRODUCT_SELECT)
+      .eq("id", id)
+      .eq("is_active", true)
+      .maybeSingle()
+  )
+
+  return mapProduct(row as unknown as ProductRow)
+}
+
+
+export async function getRelatedProducts(
   productId: string,
   category: CategorySlug,
   limit: number
-): Promise<Product[]> => {
-  const others = activeProducts().filter((item) => item.id !== productId)
-  const same = others.filter((item) => item.category === category)
-  const rest = others.filter((item) => item.category !== category)
-  return fakeNetwork([...same, ...rest].slice(0, limit))
+): Promise<Product[]> {
+  const rows = unwrap(
+    await supabase
+      .from("products")
+      .select(PRODUCT_SELECT)
+      .eq("is_active", true)
+      .neq("id", productId)
+      .order("created_at", { ascending: false })
+      .limit(12)
+  )
+
+  const products = (rows as unknown as ProductRow[]).map(mapProduct)
+  const same = products.filter((product) => product.category === category)
+  const rest = products.filter((product) => product.category !== category)
+  return [...same, ...rest].slice(0, limit)
 }
