@@ -3,6 +3,7 @@ import { CART_STORAGE_KEY, MAX_QTY } from "../constants/cart"
 import type { CartItem } from "../types"
 import { loadCart, saveCart } from "../utils/cartStorage"
 import { CartContext, type AddToCartInput } from "./CartContext"
+import { getCardImage } from "../../products/utils/productHelpers"
 
 export default function CartProvider({ children }: Readonly<{ children: ReactNode }>) {
   const [items, setItems] = useState<CartItem[]>(loadCart)
@@ -40,7 +41,7 @@ export default function CartProvider({ children }: Readonly<{ children: ReactNod
         productId: product.id,
         nameEn: product.nameEn,
         nameAr: product.nameAr,
-        image: product.image,
+        image: getCardImage(product),
         category: product.category,
         pieces: pack.pieces,
         price: pack.price,

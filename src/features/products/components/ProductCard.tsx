@@ -7,6 +7,7 @@ import { ROUTES } from "../../../app/routes/routes"
 import type { Product } from "../types"
 import {
   formatPieces,
+  getCardImage,
   getDefaultPack,
   getDiscountPercent,
   isSoldOut,
@@ -30,7 +31,7 @@ export default function ProductCard({ product, onQuickAdd }: ProductCardProps) {
       <div className={`relative ${IMAGE_ASPECT_CLASS} overflow-hidden bg-panel`}>
         <Link to={href} aria-label={name} className="block h-full w-full">
           <SafeImage
-            src={product.image}
+            src={getCardImage(product)}
             alt={name}
             className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
               soldOut ? "opacity-60" : ""

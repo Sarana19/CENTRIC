@@ -1,11 +1,11 @@
 import { CART_STORAGE_KEY, MAX_QTY } from "../constants/cart"
 import type { CartItem } from "../types"
-
+import { isUuid } from "../../../core/utils/uuid"
 function isCartItem(value: unknown): value is CartItem {
   if (typeof value !== "object" || value === null) return false
   const v = value as Record<string, unknown>
   return (
-    typeof v.packId === "string" &&
+    isUuid(v.packId) &&
     typeof v.productId === "string" &&
     typeof v.nameEn === "string" &&
     typeof v.nameAr === "string" &&

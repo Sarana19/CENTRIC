@@ -6,6 +6,7 @@ import { ROUTES } from "../../../../app/routes/routes"
 import { CATEGORIES } from "../../../products/constants/categories"
 import type { Product } from "../../../products/types"
 import {
+  getCardImage,
   getDefaultPack,
   getStockStatus,
   isProductActive,
@@ -50,7 +51,7 @@ export default function ProductsTable({ products, onDelete }: ProductsTableProps
               <tr key={product.id} className={active ? "" : "bg-panel/60 text-muted"}>
                 <td className="px-4 py-3">
                   <SafeImage
-                    src={product.image}
+                    src={getCardImage(product)}
                     alt={name}
                     className={`${IMAGE_ASPECT_CLASS} w-12 bg-panel object-cover`}
                   />
