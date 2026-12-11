@@ -21,7 +21,7 @@ export default function CheckoutPage() {
   const { values, errors, setField, validate } = useCheckoutForm()
   const { mutate, isPending, error } = usePlaceOrder()
   const orderPlaced = useRef(false)
-
+  const idempotencyKey = useRef(crypto.randomUUID())
   useDocumentMeta({ title: t("checkout.title"), noIndex: true })
   if (items.length === 0 && !orderPlaced.current) {
     return <Navigate to={ROUTES.cart} replace />
@@ -35,10 +35,11 @@ export default function CheckoutPage() {
     if (!customer) return
 
     mutate(
-      {
-        customer,
-        items: items.map((item) => ({ packId: item.packId, quantity: item.quantity })),
-      },
+  {
+    customer,
+    items: items.map((item) => ({ packId: item.packId, quantity: item.quantity })),
+    idempotencyKey: idempotencyKey.current,
+  },
       {
         onSuccess: (result) => {
           orderPlaced.current = true

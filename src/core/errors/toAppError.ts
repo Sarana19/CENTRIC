@@ -24,7 +24,14 @@ export function toAppError(error: unknown): AppError {
       original: error,
     })
   }
-
+  // rate limit errors 
+if (message.includes("RATE_LIMITED")) {
+  return new AppError("validation", {
+    messageKey: "errors.tooManyOrders",
+    code: "RATE_LIMITED",
+    original: error,
+  })
+}
   if (code === "invalid_credentials") {
     return new AppError("unauthorized", {
       messageKey: "errors.invalidCredentials",
@@ -44,10 +51,12 @@ export function toAppError(error: unknown): AppError {
     case "23503": // foreign key
     case "23514": // check
     case "22P02": // invalid text representation
-    case "P0001": // raise exception عام
+    case "P0001": // raise exception 
       return new AppError("validation", { code, original: error })
     case "PGRST301": // invalid JWT
       return new AppError("unauthorized", { code, original: error })
+    case "P0002": // NOT_FOUND
+  return new AppError("notFound", { code, original: error })
   }
 
   if (status === 401) return new AppError("unauthorized", { code, original: error })

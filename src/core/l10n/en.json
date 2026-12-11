@@ -48,7 +48,8 @@
     "notFoundTitle": "Page not found",
     "notFoundText": "The page you're looking for doesn't exist or was moved.",
     "goHome": "Back to home",
-    "reload": "Reload page"
+    "reload": "Reload page",
+    "tooManyOrders": "Too many orders from this phone number. Please try again in an hour or contact us."
   },
 
   "contact": {
