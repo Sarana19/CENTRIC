@@ -8,12 +8,42 @@ export interface PackFormRow {
   price: string
   oldPrice: string
   stock: string
+  baseStock?: number 
 }
 
 export interface ImageItem {
   key: string
   url: string
+  path?: string 
+  full?: Blob 
+  thumb?: Blob
   sizeKb?: number
+}
+
+export interface ProductImageInput {
+  path?: string
+  full?: Blob
+  thumb?: Blob
+}
+
+export interface SaveProductInput {
+  id?: string
+  nameEn: string
+  nameAr: string
+  descriptionEn: string
+  descriptionAr: string
+  category: CategorySlug
+  packs: {
+    id?: string
+    pieces: number
+    price: number
+    oldPrice?: number
+    stock: number
+    stockDelta?: number
+  }[]
+  images: ProductImageInput[]
+  removedImagePaths?: string[]
+  isActive: boolean
 }
 
 export interface ProductFormValues {
@@ -45,14 +75,3 @@ export interface ProductFormErrors {
   packRows: Record<string, PackErrors>
 }
 
-export interface SaveProductInput {
-  id?: string
-  nameEn: string
-  nameAr: string
-  descriptionEn: string
-  descriptionAr: string
-  category: CategorySlug
-  packs: { id?: string; pieces: number; price: number; oldPrice?: number; stock: number }[]
-  images: string[]
-  isActive: boolean
-}

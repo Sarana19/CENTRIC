@@ -162,7 +162,7 @@ export default function AdminProductsPage() {
         onCancel={() => setToDelete(null)}
         onConfirm={() => {
           if (!toDelete) return
-          remove.mutate(toDelete.id, { onSettled: () => setToDelete(null) })
+          remove.mutate(toDelete, { onSettled: () => setToDelete(null) })
         }}
       />
     </div>

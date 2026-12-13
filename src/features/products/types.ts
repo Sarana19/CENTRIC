@@ -17,6 +17,7 @@ export interface Product {
   readonly descriptionEn: string
   readonly descriptionAr: string
   readonly image: string
+  readonly imagePaths?: readonly string[] 
   readonly thumbnail?: string 
   readonly extraImages?: readonly string[]
   readonly category: CategorySlug

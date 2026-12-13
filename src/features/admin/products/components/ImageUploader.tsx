@@ -1,47 +1,56 @@
-import { useRef, useState } from "react"
-import { Plus, Star, X } from "lucide-react"
-import SafeImage from "../../../../core/components/SafeImage"
-import { IMAGE_ASPECT_CLASS, IMAGE_RATIO } from "../../../../core/constants/images"
-import { useLanguage } from "../../../../core/hooks/useLanguage"
-import type { ProcessedImage } from "../../../../core/utils/processImage"
-import { MAX_IMAGES } from "../constants/productForm"
-import type { ImageItem } from "../types"
-import ImageCropDialog from "../../shared/components/ImageCropDialog"
+import { useRef, useState } from "react";
+import { Plus, Star, X } from "lucide-react";
+import SafeImage from "../../../../core/components/SafeImage";
+import {
+  IMAGE_ASPECT_CLASS,
+  IMAGE_RATIO,
+} from "../../../../core/constants/images";
+import { useLanguage } from "../../../../core/hooks/useLanguage";
+import type { ProcessedImage } from "../../../../core/utils/processImage";
+import { MAX_IMAGES } from "../constants/productForm";
+import type { ImageItem } from "../types";
+import ImageCropDialog from "../../shared/components/ImageCropDialog";
 interface ImageUploaderProps {
-  readonly images: readonly ImageItem[]
-  readonly error?: string
-  readonly onChange: (images: ImageItem[]) => void
+  readonly images: readonly ImageItem[];
+  readonly error?: string;
+  readonly onChange: (images: ImageItem[]) => void;
 }
 
-export default function ImageUploader({ images, error, onChange }: ImageUploaderProps) {
-  const { t } = useLanguage()
-  const inputRef = useRef<HTMLInputElement>(null)
-  const [queue, setQueue] = useState<File[]>([])
-  const current = queue[0]
+export default function ImageUploader({
+  images,
+  error,
+  onChange,
+}: ImageUploaderProps) {
+  const { t } = useLanguage();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [queue, setQueue] = useState<File[]>([]);
+  const current = queue[0];
 
   function handleFiles(files: FileList | null) {
-    if (!files || files.length === 0) return
-    setQueue(Array.from(files).slice(0, MAX_IMAGES - images.length))
-    if (inputRef.current) inputRef.current.value = ""
+    if (!files || files.length === 0) return;
+    setQueue(Array.from(files).slice(0, MAX_IMAGES - images.length));
+    if (inputRef.current) inputRef.current.value = "";
   }
 
   function handleConfirm(result: ProcessedImage) {
-    
     onChange([
       ...images,
       {
         key: crypto.randomUUID(),
         url: result.previewUrl,
+        full: result.full,
+        thumb: result.thumb,
         sizeKb: Math.round(result.full.size / 1024),
       },
-    ])
-    setQueue((prev) => prev.slice(1))
+    ]);
+    setQueue((prev) => prev.slice(1));
   }
 
   const makePrimary = (key: string) => {
-    const picked = images.find((image) => image.key === key)
-    if (picked) onChange([picked, ...images.filter((image) => image.key !== key)])
-  }
+    const picked = images.find((image) => image.key === key);
+    if (picked)
+      onChange([picked, ...images.filter((image) => image.key !== key)]);
+  };
 
   return (
     <div>
@@ -88,7 +97,9 @@ export default function ImageUploader({ images, error, onChange }: ImageUploader
               <button
                 type="button"
                 aria-label={t("admin.products.form.removeImage")}
-                onClick={() => onChange(images.filter((item) => item.key !== image.key))}
+                onClick={() =>
+                  onChange(images.filter((item) => item.key !== image.key))
+                }
                 className="grid size-9 place-items-center text-muted transition-colors hover:text-primary"
               >
                 <X size={16} />
@@ -122,7 +133,12 @@ export default function ImageUploader({ images, error, onChange }: ImageUploader
       />
 
       {error && (
-        <p role="alert" aria-invalid="true" tabIndex={-1} className="mt-3 text-body-sm text-primary">
+        <p
+          role="alert"
+          aria-invalid="true"
+          tabIndex={-1}
+          className="mt-3 text-body-sm text-primary"
+        >
           {error}
         </p>
       )}
@@ -136,5 +152,5 @@ export default function ImageUploader({ images, error, onChange }: ImageUploader
         />
       )}
     </div>
-  )
+  );
 }

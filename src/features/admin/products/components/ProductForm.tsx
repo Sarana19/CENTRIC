@@ -39,7 +39,9 @@ export default function ProductForm({ title, initialValues, productId, lastModif
   const [confirmDiscard, setConfirmDiscard] = useState(false)
   const snapshot = useRef(JSON.stringify(initialValues))
   const saved = useRef(false)
-
+const initialPaths = useRef(
+  initialValues.images.flatMap((image) => (image.path ? [image.path] : []))
+)
   const isDirty = JSON.stringify(values) !== snapshot.current
   useUnsavedWarning(isDirty && !saved.current)
 
@@ -73,9 +75,10 @@ export default function ProductForm({ title, initialValues, productId, lastModif
       })
       return
     }
-
+const keptPaths = new Set(values.images.flatMap((image) => (image.path ? [image.path] : [])))
+const removedImagePaths = initialPaths.current.filter((path) => !keptPaths.has(path))
     mutate(
-      { ...result.data, id: productId },
+    { ...result.data, id: productId, removedImagePaths },
       {
         onSuccess: () => {
           saved.current = true

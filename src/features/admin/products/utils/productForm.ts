@@ -1,5 +1,5 @@
+import { getImageUrl } from "../../../../core/supabase/imageUrl"
 import type { Product } from "../../../products/types"
-import { getGallery } from "../../../products/utils/productHelpers"
 import type { PackFormRow, ProductFormValues } from "../types"
 
 export const createPackRow = (pieces?: number): PackFormRow => ({
@@ -34,7 +34,12 @@ export const productToFormValues = (product: Product): ProductFormValues => ({
     price: String(pack.price),
     oldPrice: pack.oldPrice ? String(pack.oldPrice) : "",
     stock: String(pack.stock),
+    baseStock: pack.stock,
   })),
-  images: getGallery(product).map((url) => ({ key: crypto.randomUUID(), url })),
+  images: (product.imagePaths ?? []).map((path) => ({
+    key: crypto.randomUUID(),
+    path,
+    url: getImageUrl(path),
+  })),
   isActive: product.isActive !== false,
 })

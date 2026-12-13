@@ -50,6 +50,7 @@ export function mapProduct(row: ProductRow): Product {
     descriptionAr: row.description_ar,
     image,
     thumbnail: getImageUrl(row.images[0], "thumb"),
+    imagePaths: row.images,
     extraImages,
     category: toCategory(row.category),
     createdAt: row.created_at,
