@@ -185,7 +185,14 @@
       "title": "Your cart is empty",
       "text": "Browse the collection and add something you like.",
       "cta": "Start shopping"
-    }
+    },
+    "changes": {
+  "title": "Some items in your cart changed",
+  "price": "{{name}}: the price changed from {{from}} to {{to}}.",
+  "removed": "{{name}} is no longer available and was removed from your cart.",
+  "quantity": "{{name}}: only {{to}} available, so we updated the quantity.",
+  "dismiss": "OK"
+}
   },
   "shipping": {
     "flat": "{{price}} flat shipping",
@@ -260,7 +267,8 @@
       "text": "Thank you! We've received your order and our team will contact you to confirm it.",
       "continue": "Continue shopping",
       "whatsapp": "Message us on WhatsApp",
-      "whatsappMessage": "Hi CENTRIC, my order number is {{orderNumber}}."
+      "whatsappMessage": "Hi CENTRIC, my order number is {{orderNumber}}.",
+      "total": "Total to pay on delivery"
     }
   },
   "admin": {

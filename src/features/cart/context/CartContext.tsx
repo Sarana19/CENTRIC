@@ -1,5 +1,5 @@
 import { createContext } from "react"
-import type { CartItem } from "../types"
+import type { CartChange, CartItem, Reconciliation } from "../types"
 import type { PackOption, Product,  } from "../../products/types"
 
 export interface AddToCartInput {
@@ -10,12 +10,15 @@ export interface AddToCartInput {
 
 export interface CartContextValue {
   items: readonly CartItem[]
+  changes: readonly CartChange[]
   count: number
   subtotal: number
   addItem: (input: AddToCartInput) => void
-  updateQuantity: (key: string, quantity: number) => void
-  removeItem: (key: string) => void
+  updateQuantity: (packId: string, quantity: number) => void
+  removeItem: (packId: string) => void
   clear: () => void
+  applyReconciliation: (result: Reconciliation) => void
+  dismissChanges: () => void
 }
 
 export const CartContext = createContext<CartContextValue | null>(null)
