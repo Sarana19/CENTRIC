@@ -3,6 +3,7 @@ import type { AdminUser } from "../types"
 
 export interface AdminAuthContextValue {
   user: AdminUser | null
+  isLoading: boolean
   signIn: (email: string, password: string) => Promise<void>
   signOut: () => void
 }

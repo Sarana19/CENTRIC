@@ -1,45 +1,50 @@
-import { useCallback, useMemo, useState, type ReactNode } from "react"
-import { signInAdmin } from "../api/adminAuth.api"
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react"
+import {
+  getAdminSession,
+  onAdminAuthChange,
+  signInAdmin,
+  signOutAdmin,
+} from "../api/adminAuth.api"
 import type { AdminUser } from "../types"
 import { AdminAuthContext } from "./AdminAuthContext"
 
-const SESSION_KEY = "centric_admin_session"
-
-function loadSession(): AdminUser | null {
-  try {
-    const raw = localStorage.getItem(SESSION_KEY)
-    if (!raw) return null
-    const parsed: unknown = JSON.parse(raw)
-    const email = (parsed as { email?: unknown } | null)?.email
-    return typeof email === "string" ? { email } : null
-  } catch {
-    return null
-  }
-}
-
 export default function AdminAuthProvider({ children }: Readonly<{ children: ReactNode }>) {
-  const [user, setUser] = useState<AdminUser | null>(loadSession)
+  const [user, setUser] = useState<AdminUser | null>(null)
+  const [isLoading, setIsLoading] = useState(true)
+
+  useEffect(() => {
+    let active = true
+
+    
+    void getAdminSession().then((admin) => {
+      if (!active) return
+      setUser(admin)
+      setIsLoading(false)
+    })
+
+    const unsubscribe = onAdminAuthChange((admin) => {
+      if (active) setUser(admin)
+    })
+
+    return () => {
+      active = false
+      unsubscribe()
+    }
+  }, [])
 
   const signIn = useCallback(async (email: string, password: string) => {
-    const admin = await signInAdmin(email, password)
-    setUser(admin)
-    try {
-      localStorage.setItem(SESSION_KEY, JSON.stringify(admin))
-    } catch {
-      //
-    }
+    setUser(await signInAdmin(email, password))
   }, [])
 
   const signOut = useCallback(() => {
     setUser(null)
-    try {
-      localStorage.removeItem(SESSION_KEY)
-    } catch {
-      //
-    }
+    void signOutAdmin()
   }, [])
 
-  const value = useMemo(() => ({ user, signIn, signOut }), [user, signIn, signOut])
+  const value = useMemo(
+    () => ({ user, isLoading, signIn, signOut }),
+    [user, isLoading, signIn, signOut]
+  )
 
   return <AdminAuthContext.Provider value={value}>{children}</AdminAuthContext.Provider>
 }

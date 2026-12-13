@@ -1,20 +1,35 @@
+import type { Session } from "@supabase/supabase-js"
 import { AppError } from "../../../../core/errors/AppError"
+import { toAppError } from "../../../../core/errors/toAppError"
+import { supabase } from "../../../../core/supabase/client"
 import type { AdminUser } from "../types"
 
-
-const DEMO_ADMIN = { email: "admin@centric.example", password: "centric-admin" }
-
-const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+export const toAdminUser = (session: Session | null): AdminUser | null =>
+  session?.user.app_metadata?.role === "admin" ? { email: session.user.email ?? "" } : null
 
 export async function signInAdmin(email: string, password: string): Promise<AdminUser> {
-  await delay(500)
+  const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password })
+  if (error) throw toAppError(error)
 
-  if (email.trim().toLowerCase() !== DEMO_ADMIN.email || password !== DEMO_ADMIN.password) {
-    throw new AppError("unauthorized", {
-      messageKey: "errors.invalidCredentials",
-      code: "invalid_credentials",
-    })
+  const admin = toAdminUser(data.session)
+  if (!admin) {
+  
+    await supabase.auth.signOut()
+    throw new AppError("forbidden")
   }
+  return admin
+}
 
-  return { email: DEMO_ADMIN.email }
+export async function getAdminSession(): Promise<AdminUser | null> {
+  const { data } = await supabase.auth.getSession()
+  return toAdminUser(data.session)
+}
+
+export const signOutAdmin = () => supabase.auth.signOut()
+
+export function onAdminAuthChange(callback: (user: AdminUser | null) => void) {
+  const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+    callback(toAdminUser(session))
+  })
+  return () => data.subscription.unsubscribe()
 }
