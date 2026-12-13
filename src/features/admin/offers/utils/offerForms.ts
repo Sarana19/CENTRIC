@@ -28,6 +28,7 @@ export const toAnnouncementForm = (item: Announcement): AnnouncementFormValues =
 
 export const toBannerForm = (item: Banner): BannerFormValues => ({
   imageUrl: item.imageUrl,
+  imagePath: item.imagePath,
   altEn: item.altEn,
   altAr: item.altAr,
   link: item.link ?? "",

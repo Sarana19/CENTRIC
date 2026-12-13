@@ -8,7 +8,9 @@ export interface AnnouncementFormValues {
 }
 
 export interface BannerFormValues {
-  imageUrl: string
+  imageUrl: string 
+  imagePath?: string 
+  imageFull?: Blob 
   imageSizeKb?: number
   altEn: string
   altAr: string
@@ -30,7 +32,8 @@ export interface SaveAnnouncementInput {
 
 export interface SaveBannerInput {
   id?: string
-  imageUrl: string
+  imagePath?: string
+  imageFull?: Blob
   altEn: string
   altAr: string
   link?: string

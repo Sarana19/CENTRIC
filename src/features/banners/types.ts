@@ -6,4 +6,5 @@ export interface Banner {
   readonly link?: string 
   readonly startsAt?: string
   readonly endsAt?: string
+  readonly imagePath?: string
 }

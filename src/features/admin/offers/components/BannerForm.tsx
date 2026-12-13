@@ -1,26 +1,39 @@
-import { useRef, useState, type FormEvent } from "react"
-import { ChevronDown, ImagePlus, Loader2 } from "lucide-react"
-import FormField from "../../../../core/components/FormField"
-import SafeImage from "../../../../core/components/SafeImage"
-import { IMAGE_ASPECT_CLASS, IMAGE_RATIO } from "../../../../core/constants/images"
-import { BTN_OUTLINE, BTN_PRIMARY, INPUT_CLASS } from "../../../../core/constants/styles"
-import { useLanguage } from "../../../../core/hooks/useLanguage"
-import ImageCropDialog from "../../shared/components/ImageCropDialog"
-import { BANNER_LINKS, MAX_ALT } from "../constants/offers"
-import type { BannerErrors, BannerFormValues, SaveBannerInput } from "../types"
-import { validateBanner } from "../utils/validateOffers"
-import ScheduleFields from "./ScheduleFields"
+import { useRef, useState, type FormEvent } from "react";
+import { ChevronDown, ImagePlus, Loader2 } from "lucide-react";
+import FormField from "../../../../core/components/FormField";
+import SafeImage from "../../../../core/components/SafeImage";
+import {
+  IMAGE_ASPECT_CLASS,
+  IMAGE_RATIO,
+} from "../../../../core/constants/images";
+import {
+  BTN_OUTLINE,
+  BTN_PRIMARY,
+  INPUT_CLASS,
+} from "../../../../core/constants/styles";
+import { useLanguage } from "../../../../core/hooks/useLanguage";
+import ImageCropDialog from "../../shared/components/ImageCropDialog";
+import { BANNER_LINKS, MAX_ALT } from "../constants/offers";
+import type { BannerErrors, BannerFormValues, SaveBannerInput } from "../types";
+import { validateBanner } from "../utils/validateOffers";
+import ScheduleFields from "./ScheduleFields";
 
 interface BannerFormProps {
-  readonly title: string
-  readonly initial: BannerFormValues
-  readonly pending: boolean
-  readonly errorMessage: string | null
-  readonly onCancel: () => void
-  readonly onSave: (data: Omit<SaveBannerInput, "id">) => void
+  readonly title: string;
+  readonly initial: BannerFormValues;
+  readonly pending: boolean;
+  readonly errorMessage: string | null;
+  readonly onCancel: () => void;
+  readonly onSave: (data: Omit<SaveBannerInput, "id">) => void;
 }
 
-const FIELD_ORDER: (keyof BannerFormValues)[] = ["imageUrl", "altEn", "altAr", "link", "endsAt"]
+const FIELD_ORDER: (keyof BannerFormValues)[] = [
+  "imageUrl",
+  "altEn",
+  "altAr",
+  "link",
+  "endsAt",
+];
 
 export default function BannerForm({
   title,
@@ -30,49 +43,63 @@ export default function BannerForm({
   onCancel,
   onSave,
 }: BannerFormProps) {
-  const { t } = useLanguage()
-  const inputRef = useRef<HTMLInputElement>(null)
-  const [values, setValues] = useState(initial)
-  const [errors, setErrors] = useState<BannerErrors>({})
-  const [cropFile, setCropFile] = useState<File | null>(null)
+  const { t } = useLanguage();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [values, setValues] = useState(initial);
+  const [errors, setErrors] = useState<BannerErrors>({});
+  const [cropFile, setCropFile] = useState<File | null>(null);
 
   function update(patch: Partial<BannerFormValues>) {
-    setValues((prev) => ({ ...prev, ...patch }))
+    setValues((prev) => ({ ...prev, ...patch }));
     setErrors((prev) => {
-      const next = { ...prev }
-      for (const key of Object.keys(patch) as (keyof BannerFormValues)[]) next[key] = undefined
-      return next
-    })
+      const next = { ...prev };
+      for (const key of Object.keys(patch) as (keyof BannerFormValues)[])
+        next[key] = undefined;
+      return next;
+    });
   }
 
   function handleSubmit(event: FormEvent) {
-    event.preventDefault()
-    if (pending) return
+    event.preventDefault();
+    if (pending) return;
 
-    const result = validateBanner(values)
+    const result = validateBanner(values);
     if (!result.valid) {
-      setErrors(result.errors)
-      const first = FIELD_ORDER.find((key) => result.errors[key])
-      if (first) requestAnimationFrame(() => document.getElementById(`offer-${first}`)?.focus())
-      return
+      setErrors(result.errors);
+      const first = FIELD_ORDER.find((key) => result.errors[key]);
+      if (first)
+        requestAnimationFrame(() =>
+          document.getElementById(`offer-${first}`)?.focus(),
+        );
+      return;
     }
 
-    setErrors({})
-    onSave(result.data)
+    setErrors({});
+    onSave(result.data);
   }
 
-  const err = (key: keyof BannerFormValues) => (errors[key] ? t(errors[key]) : undefined)
+  const err = (key: keyof BannerFormValues) =>
+    errors[key] ? t(errors[key]) : undefined;
   const aria = (key: keyof BannerFormValues) => ({
     id: `offer-${key}`,
     "aria-invalid": errors[key] ? true : undefined,
     "aria-describedby": errors[key] ? `offer-${key}-error` : undefined,
-  })
+  });
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6 border border-line bg-card p-6">
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="flex flex-col gap-6 border border-line bg-card p-6"
+    >
       <h2 className="text-h4">{title}</h2>
 
-      <FormField id="offer-imageUrl" label={t("admin.offers.banners.image")} required error={err("imageUrl")}>
+      <FormField
+        id="offer-imageUrl"
+        label={t("admin.offers.banners.image")}
+        required
+        error={err("imageUrl")}
+      >
         <div className="flex items-start gap-4">
           {values.imageUrl ? (
             <SafeImage
@@ -95,16 +122,20 @@ export default function BannerForm({
               onClick={() => inputRef.current?.click()}
               className={BTN_OUTLINE}
             >
-              {values.imageUrl ? t("admin.offers.banners.change") : t("admin.offers.banners.choose")}
+              {values.imageUrl
+                ? t("admin.offers.banners.change")
+                : t("admin.offers.banners.choose")}
             </button>
             <p className="mt-2 text-caption text-muted">
               {t("admin.offers.banners.imageHint").replace(
                 "{{ratio}}",
-                `${IMAGE_RATIO.width}:${IMAGE_RATIO.height}`
+                `${IMAGE_RATIO.width}:${IMAGE_RATIO.height}`,
               )}
             </p>
             {values.imageSizeKb !== undefined && (
-              <p className="mt-1 text-caption text-muted">WebP · {values.imageSizeKb} KB</p>
+              <p className="mt-1 text-caption text-muted">
+                WebP · {values.imageSizeKb} KB
+              </p>
             )}
           </div>
         </div>
@@ -117,14 +148,19 @@ export default function BannerForm({
         className="sr-only"
         tabIndex={-1}
         onChange={(e) => {
-          const file = e.target.files?.[0]
-          if (file) setCropFile(file)
-          e.target.value = ""
+          const file = e.target.files?.[0];
+          if (file) setCropFile(file);
+          e.target.value = "";
         }}
       />
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <FormField id="offer-altEn" label={t("admin.offers.banners.altEn")} required error={err("altEn")}>
+        <FormField
+          id="offer-altEn"
+          label={t("admin.offers.banners.altEn")}
+          required
+          error={err("altEn")}
+        >
           <input
             {...aria("altEn")}
             type="text"
@@ -134,7 +170,12 @@ export default function BannerForm({
             className={INPUT_CLASS}
           />
         </FormField>
-        <FormField id="offer-altAr" label={t("admin.offers.banners.altAr")} required error={err("altAr")}>
+        <FormField
+          id="offer-altAr"
+          label={t("admin.offers.banners.altAr")}
+          required
+          error={err("altAr")}
+        >
           <input
             {...aria("altAr")}
             type="text"
@@ -146,9 +187,15 @@ export default function BannerForm({
           />
         </FormField>
       </div>
-      <p className="-mt-3 text-caption text-muted">{t("admin.offers.banners.altHint")}</p>
+      <p className="-mt-3 text-caption text-muted">
+        {t("admin.offers.banners.altHint")}
+      </p>
 
-      <FormField id="offer-link" label={t("admin.offers.banners.link")} error={err("link")}>
+      <FormField
+        id="offer-link"
+        label={t("admin.offers.banners.link")}
+        error={err("link")}
+      >
         <div className="relative">
           <select
             {...aria("link")}
@@ -177,13 +224,21 @@ export default function BannerForm({
       />
 
       {errorMessage && (
-        <p role="alert" className="border border-primary bg-primary/5 p-3 text-body-sm text-primary">
+        <p
+          role="alert"
+          className="border border-primary bg-primary/5 p-3 text-body-sm text-primary"
+        >
           {errorMessage}
         </p>
       )}
 
       <div className="flex justify-end gap-3">
-        <button type="button" onClick={onCancel} disabled={pending} className={BTN_OUTLINE}>
+        <button
+          type="button"
+          onClick={onCancel}
+          disabled={pending}
+          className={BTN_OUTLINE}
+        >
           {t("admin.offers.cancel")}
         </button>
         <button
@@ -201,12 +256,15 @@ export default function BannerForm({
           file={cropFile}
           onCancel={() => setCropFile(null)}
           onConfirm={(result) => {
-          
-            update({ imageUrl: result.previewUrl, imageSizeKb: Math.round(result.full.size / 1024) })
-            setCropFile(null)
+            update({
+              imageUrl: result.previewUrl,
+              imageFull: result.full,
+              imageSizeKb: Math.round(result.full.size / 1024),
+            });
+            setCropFile(null);
           }}
         />
       )}
     </form>
-  )
+  );
 }

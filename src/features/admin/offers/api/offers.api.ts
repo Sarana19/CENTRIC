@@ -1,61 +1,96 @@
 import { AppError } from "../../../../core/errors/AppError"
-import { fakeNetwork } from "../../../../core/utils/fakeNetwork"
-import { MOCK_ANNOUNCEMENTS } from "../../../announcements/data/announcements"
+import { supabase } from "../../../../core/supabase/client"
+import { assertOk, unwrap } from "../../../../core/supabase/unwrap"
+import { mapAnnouncement, type AnnouncementRow } from "../../../announcements/api/mappers"
 import type { Announcement } from "../../../announcements/types"
-import { MOCK_BANNERS } from "../../../banners/data/banners"
+import { mapBanner, type BannerRow } from "../../../banners/api/mappers"
 import type { Banner } from "../../../banners/types"
 import type { SaveAnnouncementInput, SaveBannerInput } from "../types"
 
+const BUCKET = "banners"
+const CACHE_CONTROL = "31536000"
 
-function upsert<T extends { id: string }>(list: T[], item: T) {
-  const index = list.findIndex((entry) => entry.id === item.id)
-  if (index >= 0) list[index] = item
-  else list.unshift(item)
+const isStoragePath = (path: string) =>
+  !path.startsWith("/") && !path.startsWith("http") && !path.startsWith("blob:")
+
+export async function listAnnouncements(): Promise<Announcement[]> {
+  const rows = unwrap(
+    await supabase.from("announcements").select("*").order("created_at", { ascending: false })
+  )
+  return (rows as unknown as AnnouncementRow[]).map(mapAnnouncement)
 }
-
-function remove<T extends { id: string }>(list: T[], id: string) {
-  const index = list.findIndex((entry) => entry.id === id)
-  if (index === -1) throw new AppError("notFound")
-  list.splice(index, 1)
-}
-
-export const listAnnouncements = (): Promise<Announcement[]> => fakeNetwork([...MOCK_ANNOUNCEMENTS])
 
 export async function saveAnnouncement(input: SaveAnnouncementInput): Promise<Announcement> {
-  const item: Announcement = {
-    id: input.id ?? crypto.randomUUID(),
-    textEn: input.textEn,
-    textAr: input.textAr,
-    startsAt: input.startsAt,
-    endsAt: input.endsAt,
+  const payload = {
+    text_en: input.textEn,
+    text_ar: input.textAr,
+    starts_at: input.startsAt ?? null,
+    ends_at: input.endsAt ?? null,
   }
-  upsert(MOCK_ANNOUNCEMENTS, item)
-  return fakeNetwork(item)
+
+  const row = input.id
+    ? unwrap(await supabase.from("announcements").update(payload).eq("id", input.id).select().single())
+    : unwrap(await supabase.from("announcements").insert(payload).select().single())
+
+  return mapAnnouncement(row as unknown as AnnouncementRow)
 }
 
 export async function deleteAnnouncement(id: string): Promise<void> {
-  remove(MOCK_ANNOUNCEMENTS, id)
-  return fakeNetwork(undefined)
+  assertOk(await supabase.from("announcements").delete().eq("id", id))
 }
 
-export const listBanners = (): Promise<Banner[]> => fakeNetwork([...MOCK_BANNERS])
 
+export async function listBanners(): Promise<Banner[]> {
+  const rows = unwrap(
+    await supabase.from("hero_slides").select("*").order("created_at", { ascending: false })
+  )
+  return (rows as unknown as BannerRow[]).map(mapBanner)
+}
+
+async function removeBannerFile(path?: string) {
+  if (path && isStoragePath(path)) await supabase.storage.from(BUCKET).remove([path])
+}
 
 export async function saveBanner(input: SaveBannerInput): Promise<Banner> {
-  const item: Banner = {
-    id: input.id ?? crypto.randomUUID(),
-    imageUrl: input.imageUrl,
-    altEn: input.altEn,
-    altAr: input.altAr,
-    link: input.link,
-    startsAt: input.startsAt,
-    endsAt: input.endsAt,
+
+  let newPath: string | undefined
+  if (input.imageFull) {
+    newPath = `slides/${crypto.randomUUID()}.webp`
+    assertOk(
+      await supabase.storage.from(BUCKET).upload(newPath, input.imageFull, {
+        cacheControl: CACHE_CONTROL,
+        contentType: "image/webp",
+        upsert: false,
+      })
+    )
   }
-  upsert(MOCK_BANNERS, item)
-  return fakeNetwork(item)
+
+  const imagePath = newPath ?? input.imagePath
+  if (!imagePath) throw new AppError("validation")
+
+  const payload = {
+    image_path: imagePath,
+    alt_en: input.altEn,
+    alt_ar: input.altAr,
+    link: input.link ?? null,
+    starts_at: input.startsAt ?? null,
+    ends_at: input.endsAt ?? null,
+  }
+
+  try {
+    const row = input.id
+      ? unwrap(await supabase.from("hero_slides").update(payload).eq("id", input.id).select().single())
+      : unwrap(await supabase.from("hero_slides").insert(payload).select().single())
+
+    if (newPath) await removeBannerFile(input.imagePath)
+    return mapBanner(row as unknown as BannerRow)
+  } catch (error) {
+    await removeBannerFile(newPath)
+    throw error
+  }
 }
 
-export async function deleteBanner(id: string): Promise<void> {
-  remove(MOCK_BANNERS, id)
-  return fakeNetwork(undefined)
+export async function deleteBanner(banner: Banner): Promise<void> {
+  assertOk(await supabase.from("hero_slides").delete().eq("id", banner.id))
+  await removeBannerFile(banner.imagePath)
 }
