@@ -1,27 +1,17 @@
-import { fakeNetwork } from "../../../../core/utils/fakeNetwork"
-import { MOCK_PRODUCTS } from "../../../products/data/products"
-import {
-  LOW_STOCK_THRESHOLD,
-  isProductActive,
-  isSoldOut,
-} from "../../../products/utils/productHelpers"
-import { ordersStore } from "../../orders/data/orders"
+import { supabase } from "../../../../core/supabase/client"
+import { unwrap } from "../../../../core/supabase/unwrap"
 import type { DashboardStats } from "../types"
 
-export function getDashboardStats(): Promise<DashboardStats> {
-  const activeProducts = MOCK_PRODUCTS.filter(isProductActive)
+export async function getDashboardStats(): Promise<DashboardStats> {
+  const data = unwrap(await supabase.rpc("admin_dashboard_stats"))
+  const stats = data as unknown as Record<keyof DashboardStats, number | string>
 
-  return fakeNetwork({
-    totalOrders: ordersStore.length,
-    pendingOrders: ordersStore.filter((order) => order.status === "pending").length,
-
-    revenue: ordersStore
-      .filter((order) => order.status === "delivered")
-      .reduce((sum, order) => sum + order.total, 0),
-    activeProducts: activeProducts.length,
-    productsInStock: activeProducts.filter((product) => !isSoldOut(product)).length,
-    lowStockProducts: activeProducts.filter((product) =>
-      product.packs.some((pack) => pack.stock > 0 && pack.stock <= LOW_STOCK_THRESHOLD)
-    ).length,
-  })
+  return {
+    totalOrders: Number(stats.totalOrders),
+    pendingOrders: Number(stats.pendingOrders),
+    revenue: Number(stats.revenue),
+    activeProducts: Number(stats.activeProducts),
+    productsInStock: Number(stats.productsInStock),
+    lowStockProducts: Number(stats.lowStockProducts),
+  }
 }
