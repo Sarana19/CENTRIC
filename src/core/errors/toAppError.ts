@@ -32,6 +32,14 @@ if (message.includes("RATE_LIMITED")) {
     original: error,
   })
 }
+
+if (message.includes("PRICE_CHANGED")) {
+  return new AppError("validation", {
+    messageKey: "errors.priceChanged",
+    code: "PRICE_CHANGED",
+    original: error,
+  })
+}
   if (code === "invalid_credentials") {
     return new AppError("unauthorized", {
       messageKey: "errors.invalidCredentials",

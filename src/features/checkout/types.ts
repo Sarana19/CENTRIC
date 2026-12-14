@@ -29,6 +29,7 @@ export interface ValidatedCustomer {
 export interface PlaceOrderRequest {
   idempotencyKey: string
   customer: ValidatedCustomer
+  expectedTotal: number 
   items: { packId: string; quantity: number }[]
 }
 

@@ -281,7 +281,12 @@ export type Database = {
       admin_save_product: { Args: { p_product: Json }; Returns: string }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       place_order: {
-        Args: { p_customer: Json; p_idempotency_key: string; p_items: Json }
+        Args: {
+          p_customer: Json
+          p_expected_total?: number
+          p_idempotency_key: string
+          p_items: Json
+        }
         Returns: Json
       }
       product_category_counts: {

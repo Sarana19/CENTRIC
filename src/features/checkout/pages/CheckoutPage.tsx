@@ -17,7 +17,8 @@ import PaymentMethodCard from "../components/PaymentMethodCard"
 import { CHECKOUT_FORM_ID } from "../constants/checkout"
 import { useCheckoutForm } from "../hooks/useCheckoutForm"
 import { usePlaceOrder } from "../hooks/usePlaceOrder"
-
+import { SHIPPING_FEE } from "../../../core/constants/shipping"
+import { roundMoney } from "../../../core/utils/money"
 export default function CheckoutPage() {
   const { t } = useLanguage()
   useDocumentMeta({ title: t("checkout.title"), noIndex: true })
@@ -65,23 +66,38 @@ export default function CheckoutPage() {
       setChecking(false)
     }
 
-    mutate(
-      {
-        customer,
-        items: items.map((item) => ({ packId: item.packId, quantity: item.quantity })),
-        idempotencyKey: idempotencyKey.current,
-      },
-      {
-        onSuccess: (result) => {
-          orderPlaced.current = true
-          clear()
-          navigate(ROUTES.orderConfirmed(result.orderNumber), {
-            replace: true,
-            state: { total: result.total },
-          })
-        },
+    const expectedTotal = roundMoney(subtotal + SHIPPING_FEE)
+
+mutate(
+  {
+    customer,
+    items: items.map((item) => ({ packId: item.packId, quantity: item.quantity })),
+    idempotencyKey: idempotencyKey.current,
+    expectedTotal,
+  },
+  {
+    onSuccess: (result) => {
+      orderPlaced.current = true
+      clear()
+      navigate(ROUTES.orderConfirmed(result.orderNumber), {
+        replace: true,
+        state: { total: result.total },
+      })
+    },
+    onError: async (mutationError) => {
+      // السيرفر لقى إجمالي مختلف: نحدّث السلة ونوري العميل التغييرات
+      if (toAppError(mutationError).code !== "PRICE_CHANGED") return
+
+      try {
+        const fresh = await getPackAvailability(items.map((item) => item.packId))
+        applyReconciliation(reconcileCart(items, fresh))
+      } catch {
+        // مفيش نت: الرسالة العامة تحت الزرار هتفضل ظاهرة
       }
-    )
+      window.scrollTo({ top: 0, behavior: "smooth" })
+    },
+  }
+)
   }
 
   return (

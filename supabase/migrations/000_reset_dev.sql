@@ -1,5 +1,6 @@
 -- DEV ONLY:reset the dev database to a clean state
 drop function if exists public.place_order(jsonb, jsonb, uuid);
+drop function if exists public.place_order(jsonb, jsonb, uuid, numeric);
 drop function if exists public.update_order_status(text, text);
 drop function if exists public.admin_dashboard_stats();
 drop function if exists public.admin_order_status_counts();
