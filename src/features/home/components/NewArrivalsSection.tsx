@@ -8,11 +8,12 @@ import { ROUTES } from "../../../app/routes/routes"
 import ProductGrid from "../../products/components/ProductGrid"
 import ProductGridSkeleton from "../../products/components/ProductGridSkeleton"
 import { useLatestProducts } from "../../products/hooks/useLatestProducts"
+import { useQuickAdd } from "../../cart/hooks/useQuickAdd"
 
 export default function NewArrivalsSection() {
   const { t } = useLanguage()
   const { data, isLoading, isError, error, refetch } = useLatestProducts(4)
-
+  const quickAdd = useQuickAdd()
   return (
     <section className="bg-card py-16 lg:py-24">
       <Container>
@@ -34,7 +35,7 @@ export default function NewArrivalsSection() {
         <div className="mt-10">
           {isLoading && <ProductGridSkeleton />}
           {isError && <ErrorState error={error} onRetry={() => refetch()} />}
-          {data && <ProductGrid products={data} />}
+          {data && <ProductGrid products={data} onQuickAdd={quickAdd} />}
         </div>
       </Container>
     </section>
