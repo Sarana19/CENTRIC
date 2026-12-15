@@ -1,7 +1,4 @@
 {
-  "redirects": [
-    { "source": "/ping", "destination": "/", "permanent": false }
-  ],
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ]
