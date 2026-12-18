@@ -2,7 +2,12 @@ import { ChevronDown } from "lucide-react"
 import FormField from "../../../core/components/FormField"
 import { INPUT_CLASS } from "../../../core/constants/styles"
 import { useLanguage } from "../../../core/hooks/useLanguage"
-import { MAX_NOTES_LENGTH } from "../constants/checkout"
+import {
+  MAX_ADDRESS_LENGTH,
+  MAX_CITY_LENGTH,
+  MAX_NAME_LENGTH,
+  MAX_NOTES_LENGTH,
+} from "../constants/checkout"
 import type { CheckoutErrors, CheckoutFormValues, SetCheckoutField } from "../types"
 import { GOVERNORATES, type GovernorateKey } from "../../../core/constants/governorates"
 
@@ -41,6 +46,7 @@ export default function CustomerDetailsForm({ values, errors, onChange }: Custom
           <input
             {...aria("fullName")}
             type="text"
+            maxLength={MAX_NAME_LENGTH}
             autoComplete="name"
             value={values.fullName}
             onChange={(e) => onChange("fullName", e.target.value)}
@@ -122,6 +128,7 @@ export default function CustomerDetailsForm({ values, errors, onChange }: Custom
               onChange={(e) => onChange("city", e.target.value)}
               placeholder={t("checkout.fields.cityPlaceholder")}
               className={INPUT_CLASS}
+              maxLength={MAX_CITY_LENGTH}
             />
           </FormField>
         </div>
@@ -135,6 +142,7 @@ export default function CustomerDetailsForm({ values, errors, onChange }: Custom
           <input
             {...aria("address")}
             type="text"
+            maxLength={MAX_ADDRESS_LENGTH}
             autoComplete="street-address"
             value={values.address}
             onChange={(e) => onChange("address", e.target.value)}
