@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react"
+import { useRef, useState, type FormEvent } from "react"
 import { Loader2 } from "lucide-react"
 import FormField from "../../../../core/components/FormField"
 import { BTN_OUTLINE, BTN_PRIMARY, INPUT_CLASS } from "../../../../core/constants/styles"
@@ -8,6 +8,8 @@ import type { AnnouncementErrors, AnnouncementFormValues, SaveAnnouncementInput 
 import { validateAnnouncement } from "../utils/validateOffers"
 import ScheduleFields from "./ScheduleFields"
 
+import ConfirmDialog from "../../../../core/components/ConfirmDialog"
+import { useUnsavedGuard } from "../../shared/hooks/useUnsavedGuard"
 interface AnnouncementFormProps {
   readonly title: string
   readonly initial: AnnouncementFormValues
@@ -30,7 +32,9 @@ export default function AnnouncementForm({
   const { t, language } = useLanguage()
   const [values, setValues] = useState(initial)
   const [errors, setErrors] = useState<AnnouncementErrors>({})
-
+const snapshot = useRef(JSON.stringify(initial))
+const isDirty = JSON.stringify(values) !== snapshot.current
+const guard = useUnsavedGuard(isDirty, onCancel)
   function update(patch: Partial<AnnouncementFormValues>) {
     setValues((prev) => ({ ...prev, ...patch }))
     setErrors((prev) => {
@@ -118,7 +122,7 @@ export default function AnnouncementForm({
       )}
 
       <div className="flex justify-end gap-3">
-        <button type="button" onClick={onCancel} disabled={pending} className={BTN_OUTLINE}>
+        <button type="button" onClick={guard.requestCancel} disabled={pending} className={BTN_OUTLINE}>
           {t("admin.offers.cancel")}
         </button>
         <button
@@ -130,6 +134,15 @@ export default function AnnouncementForm({
           {pending ? t("admin.offers.saving") : t("admin.offers.save")}
         </button>
       </div>
+      <ConfirmDialog
+  open={guard.dialogOpen}
+  title={t("admin.offers.discardDialog.title")}
+  message={t("admin.offers.discardDialog.message")}
+  confirmLabel={t("admin.offers.discardDialog.confirm")}
+  cancelLabel={t("admin.offers.discardDialog.keep")}
+  onCancel={guard.keepEditing}
+  onConfirm={guard.discard}
+/>
     </form>
   )
 }

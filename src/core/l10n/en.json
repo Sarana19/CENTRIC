@@ -568,7 +568,13 @@
     "image": "Add the banner image.",
     "link": "Choose a destination from the list.",
     "dates": "The end must be after the start."
-  }
+  },
+  "discardDialog": {
+  "title": "Discard changes?",
+  "message": "Your unsaved changes will be lost.",
+  "confirm": "Discard changes",
+  "keep": "Keep editing"
+}
 }
   },
   "meta": {

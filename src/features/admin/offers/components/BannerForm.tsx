@@ -17,7 +17,8 @@ import { BANNER_LINKS, MAX_ALT } from "../constants/offers";
 import type { BannerErrors, BannerFormValues, SaveBannerInput } from "../types";
 import { validateBanner } from "../utils/validateOffers";
 import ScheduleFields from "./ScheduleFields";
-
+import ConfirmDialog from "../../../../core/components/ConfirmDialog"
+import { useUnsavedGuard } from "../../shared/hooks/useUnsavedGuard"
 interface BannerFormProps {
   readonly title: string;
   readonly initial: BannerFormValues;
@@ -48,7 +49,9 @@ export default function BannerForm({
   const [values, setValues] = useState(initial);
   const [errors, setErrors] = useState<BannerErrors>({});
   const [cropFile, setCropFile] = useState<File | null>(null);
-
+const snapshot = useRef(JSON.stringify(initial))
+const isDirty = JSON.stringify(values) !== snapshot.current
+const guard = useUnsavedGuard(isDirty, onCancel)
   function update(patch: Partial<BannerFormValues>) {
     setValues((prev) => ({ ...prev, ...patch }));
     setErrors((prev) => {
@@ -235,7 +238,7 @@ export default function BannerForm({
       <div className="flex justify-end gap-3">
         <button
           type="button"
-          onClick={onCancel}
+          onClick={guard.requestCancel}
           disabled={pending}
           className={BTN_OUTLINE}
         >
@@ -265,6 +268,15 @@ export default function BannerForm({
           }}
         />
       )}
+      <ConfirmDialog
+  open={guard.dialogOpen}
+  title={t("admin.offers.discardDialog.title")}
+  message={t("admin.offers.discardDialog.message")}
+  confirmLabel={t("admin.offers.discardDialog.confirm")}
+  cancelLabel={t("admin.offers.discardDialog.keep")}
+  onCancel={guard.keepEditing}
+  onConfirm={guard.discard}
+/>
     </form>
   );
 }
