@@ -1,16 +1,17 @@
 import { useLanguage } from "../../../core/hooks/useLanguage"
 import { formatPrice } from "../../../core/utils/formatPrice"
 import type { PackOption } from "../../products/types"
-import { formatPieces, getPricePerPiece } from "../../products/utils/productHelpers"
+import { formatPieces, getPricePerPiece, isPackAvailable } from "../../products/utils/productHelpers"
 
 interface PackPickerProps {
   readonly packs: readonly PackOption[]
+  readonly stockUnits: number
   readonly selectedId: string
   readonly bestValueId: string | null
   readonly onSelect: (id: string) => void
 }
 
-export default function PackPicker({ packs, selectedId, bestValueId, onSelect }: PackPickerProps) {
+export default function PackPicker({ packs, stockUnits, selectedId, bestValueId, onSelect }: PackPickerProps) {
   const { t, language } = useLanguage()
   const sorted = [...packs].sort((a, b) => a.pieces - b.pieces)
 
@@ -23,7 +24,7 @@ export default function PackPicker({ packs, selectedId, bestValueId, onSelect }:
       <div role="radiogroup" aria-label={t("product.pack")} className="mt-2 grid grid-cols-2 gap-2">
         {sorted.map((pack) => {
           const selected = pack.id === selectedId
-          const soldOut = pack.stock === 0
+          const soldOut = !isPackAvailable(stockUnits, pack)
           const isBest = pack.id === bestValueId
           const perPiece = formatPrice(getPricePerPiece(pack), language, 1)
 

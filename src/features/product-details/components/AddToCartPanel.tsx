@@ -6,10 +6,10 @@ import { useLanguage } from "../../../core/hooks/useLanguage"
 import { useShippingText } from "../../../core/hooks/useShippingText"
 import { BTN_PRIMARY } from "../../../core/constants/styles"
 import { ROUTES } from "../../../app/routes/routes"
-import { MAX_QTY } from "../../cart/constants/cart"
 import { useCart } from "../../cart/hooks/useCart"
+import { reservedUnits } from "../../cart/utils/cartStock"
 import type { Product } from "../../products/types"
-import { LOW_STOCK_THRESHOLD } from "../../products/utils/productHelpers"
+import { getMaxPacks, LOW_STOCK_THRESHOLD } from "../../products/utils/productHelpers"
 import type { PackSelection } from "../hooks/usePackSelection"
 import PackPicker from "./PackPicker"
 
@@ -33,13 +33,17 @@ export default function AddToCartPanel({ product, selection }: AddToCartPanelPro
   }, [added])
 
   const inCart = items.find((item) => item.packId === pack.id)?.quantity ?? 0
-  const maxQty = Math.min(MAX_QTY, pack.stock)
-  const remaining = Math.max(0, maxQty - inCart)
+  const inStock = getMaxPacks(product.stockUnits, pack)
+    const allowed = getMaxPacks(
+    product.stockUnits - reservedUnits(items, product.id, pack.id),
+    pack
+  )
+  const remaining = Math.max(0, allowed - inCart)
   const qty = Math.min(quantity, Math.max(1, remaining))
 
   let label = t("product.addToCart")
   let disabled = false
-  if (pack.stock === 0) {
+  if (inStock < 1) {
     label = t("products.soldOut")
     disabled = true
   } else if (remaining < 1) {
@@ -56,20 +60,24 @@ export default function AddToCartPanel({ product, selection }: AddToCartPanelPro
     setAdded(true)
   }
 
-  const showLowStock = pack.stock > 0 && pack.stock <= LOW_STOCK_THRESHOLD
+  const lowStock = inStock > 0 && inStock <= LOW_STOCK_THRESHOLD
 
   return (
     <div className="flex flex-col gap-4">
       <PackPicker
         packs={product.packs}
+        stockUnits={product.stockUnits}
         selectedId={pack.id}
         bestValueId={bestValueId}
         onSelect={selectPack}
       />
 
-      {showLowStock && (
-        <p className="text-body-sm font-medium text-primary">
-          {t("product.lowStock").replace("{{count}}", String(pack.stock))}
+      {inStock > 0 && (
+        <p className={`text-body-sm ${lowStock ? "font-medium text-primary" : "text-muted"}`}>
+          {t(lowStock ? "product.lowStock" : "product.available").replace(
+            "{{count}}",
+            String(inStock)
+          )}
         </p>
       )}
 
