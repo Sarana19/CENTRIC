@@ -8,7 +8,6 @@ export interface PackRow {
   pieces: number
   price: number | string
   old_price: number | string | null
-  stock: number
 }
 
 export interface ProductRow {
@@ -23,6 +22,7 @@ export interface ProductRow {
   created_at: string
   updated_at: string
   product_packs: PackRow[]
+  stock_units: number
 }
 
 function toCategory(value: string): CategorySlug {
@@ -36,7 +36,6 @@ const mapPack = (row: PackRow): PackOption => ({
   pieces: row.pieces,
   price: Number(row.price),
   oldPrice: row.old_price === null ? undefined : Number(row.old_price),
-  stock: row.stock,
 })
 
 export function mapProduct(row: ProductRow): Product {
@@ -56,6 +55,7 @@ export function mapProduct(row: ProductRow): Product {
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     isActive: row.is_active,
+    stockUnits: row.stock_units,
     packs: [...row.product_packs].sort((a, b) => a.pieces - b.pieces).map(mapPack),
   }
 }

@@ -1,0 +1,1 @@
+export const BASE_PACK_PIECES = 6
