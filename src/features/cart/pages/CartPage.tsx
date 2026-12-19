@@ -9,6 +9,7 @@ import EmptyCart from "../components/EmptyCart";
 import MobileCheckoutBar from "../components/MobileCheckoutBar";
 import { useCart } from "../hooks/useCart";
 import { useCartSync } from "../hooks/useCartSync";
+import { getMaxQuantity } from "../utils/cartStock";
 
 export default function CartPage() {
   const { t } = useLanguage();
@@ -48,6 +49,7 @@ export default function CartPage() {
                 <CartItemRow
                   key={item.packId}
                   item={item}
+                  maxQty={getMaxQuantity(items, item)}
                   onQuantityChange={updateQuantity}
                   onRemove={removeItem}
                 />

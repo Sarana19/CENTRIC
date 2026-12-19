@@ -10,12 +10,13 @@ export interface CartItem {
   readonly pieces: number
   readonly price: number 
   readonly quantity: number 
-  readonly maxQty: number
+readonly stockUnits: number
 }
 
 export interface PackAvailability {
   readonly price: number
-  readonly stock: number
+  readonly pieces: number
+  readonly stockUnits: number 
 }
 
 interface CartChangeBase {

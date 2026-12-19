@@ -11,11 +11,13 @@ import type { CartItem } from "../types"
 import { IMAGE_ASPECT_CLASS } from "../../../core/constants/images"
 interface CartItemRowProps {
   readonly item: CartItem
+  readonly maxQty: number 
   readonly onQuantityChange: (packId: string, quantity: number) => void
   readonly onRemove: (packId: string) => void
 }
 
-export default function CartItemRow({ item, onQuantityChange, onRemove }: CartItemRowProps) {
+
+export default function CartItemRow({ item, maxQty, onQuantityChange, onRemove }: CartItemRowProps) {
   const { t, language } = useLanguage()
   const name = language === "ar" ? item.nameAr : item.nameEn
   const category = CATEGORIES.find((c) => c.slug === item.category)
@@ -52,7 +54,7 @@ export default function CartItemRow({ item, onQuantityChange, onRemove }: CartIt
       <div className="md:justify-self-center">
         <QuantityStepper
           value={item.quantity}
-          max={item.maxQty}
+          max={maxQty}
           onChange={(quantity) => onQuantityChange(item.packId, quantity)}
         />
       </div>
