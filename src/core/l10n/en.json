@@ -79,7 +79,8 @@
     "classic": "Classic",
     "half": "Half",
     "ankle": "Ankle",
-    "secret": "Secret"
+    "secret": "Secret",
+    "sport": "Sport"
   },
   "home": {
     "hero": {

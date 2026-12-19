@@ -78,7 +78,8 @@
     "classic": "كلاسيك",
     "half": "هاف",
     "ankle": "أنكل",
-    "secret": "سيكرت"
+    "secret": "سيكرت",
+    "sport": "رياضي"
   },
 
   "products": { "quickAdd": "إضافة سريعة", "soldOut": "نفدت الكمية" },
