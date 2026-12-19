@@ -42,9 +42,7 @@ export default function ProductsTable({ products, onDelete }: ProductsTableProps
             const name = language === "ar" ? product.nameAr : product.nameEn
             const category = CATEGORIES.find((c) => c.slug === product.category)
             const pack = getDefaultPack(product)
-            const stocks = product.packs.map((p) => p.stock)
-            const totalStock = stocks.reduce((sum, stock) => sum + stock, 0)
-            const stockStatus = getStockStatus(stocks)
+            const stockStatus = getStockStatus(product.stockUnits, product.packs)
             const active = isProductActive(product)
 
             return (
@@ -66,7 +64,7 @@ export default function ProductsTable({ products, onDelete }: ProductsTableProps
                 </td>
                 <td className="px-4 py-3">
                   <p className={stockStatus === "ok" ? "" : "font-bold text-primary"}>
-                    {totalStock} {t("admin.products.stockUnit")}
+                    {product.stockUnits} {t("admin.products.stockUnit")}
                   </p>
                   {stockStatus === "soldOut" && (
                     <span className="mt-1 inline-block bg-primary/10 px-1.5 py-0.5 font-label text-caption font-bold uppercase text-primary">

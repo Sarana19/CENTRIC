@@ -9,7 +9,7 @@ import { useLanguage } from "../../../../core/hooks/useLanguage"
 import { formatFullDateTime } from "../../../../core/utils/formatDate"
 import { ROUTES } from "../../../../app/routes/routes"
 import { CATEGORIES } from "../../../products/constants/categories"
-import { getStockStatus } from "../../../products/utils/productHelpers"
+import { formatPieces, getStockStatus } from "../../../products/utils/productHelpers"
 import { MAX_DESCRIPTION } from "../constants/productForm"
 import { useSaveProduct } from "../hooks/useSaveProduct"
 import { useUnsavedWarning } from "../hooks/useUnsavedWarning"
@@ -17,6 +17,8 @@ import type { ProductFormErrors, ProductFormValues } from "../types"
 import { validateProductForm } from "../utils/validateProductForm"
 import ImageUploader from "./ImageUploader"
 import PacksEditor from "./PacksEditor"
+import { getStockCoverage } from "../utils/productForm"
+import { BASE_PACK_PIECES } from "../../../products/constants/stock"
 
 interface ProductFormProps {
   readonly title: string
@@ -53,9 +55,9 @@ const initialPaths = useRef(
         if (key === "packs") {
           next.packsGeneral = undefined
           next.packRows = {}
-        } else if (key !== "isActive") {
-          next[key] = undefined
-        }
+        } else if (key !== "isActive" && key !== "baseStock") {
+  next[key] = undefined
+}
       }
       return next
     })
@@ -93,18 +95,24 @@ const removedImagePaths = initialPaths.current.filter((path) => !keptPaths.has(p
     else navigate(ROUTES.adminProducts)
   }
 
-  const err = (key: "nameEn" | "nameAr" | "descriptionEn" | "descriptionAr" | "category" | "images") => {
+  const err = (key: "nameEn" | "nameAr" | "descriptionEn" | "descriptionAr" | "category" | "images"|"stock") => {
     const message = errors[key]
     return message ? t(message) : undefined
   }
 
-  const aria = (key: "nameEn" | "nameAr" | "descriptionEn" | "descriptionAr" | "category") => ({
+  const aria = (key: "nameEn" | "nameAr" | "descriptionEn" | "descriptionAr" | "category" | "images"|"stock") => ({
     id: `product-${key}`,
     "aria-invalid": errors[key] ? true : undefined,
     "aria-describedby": errors[key] ? `product-${key}-error` : undefined,
   })
 
-  const stockStatus = getStockStatus(values.packs.map((row) => Number(row.stock) || 0))
+  const stockStatus = getStockStatus(
+  Number(values.stock) || 0,
+  values.packs
+    .map((row) => ({ pieces: Number(row.pieces) || 0 }))
+    .filter((pack) => pack.pieces >= BASE_PACK_PIECES)
+)
+const coverage = getStockCoverage(values.stock, values.packs)
   const saveLabel = isPending
     ? t("admin.products.form.saving")
     : productId
@@ -242,6 +250,26 @@ const removedImagePaths = initialPaths.current.filter((path) => !keptPaths.has(p
           <section className={CARD}>
             <h2 className={SECTION_TITLE}>{t("admin.products.form.packs")}</h2>
             <p className="mb-4 mt-1 text-body-sm text-muted">{t("admin.products.form.packsHint")}</p>
+            <div className="mb-6 border-b border-line pb-6">
+  <FormField id="product-stock" label={t("admin.products.form.stockLabel")} required error={err("stock")}>
+    <input
+      {...aria("stock")}
+      type="number"
+      inputMode="numeric"
+      min={0}
+      value={values.stock}
+      onChange={(e) => update({ stock: e.target.value })}
+      className={`${INPUT_CLASS} sm:max-w-48`}
+    />
+  </FormField>
+  <p className="mt-1.5 text-caption text-muted">{t("admin.products.form.stockHint")}</p>
+  {coverage.length > 0 && (
+    <p className="mt-2 text-body-sm text-ink">
+      {t("admin.products.form.stockEnough")}{" "}
+      {coverage.map((item) => `${formatPieces(item.pieces, language)} × ${item.count}`).join(" · ")}
+    </p>
+  )}
+</div>                                                                                                                                    
             <PacksEditor
               rows={values.packs}
               rowErrors={errors.packRows}

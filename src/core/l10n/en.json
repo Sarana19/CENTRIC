@@ -391,7 +391,7 @@
         "delete": "Delete"
       },
       "packsCount": "{{count}} packs",
-      "stockUnit": "packs",
+      "stockUnit": "packs of 6",
       "lowStock": "Low stock",
       "active": "Active",
       "draft": "Draft",
@@ -420,12 +420,14 @@
         "category": "Category",
         "categoryPlaceholder": "Select category",
         "packs": "Packs & pricing",
-        "packsHint": "Each pack has its own price and stock (number of packs available).",
+        "packsHint": "Set the product's stock, then add its packs. Each pack has its own price.",
+        "stockLabel": "Stock (number of 6-piece packs)",
+        "stockHint": "One stock for all packs: a 12-piece pack uses 2, an 18-piece pack uses 3, and so on.",
+        "stockEnough": "Enough for:",
         "pieces": "Pieces",
         "price": "Price (EGP)",
         "oldPrice": "Old price (EGP)",
         "optional": "optional",
-        "stock": "Stock",
         "addPack": "Add pack",
         "removePack": "Remove pack",
         "perPiece": "≈ {{price}} per piece",
@@ -482,7 +484,8 @@
         "piecesDuplicate": "This number of pieces is already added.",
         "price": "Enter a price greater than 0.",
         "oldPrice": "The old price must be higher than the price.",
-        "stock": "Enter the stock as a whole number (0 or more)."
+        "stock": "Enter the stock as a whole number (0 or more).",
+        "piecesMultiple": "Pieces must be a multiple of 6 (6, 12, 18, 24...)."
       }
     },
     "dashboard": {

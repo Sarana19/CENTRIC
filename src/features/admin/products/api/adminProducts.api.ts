@@ -81,6 +81,8 @@ export async function saveProduct(input: SaveProductInput): Promise<string> {
           category: input.category,
           images: paths,
           isActive: input.isActive,
+          stock: input.stock,
+          stockDelta: input.stockDelta,
           packs: input.packs,
         } as unknown as Json,
       })
