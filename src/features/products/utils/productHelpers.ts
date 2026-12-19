@@ -52,3 +52,4 @@ export function formatPieces(count: number, language: Language) {
   if (language === "ar") return count >= 3 && count <= 10 ? `${count} قطع` : `${count} قطعة`
   return `${count} ${count === 1 ? "piece" : "pieces"}`
 }
+export const getCardImage = (product: Product) => product.thumbnail ?? product.image
