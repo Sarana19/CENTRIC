@@ -85,14 +85,14 @@ mutate(
       })
     },
     onError: async (mutationError) => {
-      // السيرفر لقى إجمالي مختلف: نحدّث السلة ونوري العميل التغييرات
+    
       if (toAppError(mutationError).code !== "PRICE_CHANGED") return
 
       try {
         const fresh = await getPackAvailability(items.map((item) => item.packId))
         applyReconciliation(reconcileCart(items, fresh))
       } catch {
-        // مفيش نت: الرسالة العامة تحت الزرار هتفضل ظاهرة
+        // 
       }
       window.scrollTo({ top: 0, behavior: "smooth" })
     },

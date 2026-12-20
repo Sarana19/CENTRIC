@@ -271,7 +271,10 @@
       "continue": "Continue shopping",
       "whatsapp": "Message us on WhatsApp",
       "whatsappMessage": "Hi CENTRIC, my order number is {{orderNumber}}.",
-      "total": "Total to pay on delivery"
+      "total": "Total to pay on delivery",
+      "keepNote": "Keep your order number: take a screenshot of this page or copy the number. You'll need it if you want to ask about your order.",
+      "copy": "Copy order number",
+      "copied": "Copied"
     }
   },
   "admin": {
