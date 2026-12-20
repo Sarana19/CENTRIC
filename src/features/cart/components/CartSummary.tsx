@@ -6,6 +6,7 @@ import { BTN_PRIMARY } from "../../../core/constants/styles"
 import { SHIPPING_FEE } from "../../../core/constants/shipping"
 import { formatPrice } from "../../../core/utils/formatPrice"
 import { ROUTES } from "../../../app/routes/routes"
+import ShippingPrice from "../../../core/components/ShippingPrice"
 
 interface CartSummaryProps {
   readonly subtotal: number
@@ -29,7 +30,7 @@ export default function CartSummary({ subtotal }: CartSummaryProps) {
           <div className="flex justify-between gap-4">
             <dt className="text-muted">{t("cart.summary.shipping")}</dt>
             <dd className="text-end">
-              {shipping.price}
+              <ShippingPrice />
               <span className="block text-caption text-muted">{shipping.areas}</span>
             </dd>
           </div>

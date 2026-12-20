@@ -9,6 +9,7 @@ import { ROUTES } from "../../../app/routes/routes"
 import type { CartItem } from "../../cart/types"
 import { formatPieces } from "../../products/utils/productHelpers"
 import { CHECKOUT_FORM_ID } from "../constants/checkout"
+import ShippingPrice from "../../../core/components/ShippingPrice"
 
 interface OrderBagProps {
   readonly items: readonly CartItem[]
@@ -59,7 +60,7 @@ export default function OrderBag({ items, count, subtotal, isPending, errorMessa
         <div className="flex justify-between gap-4">
           <dt className="text-muted">{t("cart.summary.shipping")}</dt>
           <dd className="text-end">
-            {shipping.price}
+            <ShippingPrice />
             <span className="block text-caption text-muted">{shipping.areas}</span>
           </dd>
         </div>

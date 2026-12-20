@@ -59,7 +59,7 @@ export default function ContactPage() {
                 label={t("contact.orders.label")}
                 title={t("contact.orders.title")}
                 description={t("contact.orders.text")}
-                hint={`${shipping.cheapest} · ${shipping.flat}`}
+                hint={`${shipping.offer}`}
               >
                 <a
                   href={orderLink}

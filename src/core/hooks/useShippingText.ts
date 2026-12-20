@@ -1,4 +1,4 @@
-import { SHIPPING_FEE } from "../constants/shipping"
+import { SHIPPING_FEE, SHIPPING_REGULAR_FEE } from "../constants/shipping"
 import { formatPrice } from "../utils/formatPrice"
 import { useLanguage } from "./useLanguage"
 
@@ -8,8 +8,9 @@ export function useShippingText() {
 
   return {
     price,
+    regularPrice: formatPrice(SHIPPING_REGULAR_FEE, language),
     flat: t("shipping.flat").replace("{{price}}", price),
     areas: t("shipping.areas"),
-    cheapest: t("shipping.cheapest"),
+    offer: t("shipping.offer").replace("{{price}}", price),
   }
 }

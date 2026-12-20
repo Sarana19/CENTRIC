@@ -110,7 +110,7 @@ export default function AddToCartPanel({ product, selection }: AddToCartPanelPro
         <li className="flex items-start gap-2">
           <Truck size={16} className="mt-0.5 shrink-0" />
           <span>
-            <span className="font-medium text-ink">{shipping.cheapest}</span>
+            <span className="font-medium text-ink">{shipping.offer}</span>
             <br />
             {shipping.flat} · {shipping.areas}
           </span>

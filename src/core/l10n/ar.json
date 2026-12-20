@@ -193,7 +193,7 @@
   "shipping": {
     "flat": "شحن ثابت {{price}}",
     "areas": "القاهرة والجيزة فقط",
-    "cheapest": "أرخص شحن في مصر"
+    "offer": "خصم 50% على الشحن: {{price}} بس"
   },
   "brand": {
     "fabric": {

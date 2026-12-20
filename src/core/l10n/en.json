@@ -200,7 +200,7 @@
   "shipping": {
     "flat": "{{price}} flat shipping",
     "areas": "Cairo & Giza only",
-    "cheapest": "Cheapest shipping in Egypt"
+    "offer": "50% off shipping: only {{price}}"
   },
   "brand": {
     "fabric": {

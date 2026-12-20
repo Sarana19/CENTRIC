@@ -43,7 +43,7 @@ export default function Hero() {
           <Reveal direction="top" delay={400}>
   <p className="flex items-center gap-2 font-label text-label text-ink">
     <Truck size={18} className="text-primary" />
-    {shipping.cheapest} · {shipping.price}
+    {shipping.offer}
   </p>
 </Reveal>
         </div>
