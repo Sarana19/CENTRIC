@@ -8,3 +8,5 @@ export function formatPrice(value: number, language: Language, fractionDigits = 
 
   return language === "ar" ? `${amount} ج.م` : `${amount} EGP`
 }
+export const formatMoney = (value: number, language: Language) =>
+  formatPrice(value, language, Number.isInteger(value) ? 0 : 2)

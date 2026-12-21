@@ -31,6 +31,7 @@ export interface PlaceOrderRequest {
   customer: ValidatedCustomer
   expectedTotal: number 
   items: { packId: string; quantity: number }[]
+  discountCode?: string
 }
 
 export interface PlaceOrderResult {

@@ -10,7 +10,7 @@ export async function placeOrder(request: PlaceOrderRequest): Promise<PlaceOrder
       p_items: request.items as unknown as Json,
       p_idempotency_key: request.idempotencyKey,
       p_expected_total: request.expectedTotal,
-
+      p_code: request.discountCode,
     })
   )
 
