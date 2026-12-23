@@ -282,6 +282,34 @@
       "copied": "Copied"
     }
   },
+  "discount": {
+  "title": "Discount code",
+  "placeholder": "Enter your code",
+  "apply": "Apply",
+  "applying": "Checking…",
+  "checking": "Checking your code…",
+  "retry": "Try again",
+  "remove": "Remove",
+  "row": "Code discount",
+  "saved": "You saved {{amount}} with code {{code}}",
+  "errors": {
+    "empty": "Enter a code first.",
+    "invalid": "This code isn't valid.",
+    "expired": "Your code is no longer valid, so it was removed.",
+    "network": "Couldn't check the code. Check your connection."
+  },
+"ladder": {
+  "yourDiscount": "Your discount",
+  "overTitle": "Sold out",
+  "position": "You're number {{n}} of {{total}}",
+  "exhausted": "All uses of this code are taken.",
+  "turn": "No. {{n}}",
+  "here": "Yours",
+  "taken": "Taken",
+  "left": "{{left}} of {{total}} still available",
+  "hint": "Each order takes one use of the code, and the discount drops to the next one. If an order is cancelled, its use comes back."
+}
+},
   "admin": {
     "login": {
       "title": "Admin portal",

@@ -7,7 +7,7 @@ import { useCopyToClipboard } from "../../../core/hooks/useCopyToClipboard"
 import { useDocumentMeta } from "../../../core/hooks/useDocumentMeta"
 import { useLanguage } from "../../../core/hooks/useLanguage"
 import NotFoundPage from "../../../core/pages/NotFoundPage"
-import { formatPrice } from "../../../core/utils/formatPrice"
+import { formatMoney } from "../../../core/utils/formatPrice"
 import { buildWhatsAppLink } from "../../../core/utils/whatsapp"
 import { ROUTES } from "../../../app/routes/routes"
 import { ORDER_NUMBER_PATTERN } from "../constants/checkout"
@@ -22,7 +22,13 @@ export default function OrderConfirmedPage() {
 
   if (!orderNumber || !ORDER_NUMBER_PATTERN.test(orderNumber)) return <NotFoundPage />
   
-  const total = (location.state as { total?: number } | null)?.total
+const state = location.state as {
+  total?: number
+  discountAmount?: number
+  discountCode?: string | null
+} | null
+const total = state?.total
+const saved = state?.discountAmount ?? 0
 
   const whatsappLink = buildWhatsAppLink(
     CONTACT.whatsappNumber,
@@ -50,10 +56,17 @@ return (
         <p className="mt-1 text-body">
           {t("checkout.confirmed.total")}:{" "}
           <span className="font-heading font-bold">
-            {formatPrice(total, language)}
+            {formatMoney(total, language)}
           </span>
         </p>
       )}
+      {saved > 0 && state?.discountCode && (
+  <p className="mt-1 text-body-sm text-primary">
+    {t("discount.saved")
+      .replace("{{amount}}", formatMoney(saved, language))
+      .replace("{{code}}", state.discountCode)}
+  </p>
+)}
 
       <button
         type="button"

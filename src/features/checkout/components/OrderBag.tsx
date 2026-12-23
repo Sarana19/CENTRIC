@@ -1,29 +1,37 @@
-import { Link } from "react-router-dom"
-import { ArrowRight, Loader2 } from "lucide-react"
-import { BTN_PRIMARY } from "../../../core/constants/styles"
-import { SHIPPING_FEE } from "../../../core/constants/shipping"
-import { useLanguage } from "../../../core/hooks/useLanguage"
-import { useShippingText } from "../../../core/hooks/useShippingText"
-import { formatPrice } from "../../../core/utils/formatPrice"
-import { ROUTES } from "../../../app/routes/routes"
-import type { CartItem } from "../../cart/types"
-import { formatPieces } from "../../products/utils/productHelpers"
-import { CHECKOUT_FORM_ID } from "../constants/checkout"
-import ShippingPrice from "../../../core/components/ShippingPrice"
-
+import { Link } from "react-router-dom";
+import { ArrowRight, Loader2 } from "lucide-react";
+import { BTN_PRIMARY } from "../../../core/constants/styles";
+import { useLanguage } from "../../../core/hooks/useLanguage";
+import { useShippingText } from "../../../core/hooks/useShippingText";
+import { formatPrice } from "../../../core/utils/formatPrice";
+import { ROUTES } from "../../../app/routes/routes";
+import type { CartItem } from "../../cart/types";
+import { formatPieces } from "../../products/utils/productHelpers";
+import { CHECKOUT_FORM_ID } from "../constants/checkout";
+import ShippingPrice from "../../../core/components/ShippingPrice";
+import { formatMoney } from "../../../core/utils/formatPrice";
+import DiscountCodeBox from "../../discounts/components/DiscountCodeBox";
+import { useOrderTotals } from "../../discounts/hooks/useOrderTotals";
 interface OrderBagProps {
-  readonly items: readonly CartItem[]
-  readonly count: number
-  readonly subtotal: number
-  readonly isPending: boolean
-  readonly errorMessage: string | null
+  readonly items: readonly CartItem[];
+  readonly count: number;
+  readonly subtotal: number;
+  readonly isPending: boolean;
+  readonly errorMessage: string | null;
 }
 
-export default function OrderBag({ items, count, subtotal, isPending, errorMessage }: OrderBagProps) {
-  const { t, language } = useLanguage()
-  const shipping = useShippingText()
-  const total = subtotal + SHIPPING_FEE
-  const countLabel = count === 1 ? t("cart.itemOne") : `${count} ${t("cart.itemMany")}`
+export default function OrderBag({
+  items,
+  count,
+  subtotal,
+  isPending,
+  errorMessage,
+}: OrderBagProps) {
+  const { t, language } = useLanguage();
+  const shipping = useShippingText();
+  const totals = useOrderTotals(subtotal);
+  const countLabel =
+    count === 1 ? t("cart.itemOne") : `${count} ${t("cart.itemMany")}`;
 
   return (
     <aside className="border border-line bg-card p-6">
@@ -36,7 +44,10 @@ export default function OrderBag({ items, count, subtotal, isPending, errorMessa
 
       <ul className="mt-5 divide-y divide-line border-y border-line">
         {items.map((item) => (
-          <li key={item.packId} className="flex items-start justify-between gap-4 py-3">
+          <li
+            key={item.packId}
+            className="flex items-start justify-between gap-4 py-3"
+          >
             <div className="min-w-0">
               <p className="text-body-sm font-medium">
                 {language === "ar" ? item.nameAr : item.nameEn}
@@ -51,21 +62,36 @@ export default function OrderBag({ items, count, subtotal, isPending, errorMessa
           </li>
         ))}
       </ul>
-
+      
       <dl className="mt-4 space-y-2 text-body-sm">
         <div className="flex justify-between gap-4">
           <dt className="text-muted">{t("cart.summary.subtotal")}</dt>
-          <dd>{formatPrice(subtotal, language)}</dd>
+          <dd>{formatMoney(subtotal, language)}</dd>
         </div>
+        {totals.discount > 0 && (
+          <div className="flex justify-between gap-4 text-primary">
+            <dt>
+              {t("discount.row")}{" "}
+              <span dir="ltr" className="font-label font-bold">
+                {totals.discountCode}
+              </span>
+            </dt>
+            <dd>−{formatMoney(totals.discount, language)}</dd>
+          </div>
+        )}
         <div className="flex justify-between gap-4">
           <dt className="text-muted">{t("cart.summary.shipping")}</dt>
           <dd className="text-end">
             <ShippingPrice />
-            <span className="block text-caption text-muted">{shipping.areas}</span>
+            <span className="block text-caption text-muted">
+              {shipping.areas}
+            </span>
           </dd>
         </div>
       </dl>
-
+<div className="mt-5">
+        <DiscountCodeBox />
+      </div>
       <div className="mt-4 flex items-end justify-between gap-4 border-t border-line pt-4">
         <div>
           <p className="font-label text-label font-bold uppercase tracking-wider">
@@ -75,11 +101,16 @@ export default function OrderBag({ items, count, subtotal, isPending, errorMessa
             {t("checkout.bag.cashOnArrival")}
           </p>
         </div>
-        <p className="font-heading text-h3 font-bold">{formatPrice(total, language)}</p>
+        <p className="font-heading text-h3 font-bold">
+          {formatMoney(totals.total, language)}
+        </p>
       </div>
 
       {errorMessage && (
-        <div role="alert" className="mt-5 border border-primary bg-primary/5 p-3 text-body-sm">
+        <div
+          role="alert"
+          className="mt-5 border border-primary bg-primary/5 p-3 text-body-sm"
+        >
           <p className="text-primary">{errorMessage}</p>
           <Link
             to={ROUTES.cart}
@@ -109,7 +140,9 @@ export default function OrderBag({ items, count, subtotal, isPending, errorMessa
         )}
       </button>
 
-      <p className="mt-4 text-center text-caption text-muted">{t("checkout.bag.inspect")}</p>
+      <p className="mt-4 text-center text-caption text-muted">
+        {t("checkout.bag.inspect")}
+      </p>
     </aside>
-  )
+  );
 }
