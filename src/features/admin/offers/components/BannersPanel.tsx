@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Plus } from "lucide-react"
 import ConfirmDialog from "../../../../core/components/ConfirmDialog"
 import ErrorState from "../../../../core/components/ErrorState"
@@ -17,17 +17,22 @@ import { useAdminBanners, useDeleteBanner, useSaveBanner } from "../hooks/useBan
 import { EMPTY_BANNER_FORM, toBannerForm } from "../utils/offerForms"
 import BannerForm from "./BannerForm"
 import ScheduleBadge from "./ScheduleBadge"
-
+interface PanelProps {
+  readonly onEditingChange: (editing: boolean) => void
+}
 type Editing = { mode: "new" } | { mode: "edit"; item: Banner } | null
 
-export default function BannersPanel() {
+export default function BannersPanel({ onEditingChange }: PanelProps) {
   const { t, language } = useLanguage()
   const { data, isLoading, isError, error, refetch } = useAdminBanners()
   const save = useSaveBanner()
   const remove = useDeleteBanner()
   const [editing, setEditing] = useState<Editing>(null)
   const [toDelete, setToDelete] = useState<Banner | null>(null)
-
+useEffect(() => {
+  onEditingChange(editing !== null)
+  return () => onEditingChange(false)
+}, [editing, onEditingChange])
   const items = data ?? []
   const activeCount = items.filter(
     (item) => getScheduleStatus(item.startsAt, item.endsAt) === "active"

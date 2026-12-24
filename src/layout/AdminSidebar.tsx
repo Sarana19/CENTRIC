@@ -73,10 +73,10 @@ export default function AdminSidebar({ open, onClose }: AdminSidebarProps) {
       )}
 
       <aside
-        className={`fixed inset-y-0 start-0 z-50 flex w-64 flex-col border-e border-line bg-card p-5 shadow-xl transition-transform duration-300 lg:sticky lg:top-0 lg:z-auto lg:h-dvh lg:w-auto lg:translate-x-0 lg:shadow-none ${
-          open ? "translate-x-0" : "-translate-x-full rtl:translate-x-full"
-        }`}
-      >
+  className={`fixed inset-y-0 start-0 z-50 flex w-64 flex-col border-e border-line bg-card p-5 shadow-xl transition-transform duration-300 lg:sticky lg:top-0 lg:z-auto lg:h-dvh lg:w-auto lg:shadow-none ${
+    open ? "translate-x-0" : "max-lg:-translate-x-full max-lg:rtl:translate-x-full"
+  }`}
+>
         <div>
           <Link
             to={ROUTES.admin}
