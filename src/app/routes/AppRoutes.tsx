@@ -33,6 +33,7 @@ const AdminOrderDetailsPage = lazy(
   () => import("../../features/admin/orders/pages/AdminOrderDetailsPage")
 )
 const AdminOffersPage = lazy(() => import("../../features/admin/offers/pages/AdminOffersPage"))
+const AdminDiscountsPage = lazy(() => import("../../features/admin/discounts/pages/AdminDiscountsPage"))
 
 
 export default function AppRoutes() {
@@ -64,6 +65,7 @@ export default function AppRoutes() {
               <Route path={ROUTES.adminOrders} element={<AdminOrdersPage />} />
               <Route path={ROUTES.adminOrderPattern} element={<AdminOrderDetailsPage />} />
               <Route path={ROUTES.adminOffers} element={<AdminOffersPage />} />
+              <Route path={ROUTES.adminDiscounts} element={<AdminDiscountsPage />} />
             </Route>
           </Route>
         </Routes>

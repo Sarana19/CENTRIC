@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom"
 import { useLanguage } from "../../../../core/hooks/useLanguage"
 import { formatPhone } from "../../../../core/utils/formatPhone"
-import { formatPrice } from "../../../../core/utils/formatPrice"
+import { formatMoney } from "../../../../core/utils/formatPrice"
 import { formatRecentDate } from "../../../../core/utils/formatDate"
 import { ROUTES } from "../../../../app/routes/routes"
 import type { Order } from "../../orders/types"
@@ -53,7 +53,7 @@ export default function RecentOrdersTable({ orders }: Readonly<{ orders: readonl
                   {formatRecentDate(order.createdAt, language, labels)}
                 </td>
                 <td className="px-4 py-4 font-label font-bold">
-                  {formatPrice(order.total, language)}
+                  {formatMoney(order.total, language)}
                 </td>
               </tr>
             )

@@ -1,6 +1,6 @@
 import { Banknote } from "lucide-react"
 import { useLanguage } from "../../../../core/hooks/useLanguage"
-import { formatPrice } from "../../../../core/utils/formatPrice"
+import { formatMoney, formatPrice } from "../../../../core/utils/formatPrice"
 import type { Order } from "../types"
 
 export default function FinancialCard({ order }: Readonly<{ order: Order }>) {
@@ -21,8 +21,21 @@ export default function FinancialCard({ order }: Readonly<{ order: Order }>) {
       <dl className="mt-4 space-y-2 text-body-sm">
         <div className="flex justify-between gap-4">
           <dt className="text-muted">{t("admin.orders.details.subtotal")}</dt>
-          <dd>{formatPrice(order.subtotal, language)}</dd>
+          <dd>{formatMoney(order.subtotal, language)}</dd>
         </div>
+        {order.discountAmount > 0 && (
+  <div className="flex justify-between gap-4">
+    <dt className="text-muted">
+      {t("admin.orders.details.discount")}
+      {order.discountCode && (
+        <span dir="ltr" className="ms-2 font-label text-caption font-bold text-ink">
+        {order.discountCode} · {t("discount.ladder.turn").replace("{{n}}", String(order.discountStep))}
+        </span>
+      )}
+    </dt>
+    <dd className="text-primary">−{formatMoney(order.discountAmount, language)}</dd>
+  </div>
+)}
         <div className="flex justify-between gap-4">
           <dt className="text-muted">{t("admin.orders.details.deliveryFee")}</dt>
           <dd>
@@ -40,7 +53,7 @@ export default function FinancialCard({ order }: Readonly<{ order: Order }>) {
           </p>
           <p className="mt-1 text-caption text-muted">{t("admin.orders.details.collect")}</p>
         </div>
-        <p className="font-heading text-h3 font-bold">{formatPrice(order.total, language)}</p>
+        <p className="font-heading text-h3 font-bold">{formatMoney(order.total, language)}</p>
       </div>
     </section>
   )

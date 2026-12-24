@@ -25,6 +25,9 @@ export interface Order {
   readonly shippingFee: number
   readonly total: number
   readonly createdAt: string
+  readonly discountCode?: string
+readonly discountStep?: number
+readonly discountAmount: number
 }
 
 export interface OrdersQuery {

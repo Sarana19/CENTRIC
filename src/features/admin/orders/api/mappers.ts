@@ -27,6 +27,9 @@ export interface OrderRow {
   total: number | string
   created_at: string
   order_items: OrderItemRow[]
+  discount_code: string | null
+discount_step: number | null
+discount_amount: number | string
 }
 
 function toStatus(value: string): OrderStatus {
@@ -63,4 +66,7 @@ export const mapOrder = (row: OrderRow): Order => ({
     unitPrice: Number(item.unit_price),
     quantity: item.quantity,
   })),
+  discountCode: row.discount_code ?? undefined,
+discountStep: row.discount_step ?? undefined,
+discountAmount: Number(row.discount_amount),
 })

@@ -5,7 +5,8 @@ import {
   LogOut,
   Package,
   Store,
-   Megaphone
+   Megaphone,
+   TicketPercent
 } from "lucide-react";
 import LanguageSwitcher from "../core/components/LanguageSwitcher";
 import Logo from "../core/components/Logo";
@@ -44,6 +45,12 @@ const NAV_ITEMS = [
     icon: Megaphone,
     end: false,
   },
+  {
+  to: ROUTES.adminDiscounts,
+  labelKey: "admin.nav.discounts",
+  icon: TicketPercent,
+  end: false,
+},
 ] as const satisfies readonly {
   to: string;
   labelKey: TranslationKey;

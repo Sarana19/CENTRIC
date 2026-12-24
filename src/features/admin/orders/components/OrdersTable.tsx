@@ -3,7 +3,7 @@ import { useLanguage } from "../../../../core/hooks/useLanguage"
 import { GOVERNORATE_LABEL_KEYS } from "../../../../core/constants/governorates"
 import { formatDateTime } from "../../../../core/utils/formatDate"
 import { formatPhone } from "../../../../core/utils/formatPhone"
-import { formatPrice } from "../../../../core/utils/formatPrice"
+import { formatMoney } from "../../../../core/utils/formatPrice"
 import { ROUTES } from "../../../../app/routes/routes"
 import type { OrderStatus } from "../constants/orders"
 import type { Order } from "../types"
@@ -63,7 +63,7 @@ export default function OrdersTable({ orders, updatingOrderNumber, onStatusChang
                   {itemCount === 1 ? t("cart.itemOne") : `${itemCount} ${t("cart.itemMany")}`}
                 </td>
                 <td className="px-4 py-4 font-label font-bold">
-                  {formatPrice(order.total, language)}
+                  {formatMoney(order.total, language)}
                 </td>
                 <td className="px-4 py-4 text-muted">{formatDateTime(order.createdAt, language)}</td>
                 <td className="px-4 py-4">

@@ -19,4 +19,5 @@ export const ROUTES = {
   adminProductEdit: (id: string) => `/admin/products/${id}/edit`,
   adminProductEditPattern: "/admin/products/:id/edit",
   adminOffers: "/admin/offers",
+  adminDiscounts: "/admin/discounts"
 } as const;

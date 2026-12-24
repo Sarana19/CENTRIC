@@ -53,8 +53,8 @@
     "priceChanged": "The prices changed while you were checking out. Please review your updated cart and confirm again.",
     "discountInvalid": "The discount code isn't valid anymore, so it was removed from your order.",
     "discountExhausted": "All uses of this code were just taken. Your total was updated.",
-    "codeStepTaken": "Another order already took this order's discount step, so it can't be restored.",
-    "codeStepsInUse": "You can't have fewer steps than the highest step already used.",
+    "codeStepTaken": "Another order already took this order's use of the code, so it can't be restored.",
+    "codeStepsInUse": "You can't have fewer uses than the highest use already taken.",
     "codeHasOrders": "This code has orders, so it can't be deleted. Deactivate it instead."
   },
 
@@ -283,33 +283,33 @@
     }
   },
   "discount": {
-  "title": "Discount code",
-  "placeholder": "Enter your code",
-  "apply": "Apply",
-  "applying": "Checking…",
-  "checking": "Checking your code…",
-  "retry": "Try again",
-  "remove": "Remove",
-  "row": "Code discount",
-  "saved": "You saved {{amount}} with code {{code}}",
-  "errors": {
-    "empty": "Enter a code first.",
-    "invalid": "This code isn't valid.",
-    "expired": "Your code is no longer valid, so it was removed.",
-    "network": "Couldn't check the code. Check your connection."
+    "title": "Discount code",
+    "placeholder": "Enter your code",
+    "apply": "Apply",
+    "applying": "Checking…",
+    "checking": "Checking your code…",
+    "retry": "Try again",
+    "remove": "Remove",
+    "row": "Code discount",
+    "saved": "You saved {{amount}} with code {{code}}",
+    "errors": {
+      "empty": "Enter a code first.",
+      "invalid": "This code isn't valid.",
+      "expired": "Your code is no longer valid, so it was removed.",
+      "network": "Couldn't check the code. Check your connection."
+    },
+    "ladder": {
+      "yourDiscount": "Your discount",
+      "overTitle": "Sold out",
+      "position": "You're number {{n}} of {{total}}",
+      "exhausted": "All uses of this code are taken.",
+      "turn": "No. {{n}}",
+      "here": "Yours",
+      "taken": "Taken",
+      "left": "{{left}} of {{total}} still available",
+      "hint": "Each order takes one use of the code, and the discount drops to the next one. If an order is cancelled, its use comes back."
+    }
   },
-"ladder": {
-  "yourDiscount": "Your discount",
-  "overTitle": "Sold out",
-  "position": "You're number {{n}} of {{total}}",
-  "exhausted": "All uses of this code are taken.",
-  "turn": "No. {{n}}",
-  "here": "Yours",
-  "taken": "Taken",
-  "left": "{{left}} of {{total}} still available",
-  "hint": "Each order takes one use of the code, and the discount drops to the next one. If an order is cancelled, its use comes back."
-}
-},
   "admin": {
     "login": {
       "title": "Admin portal",
@@ -338,7 +338,8 @@
       "dashboard": "Dashboard",
       "products": "Products",
       "orders": "Orders",
-      "offers": "Offers"
+      "offers": "Offers",
+      "discounts": "Discount codes"
     },
     "orders": {
       "eyebrow": "Fulfillment console",
@@ -405,7 +406,8 @@
         "deliveryFee": "Delivery fee",
         "free": "Free",
         "totalPayable": "Total payable on delivery",
-        "collect": "Collect the exact cash from the customer upon handover."
+        "collect": "Collect the exact cash from the customer upon handover.",
+        "discount": "Discount"
       }
     },
     "products": {
@@ -615,11 +617,56 @@
         "dates": "The end must be after the start."
       },
       "discardDialog": {
-  "title": "Discard changes?",
-  "message": "Your unsaved changes will be lost.",
-  "confirm": "Discard changes",
-  "keep": "Keep editing"
-}
+        "title": "Discard changes?",
+        "message": "Your unsaved changes will be lost.",
+        "confirm": "Discard changes",
+        "keep": "Keep editing"
+      }
+    },
+
+    "discounts": {
+      "eyebrow": "Marketing",
+      "title": "Discount codes",
+      "subtitle": "Each code has a number of uses: every order takes the next free use, with its own discount.",
+      "add": "New code",
+      "addTitle": "New discount code",
+      "editTitle": "Edit discount code",
+      "empty": "No discount codes yet.",
+      "code": "Code",
+      "codeHint": "Letters, numbers, - and _ only (3 to 30 characters). Customers can type it in any case.",
+      "active": "Active",
+      "inactive": "Inactive",
+      "stepsTitle": "Uses and their discounts",
+      "stepsHint": "The first order that uses the code gets use no. 1, the next gets no. 2, and so on. A cancelled order gives its use back.",
+      "addStep": "Add a use",
+      "removeStep": "Remove this use",
+      "stepLabel": "Use {{step}}",
+      "percent": "%",
+      "fixed": "EGP",
+      "valuePlaceholder": "Value",
+      "usedBy": "Used by {{order}}",
+      "preview": "How customers see it",
+      "usedOf": "{{used}} of {{total}} uses taken",
+      "discountGiven": "Discounts given",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteTitle": "Delete this code?",
+      "deleteText": "The code will be deleted. This only works for codes with no orders.",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saving": "Saving…",
+      "errors": {
+        "code": "Use 3 to 30 letters, numbers, - or _.",
+        "steps": "Add at least one use (up to 50).",
+        "value": "Enter a positive number (up to 2 decimals).",
+        "percent": "A percentage can't be more than 100."
+      },
+      "discardDialog": {
+        "title": "Discard changes?",
+        "message": "Your unsaved changes will be lost.",
+        "confirm": "Discard changes",
+        "keep": "Keep editing"
+      }
     }
   },
   "meta": {
