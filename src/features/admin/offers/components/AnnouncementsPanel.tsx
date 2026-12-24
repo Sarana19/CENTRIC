@@ -1,4 +1,4 @@
-import { useState } from "react"
+import {  useEffect ,useState } from "react"
 import { Plus } from "lucide-react"
 import ConfirmDialog from "../../../../core/components/ConfirmDialog"
 import ErrorState from "../../../../core/components/ErrorState"
@@ -19,16 +19,22 @@ import { EMPTY_ANNOUNCEMENT_FORM, toAnnouncementForm } from "../utils/offerForms
 import AnnouncementForm from "./AnnouncementForm"
 import ScheduleBadge from "./ScheduleBadge"
 
+interface PanelProps {
+  readonly onEditingChange: (editing: boolean) => void
+}
 type Editing = { mode: "new" } | { mode: "edit"; item: Announcement } | null
 
-export default function AnnouncementsPanel() {
+export default function AnnouncementsPanel({ onEditingChange }: PanelProps) {
   const { t, language } = useLanguage()
   const { data, isLoading, isError, error, refetch } = useAdminAnnouncements()
   const save = useSaveAnnouncement()
   const remove = useDeleteAnnouncement()
   const [editing, setEditing] = useState<Editing>(null)
   const [toDelete, setToDelete] = useState<Announcement | null>(null)
-
+useEffect(() => {
+  onEditingChange(editing !== null)
+  return () => onEditingChange(false)
+}, [editing, onEditingChange])
   const items = data ?? []
   const activeCount = items.filter(
     (item) => getScheduleStatus(item.startsAt, item.endsAt) === "active"

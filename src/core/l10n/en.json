@@ -262,11 +262,11 @@
       "backToCart": "Back to cart"
     },
     "errors": {
-      "name": "Please enter your full name.",
+      "name": "Please enter your full name (3 to 100 characters).",
       "phone": "Enter a valid Egyptian mobile number, for example 100 123 4567.",
       "governorate": "Please choose your governorate.",
-      "city": "Please enter your city or district.",
-      "address": "Please enter your detailed address.",
+      "city": "Please enter your city or district (up to 100 characters).",
+      "address": "Please enter your detailed address (8 to 200 characters).",
       "notes": "Notes can be up to 300 characters."
     },
     "confirmed": {
@@ -613,7 +613,13 @@
         "image": "Add the banner image.",
         "link": "Choose a destination from the list.",
         "dates": "The end must be after the start."
-      }
+      },
+      "discardDialog": {
+  "title": "Discard changes?",
+  "message": "Your unsaved changes will be lost.",
+  "confirm": "Discard changes",
+  "keep": "Keep editing"
+}
     }
   },
   "meta": {
